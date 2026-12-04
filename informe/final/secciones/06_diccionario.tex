@@ -1,12 +1,27 @@
 \section{Qué aporta el diccionario de bloques}
 Una primitiva ejecuta una operación elemental, como sumar, multiplicar, desplazar una señal o leer un estado. Un programa las conecta en un grafo con tipos y formas compatibles. El compilador valida dimensiones, estima parámetros y operaciones y asigna una identidad a la representación canónica. La fábrica propone programas mediante enumeración, muestreo tipado y mutación. En la comparación causal se parte del mismo estado y se enfrenta una intervención con la acción de mantener el cuerpo. Este diseño se relaciona con la búsqueda desde operaciones elementales de AutoML-Zero \cite{real} y con el aprendizaje de bibliotecas reutilizables de DreamCoder \cite{ellis}.
 
+\subsection*{Cómo entra un fragmento al diccionario}
+Un bloque candidato es un fragmento reutilizable de dos a cinco operaciones. Sea \(l\) su longitud, \(o\) el número de apariciones que no se solapan dentro de cada programa y \(\mathcal S\) el conjunto de programas de entrenamiento distintos donde aparece. Para cada programa \(s\), \(u_s\) promedia su acierto final en las evaluaciones internas que le correspondieron, en escala de cero a uno. La biblioteca ordena los fragmentos con
+\begin{equation}\label{eq:biblioteca}
+ G=o(l-1)-(l+1),\qquad
+ S=G\left(0{,}05+\frac{1}{|\mathcal S|}\sum_{s\in\mathcal S}[u_s-0{,}5]_+\right).
+\end{equation}
+Cada llamada abrevia \(l\) operaciones en un símbolo. \(G\) descuenta el coste de definir y nombrar el bloque. Se exige \(G>0\) y al menos tres programas de origen. Los primeros 24 bloques de cada familia se guardan y su probabilidad de muestreo es proporcional a \(S\). Por ejemplo, el fragmento que suma el estado y luego lo guarda apareció 12 veces en 12 programas de cuadrícula. Con \(l=2\), ahorró \(12(2-1)-(2+1)=9\) símbolos y alcanzó \(S=0{,}825\). Esa puntuación permite proponerlo otra vez. Su utilidad en una tarea nueva se comprueba probándolo. \fuente{implementacion/phase5_GALAXY/galaxy_5/galaxy_5_2_r2/src/galaxy52r2/library.py}{Regla de selección} y \fuente{implementacion/phase5_GALAXY/galaxy_5/galaxy_5_2_r2/artifacts/learned/library.json}{fragmentos medidos}.
+
 \subsection*{Recordar una señal en una cuadrícula}
 En cada ejemplo se muestra un valor en una posición de la cuadrícula. Después de varios pasos, se señala esa posición y la red debe responder qué valor vio allí. De los programas de entrenamiento se extrajeron 48 bloques que aparecían repetidamente, 24 para cuadrículas y 24 para conjuntos. Cada política evaluó seis candidatos y la opción de conservar el cuerpo por contexto. En 16 contextos nuevos de cuadrícula, recordar el valor de una posición tras demoras de uno o dos pasos dio 75,58\,\% con la biblioteca aprendida, 61,88\,\% con primitivas sin biblioteca y 59,38\,\% con los bloques barajados. Con cuatro pasos de demora los resultados fueron 70,02, 57,09 y 59,28\,\%, respectivamente.
 
 La tarea permite una comprobación directa de la información que requiere. Con demora cuatro, una red recurrente con compuertas (GRU) obtuvo 94,32\,\% y una MLP que veía una ventana de cinco observaciones alineada con la escritura obtuvo 100\,\%. Acertar a partir de una historia visible es una solución válida. El resultado favorable de la biblioteca en cuadrícula es un análisis por familia. El contraste global específico con la biblioteca barajada quedó incierto tras corregir las comparaciones múltiples. \fuente{experimentos/diccionario_visual/examen_ventana_cuadricula.json}{Resultados de la cuadrícula}.
 
 \subsection*{Clasificar las cien categorías de CIFAR}
+El clasificador de solo bloques divide una imagen RGB de \(32\times32\) en 64 parches de \(4\times4\times3\). Cada parche aporta 48 números. En una etapa posterior de la variante con estado, un bloque recibe ocho vectores \(x_1,\dots,x_8\) de 48 componentes. Promedia esos vectores, transforma el promedio y suma el estado \(s_{\rm ant}\) que recibe por la primera de sus rutas.
+\begin{equation}\label{eq:bloque}
+ \bar x=\tfrac18\sum_{i=1}^{8}x_i,\qquad
+ s_{\rm nuevo}=\operatorname{GELU}\!\left((\bar x W_1)W_2\right)+s_{\rm ant}.
+\end{equation}
+Las matrices \(W_1\) y \(W_2\) tienen tamaños \(48\times8\) y \(8\times48\). GELU transforma cada componente \(z\) en \(z\Phi(z)\), con \(\Phi\) la distribución acumulada normal estándar. En la primera etapa se usa el parche directamente y el estado inicial vale cero. El estado pasa entre bloques de la \emph{misma imagen}. Se comparten pesos entre posiciones. Los 675 pares de matrices y la lectura final de 17 vectores suman \(675(48\cdot8+8\cdot48)+(17\cdot48)\cdot100=600\,000\) parámetros. \fuente{implementacion/phase5_GALAXY/galaxy_5/galaxy_5_2_r2/cifar100_solo_diccionario/red_pura.py}{Bloques y conexiones del clasificador}.
+
 \begin{table}[H]\centering\small
 \caption{Acierto en el examen oficial. El espejo promedia los logits de la imagen y su reflejo horizontal. El promedio de semillas y una predicción de un checkpoint individual son cantidades diferentes.}\label{tab:dicc}
 \begin{tabularx}{\linewidth}{@{}Yr r r@{}}\toprule

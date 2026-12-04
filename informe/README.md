@@ -4,6 +4,8 @@
 
 El informe de Cristóbal Matías Cesped González, Ingeniería Civil Informática, estudia el crecimiento, la poda, la reactivación de ramas, el diccionario de bloques, la herencia y el aprendizaje continuo. Las figuras y las tablas se apoyan en resultados emparejados. Al final de cada estudio hay enlaces al registro o protocolo que respalda la comparación.
 
+La edición ampliada incluye 21 ecuaciones numeradas. Las secciones 2 a 5 explican el ajuste de pesos, el disparador de crecimiento y la poda por daño. Las secciones 6 a 8 explican cómo se puntúan los bloques, cómo se elige una rama y cómo se miden la herencia y el recuerdo. Las ecuaciones se acompañan de ejemplos calculados con los resultados del proyecto y de enlaces a la implementación.
+
 ## Compilar el PDF
 
 Desde la raíz del clon, con GNU Make y Tectonic instalado, ejecuta:

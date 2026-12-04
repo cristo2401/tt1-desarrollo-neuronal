@@ -3,10 +3,41 @@ En este ensayo, cada tarea exigía clasificar ejemplos. Cada uno de los cuatro c
 
 La primera pasada incluyó 24 encuentros, distribuidos en tres recorridos de las ocho tareas. En la segunda se evaluaron todas con los pesos congelados, antes de permitir práctica. En la tercera se reajustó cada tarea y se hizo un nuevo examen conjunto. Este último distingue recuperar una destreza al practicarla de conservar simultáneamente todas las recuperaciones.
 
-\begin{figure}[H]\centering\includegraphics[width=\linewidth]{figuras/retencion.pdf}
+Para cada tarea \(k\), sea \(a_k^{\rm salida}\) el acierto balanceado al terminar su última práctica de la primera pasada y \(a_k^{\rm cong}\) el acierto en el examen congelado de la segunda. Ambos se expresan como fracciones. La retención media \(R\) y el olvido \(F_k\) se miden en esos dos momentos.
+\begin{equation}\label{eq:retencion}
+ R=\tfrac18\sum_{k=1}^{8}a_k^{\rm cong},\qquad
+ F_k=a_k^{\rm salida}-a_k^{\rm cong}.
+\end{equation}
+Un \(F_k\) positivo mide cuánto se perdió desde la salida. Para estudiar el reaprendizaje se admiten tareas que ya superaban el azar en diez puntos, \(a_k^{\rm salida}\geq1/K_k+0{,}10\), donde \(K_k\) es su número de clases. En la tercera pasada se examina esa misma tarea tras \(j\in J=\{0,1,2,4,8,12\}\) actualizaciones de 16 ejemplos. Sea \(a_k(j)\) el acierto en ese momento. En \(j=0\) se cuenta el mejor acierto antes y después de elegir la rama, siempre previo a entrenar. El coste restringido, en ejemplos, es
+\begin{equation}\label{eq:recuperacion}
+ T_k=16\min\!\left(\{j\in J: a_k(j)\geq a_k^{\rm salida}-0{,}02\}\cup\{12\}\right).
+\end{equation}
+Recuperar de inmediato cuesta cero ejemplos. Si la meta queda fuera de alcance, se asignan 192 ejemplos y se marca el caso como no recuperado. Quien la alcanza justo al paso 12 también cuesta 192, pero sí cuenta como recuperado. \fuente{implementacion/phase5_GALAXY/galaxy_5/galaxy_5_3/analysis53.py}{Definiciones de retención y coste}.
+
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{figuras/retencion.pdf}
 \caption{Ocho tareas, dos paneles de 24 linajes. Izquierda, acierto medio del organismo en cuatro momentos del protocolo. Derecha, ejemplos necesarios para recuperar con tres inicializaciones, con un límite de 192. Las barras de incertidumbre representan IC del 95\,\% por linaje.}\label{fig:ret}
 \end{figure}
 En el panel principal, la red dinámica conservó un 57,26\,\% de acierto frente a 56,02\,\% con el banco fijo (+1,23 pp, IC 95\,\% de $-0{,}09$ a $+2{,}83$). En la réplica conservó 56,15 frente a 55,80\,\% (+0,35 pp, de $-0{,}90$ a $+1{,}54$). La ventaja de la arquitectura dinámica en este examen sigue abierta. En cambio, recuperar una tarea usando los pesos aprendidos ahorró 21,08 ejemplos frente a reiniciar en el panel principal (IC 95\,\% de 11,04 a 30,69) y 31,49 en la réplica (23,87 a 39,33). Se contaron las 378 y 374 habilidades elegibles de 384 oportunidades por panel. La meta era quedar a dos puntos del rendimiento original en habilidades previamente aprendidas.
 
 \subsection*{Una intervención para aislar el contenido recordado}
-Para simular una lesión se retiró la rama que resolvía una tarea o se borró su contenido en la red fija. Se midió primero si bajaba el acierto y después si un registro guardado antes de la lesión permitía recuperarlo. Hubo 573 casos elegibles de 640 intentos en cada panel de 80 vidas. Restaurar el registro correcto de 12 bytes, frente a uno vacío del mismo tamaño, aportó al llegar 37,85 y 33,59 pp en los dos paneles. Tras cuatro visitas a otras tareas, el aporte adicional de un mentor que seleccionó ejemplos para el alumno fue pequeño (+0,28 y +0,11 pp). Los intervalos de la interacción diferida entre restaurar y enseñar incluyeron cero. El contenido guardado tuvo un efecto medible bajo lesión. La colaboración entre ambos mecanismos queda como hipótesis. \fuente{experimentos/herencia_y_memoria/README.md}{Registros de aprendizaje y regeneración}.
+Para simular una lesión se retiró la rama que resolvía una tarea o se borró su contenido en la red fija. Se midió primero si bajaba el acierto y después si un registro guardado antes de la lesión permitía recuperarlo. En la red dinámica hubo 573 casos elegibles de 640 intentos en cada panel de 80 vidas. En el control fijo fueron 571 y 579, también de 640 por panel. Restaurar el registro correcto de 12 bytes, frente a uno vacío del mismo tamaño, aportó al llegar 37,85 y 33,59 pp en los dos paneles. Tras cuatro visitas a otras tareas, el aporte adicional de un mentor que seleccionó ejemplos para el alumno fue pequeño (+0,28 y +0,11 pp). Los intervalos de la interacción diferida entre restaurar y enseñar incluyeron cero. El contenido guardado tuvo un efecto medible bajo lesión. La colaboración entre ambos mecanismos queda como hipótesis. \fuente{experimentos/herencia_y_memoria/README.md}{Registros de aprendizaje y regeneración}.
+
+La prueba de lesión permite separar el beneficio de restaurar del posible beneficio de combinar restauración y enseñanza. Sea \(Y_{rm}\) el acierto en el examen tras cuatro visitas a otras tareas, con registro vacío (\(r=0\)) o correcto (\(r=1\)) y con práctica autónoma (\(m=0\)) o con ejemplos elegidos por el mentor (\(m=1\)). Para cada lesión se calcula el contraste de interacción \(I\).
+\begin{equation}\label{eq:interaccion}
+ I=(Y_{11}-Y_{10})-(Y_{01}-Y_{00}).
+\end{equation}
+El primer paréntesis mide cuánto aporta la selección del mentor al disponer del registro correcto. El segundo mide su aporte con el registro vacío. Un \(I>0\) indicaría que la restauración aumenta ese beneficio. Los intervalos obtenidos abarcaron cero en ambos paneles. \fuente{implementacion/phase6/phase6_4/stats64.py}{Contrastes emparejados por lesión y vida}.
+
+\begin{table}[H]\centering\small
+\caption{Acierto diferido en las cuatro condiciones de la ecuación~\eqref{eq:interaccion}. Se promedian primero los casos elegibles de cada vida y después las 80 vidas de cada panel. El contraste usa los valores previos al redondeo.}\label{tab:lesion}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
+Registro y práctica & Panel principal & Réplica\\\midrule
+Vacío, práctica autónoma (\(Y_{00}\)) & 63,60\,\% & 61,99\,\%\\
+Vacío, ejemplos del mentor (\(Y_{01}\)) & 63,70\,\% & 62,16\,\%\\
+Correcto, práctica autónoma (\(Y_{10}\)) & 64,59\,\% & 63,42\,\%\\
+Correcto, ejemplos del mentor (\(Y_{11}\)) & 64,87\,\% & 63,53\,\%\\\midrule
+Interacción \(I\), en pp & \(+0{,}18\) & \(-0{,}05\)\\
+IC del 95\,\% de \(I\), en pp & \([-0{,}60,+0{,}98]\) & \([-0{,}64,+0{,}53]\)\\\bottomrule
+\end{tabularx}
+\end{table}
+En el primer panel, elegir los ejemplos aportó cerca de 0,28 pp con el registro correcto y 0,10 pp con el registro vacío. La diferencia entre esos aportes es el \(+0{,}18\) de la tabla. Esto explica por qué recuperar acierto de inmediato con el registro y demostrar un beneficio adicional del mentor son dos resultados distintos. \fuente{experimentos/herencia_y_memoria/mentoria_y_regeneracion.json}{Medias e intervalos de las cuatro condiciones}.

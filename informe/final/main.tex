@@ -4,6 +4,7 @@
 \usepackage[spanish,es-nodecimaldot,es-tabla]{babel}
 \usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,array,graphicx,xcolor}
 \usepackage[a4paper,top=23mm,bottom=21mm,left=23mm,right=23mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage[section]{placeins}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
 \usepackage{caption,fancyhdr,titlesec,float,hyperref}
@@ -16,7 +17,7 @@
  pdfauthor={Cristóbal Matías Cesped González},pdflang={es-CL},bookmarksnumbered=true}
 \titleformat{\section}{\sffamily\bfseries\LARGE\color{tinta}}{\thesection}{.6em}{}
 \titleformat{\subsection}{\sffamily\bfseries\large\color{acento}}{\thesubsection}{.55em}{}
-\titlespacing*{\section}{0pt}{0pt}{11pt}
+\titlespacing*{\section}{0pt}{15pt plus 2pt minus 2pt}{9pt}
 \titlespacing*{\subsection}{0pt}{12pt}{4pt}
 \captionsetup{font=small,labelfont={bf,sf},labelsep=period,skip=5pt}
 \pagestyle{fancy}\fancyhf{}
@@ -28,21 +29,23 @@
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
 \setlength{\textfloatsep}{9pt plus 2pt minus 2pt}\setlength{\intextsep}{8pt plus 2pt minus 2pt}
 \setlength{\emergencystretch}{2em}\raggedbottom
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \renewcommand{\arraystretch}{1.15}
 \newcommand{\fuente}[2]{\href{https://github.com/cristo2401/tt1-desarrollo-neuronal/blob/2a1a763bd2a931ba51cef083a0c0084870db9205/#1}{#2}}
 \newcommand{\nota}[1]{{\small\color{suave}#1\par}}
+\numberwithin{equation}{section}
 \input{autor}
 \begin{document}
 \input{secciones/01_pregunta}
 \clearpage\input{secciones/02_arquitectura}
-\clearpage\input{secciones/03_metodologia}
-\clearpage\input{secciones/04_crecimiento}
-\clearpage\input{secciones/05_poda}
-\clearpage\input{secciones/06_diccionario}
+\input{secciones/03_metodologia}
+\input{secciones/04_crecimiento}
+\input{secciones/05_poda}
+\input{secciones/06_diccionario}
 \clearpage\input{secciones/07_arena_herencia}
-\clearpage\input{secciones/08_continuidad}
+\input{secciones/08_continuidad}
 \clearpage\input{secciones/09_discusion}
 \clearpage
 \phantomsection\addcontentsline{toc}{section}{Referencias}

@@ -1,9 +1,40 @@
 \section{Crecer con capacidad inicial limitada}
 La red densa empezó con 3.072 entradas y ocho neuronas ocultas ReLU. Se reservaron 40.000 imágenes para actualizar los pesos, 5.000 para diagnóstico y 5.000 para validación. Cada condición completó 12.000 pasos con lotes de 512, entropía cruzada y AdamW (tasa $3\times10^{-4}$, decaimiento $10^{-4}$). Se emparejaron las cinco condiciones en las semillas 4101 a 4105.
 
-Cada 100 pasos el controlador calculó una presión a partir del estancamiento de la pérdida, el subajuste, el rango efectivo de la representación y la brecha entre entrenamiento y desarrollo. Se exigió una presión de al menos 0,58 en dos ventanas consecutivas y 500 pasos entre cambios. Cuatro de las cinco redes llegaron a 512 unidades y una a 256. La semilla 4101 dobló su ancho por primera vez en el paso 2.400 y llegó a 512 en el 9.500, con 1.624.676 parámetros.
+Cada 100 pasos el controlador calculó una presión a partir del estancamiento de la pérdida, el subajuste, el rango efectivo de la representación y la brecha entre entrenamiento y desarrollo. Se exigió una presión de al menos 0,58 en dos ventanas consecutivas y 500 pasos entre cambios.
 
-\begin{figure}[H]\centering\includegraphics[width=\linewidth]{figuras/crecimiento.pdf}
+\subsection*{Qué señales autorizan un aumento}
+En cada revisión \(k\), \(L_k\) y \(a_k\) son la pérdida y el acierto balanceado en un conjunto diagnóstico fijo de 500 imágenes. \(\bar a_k\) es la media móvil del acierto balanceado de entrenamiento. Escribo \([x]_+=\max(0,x)\) y \(c(x)=\min(1,\max(0,x))\). Las dos primeras señales describen el progreso de la tarea. Las otras dos miden la brecha de acierto y el uso de la capa.
+\begin{align}
+ p_k &= 1-c\!\left(\frac{[L_{k-3}-L_k]_+}{0{,}004\,\max(L_{k-3},10^{-8})}\right),
+ &u_k &=c\!\left(\frac{0{,}35-a_k}{0{,}35}\right),\label{eq:senales}\\
+ g_k &=[\bar a_k-a_k]_+,
+ &r_k &=\min\!\left(1,\frac{(\sum_j v_j)^2}{w\,(\sum_j v_j^2+10^{-12})}\right).\notag
+\end{align}
+\(p_k\) mide estancamiento en las cuatro últimas revisiones y vale cero mientras faltan observaciones. \(u_k\) mide cuánto falta para el objetivo diagnóstico de 35\,\%. \(g_k\) mide la brecha entre entrenamiento y diagnóstico. Para el ancho actual \(w\), \(v_j\) es la varianza de la activación de la neurona \(j\) entre las 500 imágenes. Si casi toda la variación se concentra en pocas neuronas, la fracción de participación \(r_k\) baja.
+\begin{equation}\label{eq:presion}
+ P_k=0{,}35p_k+0{,}30u_k+0{,}25r_k
+          +0{,}10\bigl(1-c(g_k/0{,}20)\bigr).
+\end{equation}
+Una revisión cuenta a favor de crecer cuando \(P_k\geq0{,}58\), \(p_k\geq0{,}50\), \(u_k\geq0{,}10\), \(r_k\geq0{,}12\) y \(g_k\leq0{,}20\). Se requieren dos revisiones favorables seguidas, al menos 500 pasos iniciales y 500 desde el último intento. Entonces se propone el siguiente ancho de la escala, sujeto al presupuesto y a la comprobación de sus salidas. Los coeficientes y umbrales se fijaron antes del ensayo. \fuente{implementacion/phase3_5/src/neurodev_phase35/control/capacity_controller.py}{Regla de decisión} y \fuente{implementacion/phase3_5/configs/multidomain/cifar100.yaml}{configuración de CIFAR-100}.
+
+\subsection*{Por qué duplicar una neurona conserva la predicción}
+Si la neurona \(j\) produce \(h_j(x)\) y tiene pesos de salida \(V_{:j}\), su aporte a los logits es \(V_{:j}h_j(x)\). Al ensanchar, sus \(m_j\) copias, contando la original, reciben la misma fila de \(W\) y el mismo sesgo. El reparto de la columna de salida conserva la suma original.
+\begin{equation}\label{eq:morfismo}
+ \sum_{i=1}^{m_j}\frac{V_{:j}}{m_j}\,h_j(x)=V_{:j}h_j(x).
+\end{equation}
+Con dos copias, cada una aporta la mitad en el instante del cambio. La identidad explica por qué la red puede empezar a entrenar con el ancho nuevo conservando su predicción inicial \cite{chen}. La implementación compara las salidas numéricas antes de confirmar la operación. \fuente{implementacion/phase2/src/neurodev_phase2/morphisms/widen_linear.py}{Copia de entradas y reparto de salidas}.
+
+\subsection*{Tamaño, coste y resultado}
+Para \(d=3\,072\) entradas, \(K=100\) salidas y una capa oculta de ancho \(w\), el número de parámetros es \(N(w)=(d+1)w+(w+1)K\), incluidos los sesgos. Así, ocho unidades requieren 25.484 parámetros y 512 requieren 1.624.676. El coste aproximado de entrenamiento se acumula a lo largo de la trayectoria:
+\begin{equation}\label{eq:mac}
+ \mathrm{MAC}_{\mathrm{entrenamiento}}=3\sum_{t=1}^{T}n_t\,w_t(d+K).
+\end{equation}
+\(T\) es el número de actualizaciones, \(n_t\) el tamaño del lote y \(w_t\) el ancho usado en esa actualización. El factor tres cuenta un producto hacia delante y dos equivalentes para los gradientes. Entrenar con el ancho final desde el comienzo cuesta más que alcanzarlo al final. \fuente{implementacion/phase3_5/src/neurodev_phase35/models/anatomy.py}{Convención de cómputo}.
+
+Cuatro de las cinco redes llegaron a 512 unidades y una a 256. La semilla 4101 dobló su ancho por primera vez en el paso 2.400 y llegó a 512 en el 9.500, con 1.624.676 parámetros.
+
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{figuras/crecimiento.pdf}
 \caption{CIFAR-100. A la izquierda, acierto medio en validación durante el entrenamiento. A la derecha, diferencia de acierto final sobre el examen oficial. Cada punto es una comparación dentro de la misma semilla.}\label{fig:crecer}
 \end{figure}
 \begin{table}[H]\centering\small

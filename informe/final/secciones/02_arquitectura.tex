@@ -14,6 +14,13 @@ El \textbf{fenotipo} es la red que resuelve la tarea. Cada rama transforma las e
 \end{tikzpicture}
 \caption{Ciclo dentro de una vida. Los pesos se ajustan al practicar. El controlador puede mantener el cuerpo o modificarlo cuando el protocolo permite una intervención.}\label{fig:ciclo}
 \end{figure}
+En la figura~\ref{fig:ciclo}, la red con estructura \(\mathcal A_t\) y pesos \(\theta_t\) calcula \(f_{\mathcal A_t,\theta_t}(x)\) para la entrada \(x\) en el instante \(t\). Al revisar la estructura, el controlador \(C\) usa las señales \(s_t\) y, cuando corresponde, las reglas heredadas \(g\). Su decisión \(a_t\) transforma la red.
+\begin{equation}\label{eq:ciclo}
+ a_t=C(s_t,g,\xi_t),\qquad
+ (\mathcal A_{t^+},\theta_{t^+})=\mathcal T_{a_t}(\mathcal A_t,\theta_t).
+\end{equation}
+\(\xi_t\) representa el sorteo interno cuando se exploran acciones. En \(t^+\) se mide el efecto inmediato, antes de otra práctica. Si la decisión es mantener la estructura, los pesos y las conexiones siguen intactos.
+
 \subsection*{Qué se cambia y cómo se comprueba}
 \textbf{Crecer.} La red puede añadir unidades a una capa o abrir una rama con su propia ruta. En la red densa, el cambio se ensaya sobre una copia que recibe los pesos y el estado del optimizador. Antes de aceptarlo se comparan las salidas sobre las mismas entradas. El registro del tamaño y del paso permite repetir los aumentos con otro calendario.
 
@@ -25,5 +32,12 @@ La implementación en Python y PyTorch incluye el motor de cambios, los controla
 
 \subsection*{Dónde ocurre el aprendizaje}
 En la red densa, el descenso de gradiente ajusta los pesos al practicar. La regla que autoriza ensanchar una capa queda fija. Para decidir si conviene reactivar una rama se entrenó un selector. Dos copias de la misma red recibieron las mismas entradas. Una recuperó la rama guardada y la otra siguió usando las ramas disponibles. La diferencia de acierto sirvió para entrenar al selector antes de evaluarlo en casos nuevos.
+
+En la red densa de una capa oculta, \(h(x)=\max(0,Wx+b)\) aplica ReLU componente a componente y \(z=Vh(x)+c\) da una puntuación o \emph{logit} por clase. \(W,V\) son matrices de pesos y \(b,c\) sus sesgos. Para \(K\) clases y un lote de \(n\) pares imagen--etiqueta \((x_i,y_i)\), el entrenamiento de CIFAR-100 usó
+\begin{equation}\label{eq:perdida}
+ p_\theta(k\mid x)=\frac{\exp z_k(x)}{\sum_{j=1}^{K}\exp z_j(x)},\qquad
+ \mathcal L(\theta)=-\frac{1}{n}\sum_{i=1}^{n}\log p_\theta(y_i\mid x_i).
+\end{equation}
+Asignar poca probabilidad a la clase verdadera aumenta la pérdida. AdamW ajusta \(\theta=(W,b,V,c)\) con su gradiente y aplica el decaimiento de pesos por separado \cite{adamw}. Si \(\hat m\) y \(\hat v\) son las medias móviles del gradiente y de su cuadrado corregidas por sesgo, el paso es \(\theta\leftarrow(1-\eta\lambda)\theta-\eta\,\hat m/(\sqrt{\hat v}+\epsilon)\). Aquí \(\eta\) es la tasa de aprendizaje, \(\lambda\) el decaimiento y \(\epsilon\) estabiliza la división. La norma del gradiente se limita a cinco antes de actualizar los momentos. El controlador observa después si la capacidad disponible sigue siendo suficiente.
 
 También se probó un controlador por refuerzo. Su recompensa valoraba el aprendizaje de una tarea nueva y, en una variante, la conservación de la anterior (sección~\ref{sec:ramas}). El ensayo de la sección~\ref{sec:poda} mide directamente el acierto al regresar.

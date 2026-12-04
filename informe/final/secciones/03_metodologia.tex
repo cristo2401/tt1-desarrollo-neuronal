@@ -21,3 +21,11 @@ En el examen oficial balanceado de CIFAR-100 coincide con el porcentaje de imág
 En aprendizaje continuo se miden por separado el rendimiento antes de practicar, tras el ajuste de una tarea y en el examen conjunto al final. El tiempo de recuperación se calcula sobre habilidades previamente adquiridas. Los casos que siguen por debajo del umbral reciben el presupuesto máximo al calcular la media restringida.
 
 Los intervalos de confianza (IC) respetan la unidad de repetición de cada diseño. En crecimiento se usa una $t$ sobre las cinco diferencias emparejadas. En el juego de flechas se remuestrean ligas completas. En el seguimiento de balizas se calculan los contrastes por genealogía. En la poda visual se remuestrean imágenes de forma estratificada, condicionando el intervalo a las redes entrenadas. Una imagen, una partida y una semilla representan fuentes de variación diferentes.
+
+En el ensayo de crecimiento, \(n_{kk}\) cuenta los aciertos de la clase \(k\) y \(n_k\) sus imágenes. Para comparar la adaptativa con una red fija, se calcula primero la diferencia \emph{dentro} de cada semilla \(s\). Con el acierto balanceado expresado entre cero y uno, la estimación y el intervalo usado en la tabla~\ref{tab:crecer} son
+\begin{equation}\label{eq:pareado}
+ d_s=100\bigl(\mathrm{AB}^{\mathrm{adapt}}_s-\mathrm{AB}^{\mathrm{fija}}_s\bigr),\qquad
+ \bar d=\frac{1}{5}\sum_{s=1}^{5}d_s,\qquad
+ \mathrm{IC}_{0{,}95}=\bar d\ \pm\ 2{,}776\,\frac{s_d}{\sqrt{5}} .
+\end{equation}
+\(s_d\) es la desviación estándar muestral de esas cinco diferencias. El factor \(2{,}776\) corresponde a cuatro grados de libertad. Por ejemplo, frente a la fija de igual tamaño final, \(\bar d=+2{,}27\) pp y el intervalo va de \(+0{,}47\) a \(+4{,}07\) pp. La incertidumbre de este contraste proviene de repetir entrenamientos completos. \fuente{experimentos/crecimiento_cifar100/reproducir.py}{Cálculo a partir de las cinco parejas}.

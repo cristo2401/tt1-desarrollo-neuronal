@@ -11,6 +11,8 @@ El 4 de diciembre de 2026 se probó la entrega desde un clon HTTPS sin credencia
 | Entrega académica | Se regeneraron las dos tablas de crecimiento y las nueve figuras de la galería. Al recompilar el informe de 10 páginas con las dependencias fijadas, el PDF tuvo el mismo SHA-256 que el publicado. |
 | Módulos científicos seleccionados | Se ejecutaron 40 suites en CPU y las dos pruebas específicas de CUDA en la GPU. La selección cubre datos, plasticidad, herencia, primitivas, aislamiento del buscador, checkpoints y continuidad de la arena. [Detalle por suite](../resultados/verificacion_modulos.json) |
 
+El informe ampliado tiene 15 páginas. Se contrastaron las ecuaciones con las implementaciones y los registros públicos, incluida la tabla de restauración y mentoría. Dos compilaciones de sus fuentes LaTeX con Tectonic 0.17.0 produjeron el mismo PDF. [Informe y fuentes](../informe/README.md)
+
 ## Comprobar los resultados principales
 
 Los comandos parten de la raíz del clon, con los entornos instalados según el README. El primero verifica los archivos distribuidos. El segundo recalcula la tabla en CPU y compara las dos campañas publicadas.
