@@ -1,0 +1,44 @@
+\section{Problema y objetivos actualizados}
+\label{sec:problema}
+
+\textbf{Problema.} Las redes neuronales tradicionales suelen mantener una
+arquitectura y mecanismos de aprendizaje definidos previamente, lo que restringe
+su adaptación estructural ante nuevas tareas o cambios en el entorno. En
+aprendizaje continuo, además, deben incorporar información sin perder capacidades
+previas ni aumentar indiscriminadamente su tamaño o costo
+computacional~\citep{parisi2019continual}. A partir del desarrollo del proyecto,
+el problema se ha reformulado hacia el estudio de \textbf{sistemas
+neurodesarrollativos adaptativos}: además de los pesos, se modifican las reglas
+que determinan cómo una red aprende, cambia su arquitectura, reutiliza conocimiento
+y comparte mecanismos con otras redes relacionadas.
+
+\textbf{Pregunta de investigación.} ¿Puede un \textbf{genotipo computacional
+heredable}, que regule estos procesos, evolucionar para producir organismos
+neuronales que se adapten progresivamente mejor a tareas nuevas, manteniendo
+retención de conocimiento, capacidad de transferencia y restricciones explícitas
+de recursos?
+
+\textbf{Objetivo general.} Diseñar, implementar y evaluar un framework de
+organismos neuronales adaptativos en el que un genotipo compartido controle
+mecanismos de \textbf{desarrollo estructural y regulación del aprendizaje},
+permitiendo crecimiento, poda, reutilización de módulos y transferencia de
+conocimiento entre redes. Se busca estudiar si la evolución de estas reglas,
+en lugar de optimizar únicamente una arquitectura fija, permite generar organismos
+que aprendan nuevas tareas con mayor rapidez, menor olvido y mejor capacidad de
+transferencia bajo presupuestos computacionales comparables.
+
+\textbf{Objetivos específicos.}
+\begin{enumerate}
+  \item Implementar una representación heredable de las reglas de desarrollo y
+  regulación, con cambios estructurales verificables y trazabilidad experimental.
+  \item Comparar con arquitecturas estáticas y variantes dinámicas sin evolución;
+  realizar ablaciones que separen desarrollo, regulación, herencia y cooperación
+  entre redes.
+  \item Medir rapidez de aprendizaje, olvido, transferencia y consumo de recursos
+  sobre tareas sucesivas, con presupuestos y protocolos comparables.
+\end{enumerate}
+
+\textbf{Punto de partida y alcance.} El trabajo continúa la línea TT1: fases
+1--4 y fase 5 ampliada, con SOL y GALAXY como subfases de esta última. Se distinguen
+los mecanismos implementados de las hipótesis aún por evaluar, incluida la
+cooperación entre redes.

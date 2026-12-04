@@ -1,0 +1,63 @@
+# Desarrollo estructural de redes neuronales
+
+¿Puede una red decidir cuándo le conviene crecer, qué capacidad puede reutilizar y qué puede retirar sin olvidar? Este proyecto de INF396 estudia esas decisiones durante la vida de una red y qué reglas de desarrollo pueden heredar sus descendientes.
+
+En el experimento de crecimiento, cinco redes densas empezaron con ocho neuronas ocultas. En el examen oficial de CIFAR-100 alcanzaron **23,72 %** de acierto balanceado medio. Una red fija con el mismo tamaño final alcanzó **21,45 %**. La ventaja emparejada fue **2,27 puntos porcentuales** (IC del 95 % de 0,47 a 4,07). Son modelos que parten con una restricción deliberada de capacidad. El resultado se refiere al acierto final de este entrenamiento. [Protocolo y controles](experimentos/crecimiento_cifar100/README.md)
+
+![A la izquierda, ancho de la capa en cada una de las cinco semillas. A la derecha, diferencias de acierto frente a los cuatro controles con sus intervalos de confianza.](resultados/crecimiento_cifar100/crecimiento.png)
+
+## Empezar
+
+Desde una terminal con Git y Mamba instalados, clona el repositorio y entra en él.
+
+```bash
+git clone https://github.com/cristo2401/tt1-desarrollo-neuronal.git
+cd tt1-desarrollo-neuronal
+```
+
+**1. Recalcular la tabla y el gráfico en un notebook o PC.** Requiere CPU. Lee 25 observaciones ya incluidas y las trayectorias de crecimiento. Funciona sin descargar imágenes ni instalar PyTorch.
+
+```bash
+mamba env create -f entorno/analisis.yml
+mamba run -n tt1-analisis python experimentos/crecimiento_cifar100/reproducir.py
+```
+
+Se crean `comparacion.csv`, `por_semilla.csv` y `crecimiento.png` en `salidas/crecimiento_cifar100/publicado/`. El primer CSV contiene las medias y los intervalos. El segundo muestra cada semilla. [Tabla publicada](resultados/crecimiento_cifar100/comparacion.csv)
+
+**2. Entrenar una red y observar cuándo crece.** Para una GPU NVIDIA compatible con CUDA 13, crea el entorno de modelos y ejecuta una semilla. El primer entrenamiento descarga CIFAR-100 del servidor de sus autores, verifica los archivos y prepara los conjuntos de datos.
+
+```bash
+mamba env create -f entorno/modelos-cuda.yml
+mamba run -n tt1-cuda python experimentos/crecimiento_cifar100/entrenar.py una
+```
+
+En la semilla 4101 el primer aumento ocurrió en el paso 2.400. La capa pasó de 8 a 16 neuronas y terminó con 512 en el paso 9.500. El programa imprime los cambios y la ruta del checkpoint. En un equipo sin esa GPU, crea el entorno de CPU con `mamba env create -f entorno/modelos-cpu.yml` y usa `mamba run -n tt1-modelos` en lugar de `mamba run -n tt1-cuda`. Quien ya tenga el entorno de investigación puede usar `mamba run -n ml-repro-pytorch`. [Hardware y tiempos medidos](documentacion/reproducibilidad.md)
+
+**3. Repetir el experimento completo.** Desde el mismo entorno, el siguiente comando entrena cinco semillas con cinco condiciones por semilla. Reutiliza los entrenamientos completos que encuentre en el mismo dispositivo. Al finalizar, evalúa las 25 redes sobre las 10.000 imágenes oficiales y muestra la discrepancia máxima respecto de los registros publicados.
+
+```bash
+mamba run -n tt1-cuda python experimentos/crecimiento_cifar100/entrenar.py completo
+```
+
+## Probar redes ya entrenadas
+
+| Qué quieres probar | Comando desde la raíz con el entorno `tt1-modelos` activo |
+|---|---|
+| Cargar el organismo de arena en su partida 912 y verificar la trayectoria desde la partida 256 | `python organismo_actual/demostrar.py --verificar-trayectoria` |
+| Continuar esa vida durante ocho partidas de la regla C y medir qué cambia en A, B y C | `python organismo_actual/demostrar.py --tarea C --practicar 8` |
+| Examinar en CPU los pesos de la red que creció desde ocho neuronas | `python experimentos/crecimiento_cifar100/examinar_pesos.py` |
+| Clasificar una fotografía con el diccionario de 600.000 parámetros | `python experimentos/diccionario_visual/clasificar.py --imagen foto.jpg` |
+
+El organismo de arena conserva pesos, genoma, rutas y estado de la poda. Los dos checkpoints de visión se entrenaron para clasificar imágenes y tienen sus propios protocolos. [Organismo actual](organismo_actual/README.md) · [Diccionario visual](experimentos/diccionario_visual/README.md)
+
+## Experimentos y materiales
+
+| Pregunta | Dónde encontrar el experimento |
+|---|---|
+| ¿Cuándo compensa ensanchar una capa? | [Crecimiento en CIFAR-100](experimentos/crecimiento_cifar100/README.md) |
+| ¿Cuántos parámetros se pueden retirar? | [Poda por daño en Fashion-MNIST y CIFAR-100](experimentos/poda_por_dano/README.md) |
+| ¿Qué se recuerda al reactivar una rama? | [Retornos emparejados en el juego de balizas](experimentos/reutilizacion_de_ramas/README.md) |
+| ¿Qué aprende una composición de bloques? | [Diccionario de bloques en CIFAR-100](experimentos/diccionario_visual/README.md) |
+| ¿Cómo cambian los hijos? ¿Qué se conserva entre tareas? | [Herencia y aprendizaje continuo](experimentos/herencia_y_memoria/README.md) |
+
+Para consultar las cuatro comparaciones complementarias basta con `python3 experimentos/comparar.py`. El comando usa la biblioteca estándar. [Mapa del código por pregunta de investigación](implementacion/README.md) · [Entornos, datos y verificación](documentacion/reproducibilidad.md) · [Informe parcial en PDF](informe/entrega_parcial_inf396.pdf) · [Fuente en LaTeX](informe/main.tex)

@@ -1,0 +1,16 @@
+{
+  "schema": "phase5-galaxy2-optimizer-update-certification-config-v1",
+  "status": "PREREGISTERED_NOT_RUN",
+  "seed": 62021001,
+  "valid_programs": 100000,
+  "invalid_programs": 100000,
+  "equivalent_pairs": 25000,
+  "near_miss_pairs": 25000,
+  "cpu_differentials": 10000,
+  "cuda_differentials": 512,
+  "rollbacks": 10000,
+  "checkpoint_roundtrips": 1000,
+  "required_status": "OPTIMIZER_UPDATE_IR_VALIDATED_NOT_DISCOVERY",
+  "scientific_search_allowed_before_pass": false,
+  "results_observed": false
+}

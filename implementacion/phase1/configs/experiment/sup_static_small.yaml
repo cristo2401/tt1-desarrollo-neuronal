@@ -1,0 +1,56 @@
+experiment_id: SUP_STATIC_SMALL
+schema_version: "1.0.0"
+model:
+  id: SUP_STATIC_SMALL
+  family: mlp
+  variant: small
+  input_features: 784
+  hidden_features: [128, 64]
+  num_classes: 10
+  activation: relu
+task:
+  id: FMNIST_STANDARD
+  family: fashion_mnist
+  view: standard
+  data_dir: data/fashion-mnist
+  split_manifest: data/fashion-mnist/splits/seed_20260819.json
+  train_split: train
+  eval_splits: [validation]
+  sealed_test: sealed_test
+  class_pairs: []
+optimizer:
+  name: adamw
+  learning_rate: 0.0003
+  weight_decay: 0.01
+training:
+  epochs: 20
+  batch_size: 128
+  checkpoint_every_steps: 500
+  evaluate_every_steps: 500
+budget:
+  max_parameters: 600000
+  max_vram_bytes: 2147483648
+  max_gpu_seconds: 14400.0
+  max_wall_seconds: 21600.0
+  max_steps: 100000
+  allowed_structural_actions: [NOOP]
+  allowed_training_splits: [train]
+  termination_reasons: [COMPLETED, BUDGET_EXHAUSTED, USER_STOP, FAILURE]
+logging:
+  runs_dir: runs
+  metric_flush_every: 100
+  event_fsync: true
+  schema_version: "1.0.0"
+runtime:
+  device: cpu
+  training_enabled: false
+  deterministic: true
+  num_workers: 0
+  pin_memory: false
+  amp: false
+  seed_python: 20260819
+  seed_numpy: 20260820
+  seed_torch_cpu: 20260821
+  seed_torch_cuda: 20260822
+  seed_dataloader: 20260823
+

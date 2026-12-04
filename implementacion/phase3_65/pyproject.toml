@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurodev-cross-family-memory"
+version = "0.1.0"
+description = "Phase 3.65: task-aware continual transfer across heterogeneous families"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["numpy>=2,<3", "torch>=2.8", "matplotlib>=3.10,<4"]
+
+[project.optional-dependencies]
+dev = ["mypy>=1.17", "pytest>=9,<10", "ruff>=0.12"]
+
+[project.scripts]
+neurodev-phase365-suite = "neurodev_phase365.cli.run_suite:main"
+neurodev-phase365-freeze = "neurodev_phase365.cli.freeze:main"
+neurodev-phase365-infer = "neurodev_phase365.cli.frozen_inference:main"
+neurodev-phase365-relearn = "neurodev_phase365.cli.relearn:main"
+neurodev-phase365-analyze = "neurodev_phase365.cli.analyze:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+packages = ["neurodev_phase365"]
+mypy_path = ["../phase1/src", "../phase2/src", "../phase3/src", "../phase3_5/src"]
+strict = true
+warn_unused_ignores = true

@@ -1,0 +1,229 @@
+schema_version: 4.6.0
+experiment: P4.6-SAFE-LEARNED-STRUCTURAL-CONTROL
+status: PREREGISTERED_NOT_RUN
+
+provenance:
+  phase4_root: ../phase4
+  phase4_freeze: ../phase4/artifacts/neural_campaigns/analysis/global_freeze.json
+  phase4_campaigns: ../phase4/artifacts/neural_campaigns/canonical
+  phase4_config: ../phase4/configs/experiments/neural_evolution.yaml
+  phase45_root: ../phase4_5
+  phase45_freeze: ../phase4_5/artifacts/canonical/analysis/final_freeze.json
+  phase45_aggregate: ../phase4_5/artifacts/canonical/analysis/aggregate.json
+  multidomain_root: ../phase3_5/data_multidomain
+  fashion_data_dir: ../phase1/data/fashion-mnist
+  fashion_split_manifest: ../phase1/data/fashion-mnist/splits/seed_20260819.json
+
+source_seeds: [4601, 4602, 4603]
+pilot_seed: 46059
+
+data_policy:
+  official_test_allowed: false
+  validation_allowed: false
+  discovery_splits: [train, development]
+  evaluation_splits: [train, development]
+  zero_shot_families: [k49lt, cifar100]
+
+fashion:
+  evo_pairs: [[0, 1], [2, 3], [4, 5], [6, 7], [8, 9]]
+  meta_pairs: [[0, 2], [1, 3], [4, 6], [5, 7], [8, 9]]
+
+families:
+  fashion_evo:
+    source: fashion
+    partition: EVO
+    input_features: 784
+    classes: 10
+    task_groups: 5
+    primary_metric: accuracy
+  fashion_meta:
+    source: fashion
+    partition: META
+    input_features: 784
+    classes: 10
+    task_groups: 5
+    primary_metric: accuracy
+  text20:
+    source: multidomain
+    partition: DEVELOPMENT
+    input_features: 4096
+    classes: 20
+    task_groups: 4
+    primary_metric: balanced_accuracy
+  har:
+    source: multidomain
+    partition: DEVELOPMENT
+    input_features: 1152
+    classes: 6
+    task_groups: 3
+    primary_metric: balanced_accuracy
+  k49lt:
+    source: multidomain
+    partition: DEVELOPMENT
+    input_features: 784
+    classes: 49
+    task_groups: 7
+    primary_metric: balanced_accuracy
+  cifar100:
+    source: multidomain
+    partition: DEVELOPMENT
+    input_features: 3072
+    classes: 100
+    task_groups: 5
+    primary_metric: balanced_accuracy
+
+model:
+  architecture: DynamicMLP
+  initial_width: 128
+
+training:
+  steps_per_task: 120
+  batch_size: 256
+  diagnostic_interval: 30
+  probe_size: 384
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  gradient_clip_norm: 5.0
+  replay_capacity: 500
+  replay_add_interval: 5
+  replay_add_count: 24
+  time_scale: 0.25
+
+structure:
+  actions: [NOOP, WIDEN, ADD_BLOCK, PRUNE]
+  hard_parameter_cap: 1500000
+  maximum_prune_damage: 0.01
+  function_tolerance: 0.00001
+  maximum_actions_per_life: 8
+  structural_cooldown: 30
+  widen_units: 64
+  widen_before_add_block: 2
+  minimum_prune_age: 120
+
+controller:
+  algorithm: per_action_ridge
+  seed: 46060
+  ridge_alpha: 1.0
+  margin: 0.005
+  feature_clip_z: 4.0
+  record_exact_propensity: true
+  inverse_propensity_weighting: true
+  maximum_importance_weight: 10.0
+  ood_fallback: NOOP
+  features:
+    - plateau
+    - forgetting
+    - interference
+    - novelty
+    - age_fraction
+    - parameter_pressure
+    - compute_pressure
+    - redundancy
+    - recent_growth
+    - acquisition_slope
+    - retention_slope
+  random_weights:
+    NOOP: 0.35
+    WIDEN: 0.25
+    ADD_BLOCK: 0.25
+    PRUNE: 0.15
+  reward:
+    opportunity_weight: 1.0
+    retention_weight: 0.35
+    adaptation_weight: 0.20
+    cost_weight: 0.10
+    damage_weight: 2.0
+    retention_damage_margin: 0.01
+    estimator: factual_delayed_randomized
+    noop_role: randomized_control_arm
+    horizon_diagnostic_windows: 1
+
+# Contrato de ejecución del runner. Conserva los mismos coeficientes sobre
+# progreso factual diferido; NOOP es el brazo aleatorio de control observacional.
+reward:
+  opportunity_weight: 1.0
+  retention_weight: 0.35
+  adaptation_weight: 0.20
+  cost_weight: 0.10
+  damage_weight: 2.0
+  retention_damage_margin: 0.01
+  invalid_penalty: 1.0
+
+discovery:
+  families: [fashion_evo, text20, har]
+  primary_seeds: [46061, 46062, 46063, 46064, 46065, 46066, 46067, 46068,
+                  46069, 46070, 46071, 46072]
+  reserve_seeds: [46073, 46074, 46075, 46076, 46077, 46078, 46079, 46080]
+  consume_reserve_in_order: true
+  stop_when_coverage_reached: true
+  minimum_valid_transitions: 480
+  minimum_valid_by_action:
+    NOOP: 80
+    WIDEN: 60
+    ADD_BLOCK: 60
+    PRUNE: 40
+  minimum_domains_per_non_noop_action: 2
+  dormant_branch_injection_probability: 0.20
+  active_branch_control_probability: 0.10
+  grouped_diagnostic_folds: 5
+  evaluation_access_allowed: false
+
+freeze:
+  controller_path: artifacts/discovery/controller.json
+  discovery_records_path: artifacts/discovery/transitions.jsonl
+  freeze_path: artifacts/discovery/controller_freeze.json
+  require_coverage: true
+  reject_hash_mismatch: true
+  allow_controller_updates_after_freeze: false
+
+evaluation:
+  families: [fashion_meta, text20, har, k49lt, cifar100]
+  evaluation_seeds: [46101, 46102, 46103, 46104, 46105]
+  conditions:
+    - LEARNED_SAFE
+    - LEARNED_SAFE_G20_LEARN
+    - HEURISTIC_G20_DEV
+    - HEURISTIC_NEUTRAL
+    - NO_GROWTH
+    - RANDOM_SAFE
+    - STATIC_MATCHED
+    - G20_LEARN_ONLY
+  common_random_numbers: true
+  controller_updates: false
+  overwrite_existing: false
+  bootstrap_resamples: 10000
+  bootstrap_confidence: 0.95
+  static_match_target: LEARNED_SAFE_FINAL_PARAMETERS
+
+pruning_probe:
+  seeds: [46201, 46202, 46203, 46204, 46205]
+  widths: [128, 512]
+  dormant_and_active_pairs: true
+  birth_age_steps: 100000
+  expected_function_tolerance: 0.00001
+
+fitness_budget:
+  vram_bytes: 25769803776
+  gpu_seconds_per_life: 45.0
+  flops_reference: 180000000000
+
+runtime:
+  requested_device: cuda
+  deterministic: true
+  fail_on_nondeterminism: true
+  gpu_workers: 4
+  cpu_threads_per_worker: 2
+  minimum_free_vram_bytes: 12884901888
+  maximum_campaign_allocated_vram_bytes: 19327352832
+  ordered_shard_merge: true
+
+gate:
+  require_integrity: true
+  minimum_fashion_learned_minus_g20_dev: 0.0
+  minimum_domains_learned_over_random: 3
+  zero_shot_no_growth_noninferiority_margin: -0.01
+  maximum_parameter_steps_ratio_vs_g20_dev: 1.05
+  minimum_fashion_static_matched_wins_fraction: 0.50
+  minimum_dormant_prune_rate: 0.70
+  maximum_active_prune_false_positive_rate: 0.10
+  maximum_accepted_prune_damage: 0.01

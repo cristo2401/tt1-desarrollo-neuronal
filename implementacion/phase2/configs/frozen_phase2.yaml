@@ -1,0 +1,20 @@
+schema_version: "1.0.0"
+phase: P2_STRUCTURAL_ENGINE
+track: A1_GROW_PRUNE_MANUAL
+decision_source: EXTERNAL_FIXED_SCHEDULE
+allowed_actions: [NOOP, WIDEN, ADD_BLOCK, PRUNE]
+core_model: MLP_SMALL_PHASE1
+generality_model: SMALL_CNN_NO_BATCHNORM
+optimizer: AdamW
+execution: PYTORCH_EAGER_SYNCHRONOUS_SAFE_STEP
+hard_parameter_cap: 1500000
+shadow_split: validation
+cpu_float64_tolerance: 1.0e-8
+gpu_float32_tolerance: 5.0e-4
+gpu_float32_relative_tolerance: 5.0e-5
+prediction_agreement: 1.0
+optimizer_policy: ZERO_NEW_MOMENTS
+rollback: mandatory
+training_enabled: false
+device: cpu
+forbidden: [LEARNED_CONTROLLER, GENOTYPE, EVOLUTION, RL, ASYNC_MUTATION, TEST_DRIVEN_MUTATION]

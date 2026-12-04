@@ -1,0 +1,76 @@
+{
+  "schema": "phase5-sol1-rl-ecology-replication-config-v1",
+  "protocol_id": "RL_ECOLOGY_REPLICATION_V1",
+  "status": "LOCKED_BEFORE_EXECUTION",
+  "confirmatory": false,
+  "scientific_scope": "RETROSPECTIVE_INTERNAL_DEVELOPMENT_ONLY",
+  "seed_namespace": "INTERNAL_DEVELOPMENT",
+  "seeds": [59601, 59602, 59603, 59604, 59605, 59606, 59607, 59608],
+  "conditions": [
+    "NO_PRIMITIVES",
+    "FIXED_REGULATORY_DNA",
+    "PPO_STRUCTURAL",
+    "ALL_COMPATIBLE"
+  ],
+  "inheritance_conditions": ["FULL", "RESET"],
+  "expected_runs": 64,
+  "inference_unit": "SEED",
+  "pairing": {
+    "family_order": "TWO_PERIOD_WILLIAMS_BY_SEED_PARITY",
+    "full_vs_reset_first_life_stream_must_match": true,
+    "base_seed_registry_must_match_within_seed": true,
+    "condition_contrasts_paired_by_seed": true,
+    "inheritance_contrasts_paired_by_seed": true
+  },
+  "pilot_config": {
+    "environment_steps_per_life": 768,
+    "evaluation_steps_per_life": 192,
+    "replay_capacity": 2048,
+    "replay_batch_size": 32,
+    "learning_starts": 96,
+    "dqn_update_interval": 8,
+    "gradient_updates_per_interval": 1,
+    "target_sync_interval": 96,
+    "discount": 0.99,
+    "learning_rate": 0.0003,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "epsilon_decay_steps": 576,
+    "maximum_gradient_norm": 2.0,
+    "structural_decision_interval": 128,
+    "maximum_plan_skills": 5,
+    "ppo_hidden_dimension": 24,
+    "ppo_learning_rate": 0.0003,
+    "ppo_epochs": 2,
+    "ppo_minibatch_lives": 1,
+    "ppo_minimum_rollout_decisions": 3,
+    "device": "cuda"
+  },
+  "statistics": {
+    "bootstrap_method": "DETERMINISTIC_HIERARCHICAL_PERCENTILE_95",
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 596000001,
+    "confidence_level": 0.95,
+    "minimum_seeds": 6,
+    "missing_value_policy": "NULL_NO_IMPUTATION",
+    "multiple_testing_status": "EXPLORATORY_NO_MULTIPLICITY_CLAIMS"
+  },
+  "source_pins": {
+    "rl_ecology_pilot_py_sha256": "effd1bbc0f42e75bc89b26ea31a57f4a66e415288e1e4889da753be2e6cc3959",
+    "cartpole_config_sha256": "1e94667bc12dcd05064093dd231972a20a604b25fa5056d0ad58ea2795070d65",
+    "acrobot_config_sha256": "df8947d8c9fe4414ebf31962a01c0889390ce4afe169f3b1036b41715fd7511b"
+  },
+  "execution": {
+    "mamba_environment": "ml-repro-pytorch",
+    "required_acknowledgement": "ACK_RUN_RL_ECOLOGY_REPLICATION_V1",
+    "default_gpu_workers": 1,
+    "artifact_name_template": "{seed}_{condition}_{inheritance}.json",
+    "no_overwrite": true
+  },
+  "claims": {
+    "confirmatory_allowed": false,
+    "causal_superiority_allowed": false,
+    "retrospective_comparison_allowed": true,
+    "official_validation_or_test_allowed": false
+  }
+}

@@ -1,0 +1,30 @@
+schema_version: 3.6.0
+experiment_id: P36-CIFAR100-CI5
+stream: cifar100_ci5
+source_manifest: ../phase3_5/data_multidomain/cifar100/manifest.json
+tasks: 5
+condition: ADAPTIVE_PRUNE
+runtime: {device: cuda, deterministic: true, seed: 5001}
+model:
+  core_width: 8
+  branch_widths: [16, 32, 64, 128, 256, 512]
+  hard_parameter_cap: 12000000
+training:
+  steps_per_task: 1800
+  batch_size: 256
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  diagnostic_interval: 100
+  report_interval: 300
+  gradient_clip_norm: 5.0
+controller:
+  warmup_steps: 300
+  cooldown_steps: 300
+  persistence_windows: 2
+  plateau_window: 3
+  plateau_relative_improvement: 0.004
+  target_metric: 0.45
+  pressure_threshold: 0.48
+pruning: {enabled: true, maximum_task_damage: 0.020, minimum_branch_age_tasks: 1}
+relearning: {maximum_steps: 800, evaluation_interval: 50, targets: [0.90, 0.95, 1.00]}
+logging: {runs_dir: runs, artifacts_dir: artifacts}

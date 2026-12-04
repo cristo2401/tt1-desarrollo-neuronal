@@ -1,0 +1,1 @@
+"""Genealogía heredable y reconstruible."""

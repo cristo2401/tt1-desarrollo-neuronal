@@ -1,0 +1,22 @@
+{
+  "donors": [0],
+  "child_seeds": [59101, 59102, 59103, 59104, 59105, 59106],
+  "conditions": [
+    "FULL_INHERITED",
+    "FULL_RESET",
+    "EXPRESSION_PLAN_ONLY",
+    "WEIGHTS_ONLY",
+    "PRIMITIVES_ONLY",
+    "REGULATOR_ONLY"
+  ],
+  "controllers": [
+    "NOOP_SAFE",
+    "FIXED_HEURISTIC",
+    "RANDOM_SAFE",
+    "BANDIT_ONLY",
+    "LIFECYCLE_CQL",
+    "ALL_ACTIVE"
+  ],
+  "config_sha256": "745654c22d946dd8199bae9131b3fac1638b8e6b405257d5830497f383daedf3",
+  "source_sha256": "dac65d0167a340ec9ac1ccb97d62e388ece3fd127a95fc9075a4d9697301676d"
+}

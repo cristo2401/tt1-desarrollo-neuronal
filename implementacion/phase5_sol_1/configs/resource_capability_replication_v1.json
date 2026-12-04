@@ -1,0 +1,40 @@
+{
+  "schema_version": "phase5-sol1-resource-capability-locked-v1",
+  "status": "LOCKED_BEFORE_CAMPAIGN",
+  "evidence_class": "RETROSPECTIVE_MECHANISTIC_DISCOVERY",
+  "confirmatory_claims_allowed": false,
+  "locked_seeds": [59701, 59702, 59703, 59704, 59705, 59706],
+  "capability": "distant_binding",
+  "target_skill_plan": ["GLOBAL_ATTENTION"],
+  "conditions": [
+    "TARGET",
+    "NO_PRIMITIVES_RESOURCE_SHAM",
+    "STATIC_PARAMETER_MATCHED",
+    "STATIC_TRAIN_MAC_MATCHED"
+  ],
+  "pilot_config": {
+    "pairs_per_split": 32,
+    "batch_size": 16,
+    "optimizer_updates": 80,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "maximum_gradient_norm": 2.0,
+    "static_widths": [48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128],
+    "static_depths": [1, 2, 3],
+    "device": "cuda"
+  },
+  "matching": {
+    "stage": "PRE_OUTCOME_RESOURCE_MATCH",
+    "closed_grid": true,
+    "parameter_tolerance": 0.01,
+    "train_mac_tolerance": 0.05,
+    "task_scores_permitted": false,
+    "no_feasible_policy": "STOP_WITH_NO_FEASIBLE_ARTIFACT"
+  },
+  "execution": {
+    "mamba_environment": "ml-repro-pytorch",
+    "parallel_workers_default": 2,
+    "parallel_workers_maximum": 6,
+    "overwrite_allowed": false
+  }
+}

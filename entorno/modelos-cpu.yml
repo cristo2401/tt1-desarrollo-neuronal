@@ -1,0 +1,20 @@
+name: tt1-modelos
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - pytorch[version='>=2.8,<3',build='cpu*']
+  - numpy>=2,<3
+  - scipy
+  - scikit-learn>=1.7,<2
+  - matplotlib-base>=3.10,<4
+  - pillow>=10
+  - omegaconf>=2.3,<3
+  - gymnasium>=1.2,<2
+  - filelock
+  - hydra-core
+  - polars
+  - pyarrow
+  - psutil
+  - pyyaml

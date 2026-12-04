@@ -1,0 +1,704 @@
+"""Campaña reanudable Phase 4.87."""
+
+from __future__ import annotations
+
+import gc
+import math
+import platform
+import socket
+import time
+from pathlib import Path
+from typing import Any, cast
+
+import joblib  # type: ignore[import-untyped]
+import numpy as np
+import torch
+from neurodev_phase2.morphisms.compaction import parameter_count
+from neurodev_phase4.evaluation.neural_lifetime import _move_optimizer
+from neurodev_phase4.genome.birth import BirthSpec, birth_organism
+from neurodev_phase45.evaluation import nearest_static_width
+from neurodev_phase45.genomes import SourceGenomes
+from neurodev_phase46.controller import StructuralAction
+from neurodev_phase46.data import TaskData
+from neurodev_phase46.evaluation import _inject_branch, run_heuristic_lifetime
+from neurodev_phase46.io import (
+    append_jsonl,
+    canonical_sha256,
+    read_json,
+    read_jsonl,
+    sha256_file,
+    tree_sha256,
+    write_json,
+)
+from neurodev_phase46.runner import _execute_action
+from neurodev_phase47.runtime import _functional_redundancy_proxy, run_policy_lifetime47
+from neurodev_phase475.controller import ControllerBundle
+from neurodev_phase485.controller import FittedQModel, RLControllerBundle, genome_context
+from neurodev_phase485.transitions import from_lifetime
+from neurodev_phase486.campaign import Phase486Campaign as FrozenPhase486Campaign
+from omegaconf import OmegaConf
+
+from neurodev_phase487.controller import SupportSanitizedPolicy
+from neurodev_phase487.data import CIFAR10TrainReserved
+
+
+class Phase487Campaign(FrozenPhase486Campaign):
+    def __init__(self, project: Path, config_path: Path, device: torch.device) -> None:
+        super().__init__(project, config_path, device)
+        provenance = self.config["provenance"]
+        self.phase486_root = (self.project / str(provenance["phase486_root"])).resolve()
+        self.p486 = FrozenPhase486Campaign(
+            self.phase486_root,
+            self.phase486_root / "configs" / "canonical.yaml",
+            device,
+        )
+        self._cifar10: CIFAR10TrainReserved | None = None
+
+    def preregister(self) -> dict[str, Any]:
+        path = self.artifacts / "preregistration_freeze.json"
+        if path.exists():
+            frozen = read_json(path)
+            self.verify_preregistration(frozen)
+            return frozen
+        tracked = self._tracked_files()
+        payload: dict[str, Any] = {
+            "schema_version": "4.87.0",
+            "status": "PREREGISTERED_FROZEN_NOT_RUN",
+            "created_at_unix": time.time(),
+            "config_sha256": sha256_file(self.config_path),
+            "protocol_sha256": sha256_file(self.project / "docs" / "PROTOCOL.md"),
+            "phase487_tree_sha256": tree_sha256(self.project, tracked),
+            "tracked_files": [str(item.relative_to(self.project)) for item in tracked],
+            "input_hashes": self._input_hashes(),
+            "official_test_used": False,
+            "validation_used": False,
+        }
+        payload["freeze_sha256"] = canonical_sha256(payload)
+        write_json(path, payload)
+        return payload
+
+    def verify_preregistration(self, payload: dict[str, Any] | None = None) -> None:
+        frozen = payload or read_json(self.artifacts / "preregistration_freeze.json")
+        content = {key: value for key, value in frozen.items() if key != "freeze_sha256"}
+        if canonical_sha256(content) != frozen["freeze_sha256"]:
+            raise RuntimeError("Phase 4.87 preregistration content changed")
+        if sha256_file(self.config_path) != frozen["config_sha256"]:
+            raise RuntimeError("Phase 4.87 config changed after preregistration")
+        tracked = [self.project / str(item) for item in frozen["tracked_files"]]
+        if tree_sha256(self.project, tracked) != frozen["phase487_tree_sha256"]:
+            raise RuntimeError("Phase 4.87 code/protocol changed after preregistration")
+        if self._input_hashes() != frozen["input_hashes"]:
+            raise RuntimeError("a frozen Phase 4.87 input changed")
+
+    def run_pilot(self) -> dict[str, Any]:
+        self.verify_preregistration()
+        output = self.artifacts / f"pilot_{int(self.config['pilot_seed'])}"
+        summary_path = output / "summary.json"
+        if summary_path.exists():
+            return read_json(summary_path)
+        distilled, rows = self._fit_distillation()
+        family = "fashion_meta"
+        spec = self.family_spec(family)
+        source = self.base.sources()[int(self.config["source_seeds"][0])]
+        scenario = self.base.scenario(int(self.config["pilot_seed"]), family)
+        policy = self._stable_policy(
+            family,
+            "g20_learning",
+            spec,
+            self.p475._load_bundle()[0],
+            self.p48._load_controllers()[0],
+            scenario.streams.structure,
+        )
+        payload = run_policy_lifetime47(
+            genome=source.dev_neutral_learn_g20,
+            data=self.data(family),
+            config=self.base.p47_lifetime_config,
+            device=self.device,
+            scenario=scenario,
+            family=family,
+            input_features=int(spec["input_features"]),
+            classes=int(spec["classes"]),
+            initial_width=int(self.config["model"]["initial_width"]),
+            policy=policy,
+        )
+        summary = {
+            "schema_version": "4.87.0",
+            "status": "PILOT_PASSED",
+            "lives": 1,
+            "finite": _finite(payload),
+            "all_feasible": bool(payload["metrics"]["feasible"]),
+            "distillation_transitions": len(rows),
+            "distilled_actions": sorted(action.value for action in distilled.q.estimators),
+            "cifar10_evidence": self._cifar_data().evidence,
+            "official_test_used": False,
+            "validation_used": False,
+        }
+        if not summary["finite"] or not summary["all_feasible"]:
+            summary["status"] = "PILOT_FAILED"
+        write_json(summary_path, summary)
+        return summary
+
+    def train_distillation(self) -> dict[str, Any]:
+        self.verify_preregistration()
+        pilot = read_json(
+            self.artifacts / f"pilot_{int(self.config['pilot_seed'])}" / "summary.json"
+        )
+        if pilot["status"] != "PILOT_PASSED":
+            raise RuntimeError("Phase 4.87 training requires a passed pilot")
+        output = self.artifacts / "distillation"
+        if (output / "controller_freeze.json").exists():
+            return read_json(output / "summary.json")
+        distilled, rows = self._fit_distillation()
+        output.mkdir(parents=True, exist_ok=True)
+        joblib.dump(distilled, output / "distilled_controller.joblib", compress=3)
+        for row in rows:
+            append_jsonl(output / "transitions.jsonl", row)
+        routes = {
+            "g20_learning": dict(self.config["stable_routing"]["routes_g20"]),
+            "neutral": dict(self.config["stable_routing"]["routes_neutral"]),
+        }
+        write_json(output / "stable_routes.json", {"schema_version": "4.87.0", "routes": routes})
+        counts = {
+            action.value: sum(str(row["action"]) == action.value for row in rows)
+            for action in StructuralAction
+        }
+        distill = self.config["distillation"]
+        checks = {
+            "minimum_total": len(rows) >= int(distill["minimum_total_transitions"]),
+            "minimum_actions": all(
+                counts[str(action)] >= int(minimum)
+                for action, minimum in distill["minimum_action_counts"].items()
+            ),
+            "finite": all(math.isfinite(float(row["reward"])) for row in rows),
+            "families": len({str(row["family"]) for row in rows}) >= 5,
+        }
+        if not all(checks.values()):
+            raise RuntimeError(f"distillation coverage failed: {checks}, counts={counts}")
+        freeze: dict[str, Any] = {
+            "schema_version": "4.87.0",
+            "status": "STABLE_ROUTES_AND_DISTILLED_FQI_FROZEN",
+            "created_at_unix": time.time(),
+            "controller_sha256": sha256_file(output / "distilled_controller.joblib"),
+            "routes_sha256": sha256_file(output / "stable_routes.json"),
+            "transitions_sha256": sha256_file(output / "transitions.jsonl"),
+            "dataset_sha256": canonical_sha256(rows),
+            "preregistration_freeze_sha256": read_json(
+                self.artifacts / "preregistration_freeze.json"
+            )["freeze_sha256"],
+            "coverage_checks": checks,
+            "allow_updates_after_freeze": False,
+            "official_test_used": False,
+            "validation_used": False,
+        }
+        freeze["freeze_sha256"] = canonical_sha256(freeze)
+        write_json(output / "controller_freeze.json", freeze)
+        summary = {
+            "schema_version": "4.87.0",
+            "status": "DISTILLATION_FROZEN",
+            "transitions": len(rows),
+            "action_counts": counts,
+            "routes": routes,
+            "coverage_checks": checks,
+            "controller_freeze_sha256": freeze["freeze_sha256"],
+        }
+        write_json(output / "summary.json", summary)
+        return summary
+
+    def run_evaluation_shard(self, shard_index: int, shard_count: int) -> dict[str, Any]:
+        if not 0 <= shard_index < shard_count:
+            raise ValueError("invalid shard index")
+        distilled, frozen = self._load_distilled()
+        selective = self.p486._load_learned()[1]
+        bundle475, frozen475 = self.p475._load_bundle()
+        bundle48, _, frozen48 = self.p48._load_controllers()
+        output = self.artifacts / "canonical" / "shards"
+        path = output / f"lives_shard_{shard_index:02d}.jsonl"
+        completed = {str(row["record_key"]) for row in read_jsonl(path)}
+        evaluation = self.config["evaluation"]
+        cells = [
+            (str(family), int(source), int(seed))
+            for family in evaluation["families"]
+            for source in self.config["source_seeds"]
+            for seed in evaluation["seeds"]
+        ]
+        assigned = [cell for index, cell in enumerate(cells) if index % shard_count == shard_index]
+        for family, source_seed, seed in assigned:
+            source = self.base.sources()[source_seed]
+            spec = self.family_spec(family)
+            scenario = self.base.scenario(seed, family)
+            conditions = [str(value) for value in evaluation["conditions"]]
+            offset = (seed + source_seed + sum(ord(char) for char in family)) % len(conditions)
+            ordered = [*conditions[offset:], *conditions[:offset]]
+            target: int | None = None
+            deferred = False
+            for condition in ordered:
+                if condition == "STATIC87_MATCHED" and target is None:
+                    deferred = True
+                    continue
+                row = self._evaluation_life487(
+                    condition,
+                    source,
+                    source_seed,
+                    seed,
+                    family,
+                    spec,
+                    scenario,
+                    distilled,
+                    selective,
+                    bundle475,
+                    bundle48,
+                    frozen,
+                    frozen475,
+                    frozen48,
+                    completed,
+                    path,
+                    target,
+                )
+                if condition == "STABLE87_G20":
+                    target = int(row["detail"]["parameters_final"])
+            if deferred:
+                if target is None:
+                    raise RuntimeError("main condition missing before static")
+                self._evaluation_life487(
+                    "STATIC87_MATCHED",
+                    source,
+                    source_seed,
+                    seed,
+                    family,
+                    spec,
+                    scenario,
+                    distilled,
+                    selective,
+                    bundle475,
+                    bundle48,
+                    frozen,
+                    frozen475,
+                    frozen48,
+                    completed,
+                    path,
+                    target,
+                )
+            gc.collect()
+            self.base._empty_cache()
+        rows = read_jsonl(path)
+        summary = {
+            "schema_version": "4.87.0",
+            "status": "SHARD_COMPLETED",
+            "shard_index": shard_index,
+            "shard_count": shard_count,
+            "assigned_cells": len(assigned),
+            "lives": len(rows),
+            "records_sha256": canonical_sha256(rows),
+            "controller_freeze_sha256": frozen["freeze_sha256"],
+        }
+        write_json(output / f"summary_shard_{shard_index:02d}.json", summary)
+        return summary
+
+    def merge(self, shard_count: int) -> dict[str, Any]:
+        _, frozen = self._load_distilled()
+        canonical = self.artifacts / "canonical"
+        merged = canonical / "lives.jsonl"
+        if merged.exists():
+            raise RuntimeError("canonical lives already merged")
+        rows: list[dict[str, Any]] = []
+        for index in range(shard_count):
+            summary = read_json(canonical / "shards" / f"summary_shard_{index:02d}.json")
+            part = read_jsonl(canonical / "shards" / f"lives_shard_{index:02d}.jsonl")
+            if (
+                summary["status"] != "SHARD_COMPLETED"
+                or canonical_sha256(part) != summary["records_sha256"]
+            ):
+                raise RuntimeError(f"invalid shard {index}")
+            rows.extend(part)
+        rows.sort(key=lambda row: str(row["record_key"]))
+        expected = (
+            len(self.config["evaluation"]["families"])
+            * len(self.config["source_seeds"])
+            * len(self.config["evaluation"]["seeds"])
+            * len(self.config["evaluation"]["conditions"])
+        )
+        if len(rows) != expected or len({row["record_key"] for row in rows}) != expected:
+            raise RuntimeError(f"expected {expected} unique lives")
+        for row in rows:
+            append_jsonl(merged, row)
+        manifest = {
+            "schema_version": "4.87.0",
+            "status": "EVALUATION_COMPLETED",
+            "host": socket.gethostname(),
+            "platform": platform.platform(),
+            "python": platform.python_version(),
+            "torch": torch.__version__,
+            "cuda": torch.version.cuda,
+            "device": str(self.device),
+            "shards": shard_count,
+            "lives": len(rows),
+            "records_sha256": canonical_sha256(rows),
+            "controller_freeze_sha256": frozen["freeze_sha256"],
+            "official_test_used": False,
+            "validation_used": False,
+        }
+        write_json(canonical / "manifest.json", manifest)
+        return manifest
+
+    def run_pruning_probe(self) -> dict[str, Any]:
+        _, frozen = self._load_distilled()
+        bundle475, _ = self.p475._load_bundle()
+        bundle48 = self.p48._load_controllers()[0]
+        canonical = self.artifacts / "canonical"
+        path = canonical / "pruning_probe.json"
+        if path.exists():
+            return read_json(path)
+        transitions = read_jsonl(self.artifacts / "distillation" / "transitions.jsonl")
+        base_context = np.median(np.asarray([row["context"][:11] for row in transitions]), axis=0)
+        family = "fashion_meta"
+        spec = self.family_spec(family)
+        source = self.base.sources()[int(self.config["source_seeds"][0])]
+        structure = self.base.p47_lifetime_config["structure"]
+        maturity = int(structure["minimum_prune_age"])
+        hard_cap = int(structure["hard_parameter_cap"])
+        rows: list[dict[str, Any]] = []
+        for seed_value in self.config["pruning_probe"]["seeds"]:
+            seed = int(seed_value)
+            scenario = self.base.scenario(seed, family)
+            tasks = self.data(family).tasks(scenario.partition, scenario.task_order_seed)
+            for width_value in self.config["pruning_probe"]["widths"]:
+                width = int(width_value)
+                for branch in ("dormant", "active_control"):
+                    organism = birth_organism(
+                        source.neutral,
+                        BirthSpec(
+                            birth_id=f"p487-probe-{seed}-{width}-{branch}",
+                            birth_seed=scenario.streams.birth,
+                            replay_seed=scenario.streams.replay,
+                            input_features=int(spec["input_features"]),
+                            hidden_width=width,
+                            classes=int(spec["classes"]),
+                        ),
+                    )
+                    _inject_branch(organism, branch, scenario.streams.mutation)
+                    model = organism.model.to(self.device)
+                    _move_optimizer(organism.optimizer, self.device)
+                    births = [-100_000]
+                    redundancy = _functional_redundancy_proxy(
+                        model,
+                        tasks[:1],
+                        births,
+                        maturity,
+                        maturity,
+                        self.device,
+                        int(self.config["training"]["probe_size"]),
+                        float(structure["maximum_prune_damage"]),
+                    )
+                    context = [float(value) for value in base_context]
+                    context[4] = 0.75
+                    context[5] = parameter_count(model) / hard_cap
+                    context[6] = context[5]
+                    context[7] = redundancy
+                    policy = self._stable_policy(
+                        family,
+                        "g20_learning",
+                        spec,
+                        bundle475,
+                        bundle48,
+                        scenario.streams.structure,
+                    )
+                    action = policy.select(
+                        tuple(context), (StructuralAction.NOOP, StructuralAction.PRUNE)
+                    )
+                    _, _, _, outcome = _execute_action(
+                        action,
+                        model,
+                        organism.optimizer,
+                        tasks[0],
+                        tasks[:1],
+                        births,
+                        maturity,
+                        structure,
+                        self.device,
+                        int(self.config["training"]["probe_size"]),
+                    )
+                    rows.append(
+                        {
+                            "probe_key": f"P487-PRUNE:{seed}:{width}:{branch}",
+                            "seed": seed,
+                            "width": width,
+                            "branch_type": branch,
+                            "redundancy": redundancy,
+                            "selected_action": action.value,
+                            "accepted": action is StructuralAction.PRUNE and outcome.committed,
+                            "damage": outcome.damage,
+                            "reason": outcome.reason,
+                        }
+                    )
+        payload = {
+            "schema_version": "4.87.0",
+            "status": "COMPLETED",
+            "controller_freeze_sha256": frozen["freeze_sha256"],
+            "controller_updated": False,
+            "rows": rows,
+            "rows_sha256": canonical_sha256(rows),
+        }
+        write_json(path, payload)
+        return payload
+
+    def data(self, family: str) -> TaskData:
+        if family == "cifar10_holdout":
+            return cast(TaskData, self._cifar_data())
+        return super().data(family)
+
+    def _cifar_data(self) -> CIFAR10TrainReserved:
+        if self._cifar10 is None:
+            path = (
+                self.project / str(self.config["provenance"]["cifar10_train_directory"])
+            ).resolve()
+            self._cifar10 = CIFAR10TrainReserved(path)
+        return self._cifar10
+
+    def _fit_distillation(self) -> tuple[RLControllerBundle, list[dict[str, Any]]]:
+        base = read_jsonl(
+            (self.project / str(self.config["distillation"]["base_transitions"])).resolve()
+        )
+        lives = read_jsonl(
+            (self.project / str(self.config["distillation"]["expert_lives"])).resolve()
+        )
+        expert_map = dict(self.config["distillation"]["expert_condition_by_family"])
+        rows = list(base)
+        for life in lives:
+            family = str(life["family"])
+            if family not in expert_map or str(life["condition"]) != str(expert_map[family]):
+                continue
+            source_seed = int(life["source_seed"])
+            source = self.base.sources()[source_seed]
+            spec = self.family_spec(family)
+            converted = from_lifetime(
+                life_key=f"P487-EXPERT:{life['record_key']}",
+                family=family,
+                detail=cast(dict[str, Any], life["detail"]),
+                input_features=int(spec["input_features"]),
+                classes=int(spec["classes"]),
+                tasks=int(spec["task_groups"]),
+                genome_profile="g20_learning",
+                genome_features=genome_context(source.dev_neutral_learn_g20),
+                hard_cap=int(self.config["structure"]["hard_parameter_cap"]),
+                reward_config=cast(dict[str, Any], self.config["reward"]),
+            )
+            for row in converted:
+                row["schema_version"] = "4.87.0"
+                row["origin"] = "P487_MULTIEXPERT_DISTILLATION"
+            rows.extend(converted)
+        q = FittedQModel.fit(rows, cast(dict[str, Any], self.config["rl"]))
+        teacher = self.p475._load_bundle()[0]
+        return RLControllerBundle(q, teacher.prune, teacher), rows
+
+    def _load_distilled(self) -> tuple[RLControllerBundle, dict[str, Any]]:
+        self.verify_preregistration()
+        output = self.artifacts / "distillation"
+        frozen = read_json(output / "controller_freeze.json")
+        content = {key: value for key, value in frozen.items() if key != "freeze_sha256"}
+        if canonical_sha256(content) != frozen["freeze_sha256"]:
+            raise RuntimeError("Phase 4.87 controller freeze changed")
+        for name, key in (
+            ("distilled_controller.joblib", "controller_sha256"),
+            ("stable_routes.json", "routes_sha256"),
+            ("transitions.jsonl", "transitions_sha256"),
+        ):
+            if sha256_file(output / name) != frozen[key]:
+                raise RuntimeError(f"Phase 4.87 {name} hash mismatch")
+        return cast(RLControllerBundle, joblib.load(output / "distilled_controller.joblib")), frozen
+
+    def _stable_policy(
+        self,
+        family: str,
+        profile: str,
+        spec: dict[str, Any],
+        bundle475: ControllerBundle,
+        bundle48: Any,
+        seed: int,
+    ) -> Any:
+        key = "routes_neutral" if profile == "neutral" else "routes_g20"
+        candidate = str(
+            self.config["stable_routing"][key].get(family, self.config["stable_routing"]["default"])
+        )
+        alias = str(self.config["stable_routing"]["aliases"].get(family, family))
+        if candidate == "P48":
+            return self.p48._policy(bundle48, alias, spec, seed=seed)
+        if candidate == "P475_SANITIZED":
+            base = self.p475._policy(bundle475, alias, spec)
+            return SupportSanitizedPolicy(
+                base,
+                input_features=int(spec["input_features"]),
+                classes=int(spec["classes"]),
+                tasks=int(spec["task_groups"]),
+            )
+        raise ValueError(f"unknown stable route {candidate}")
+
+    def _evaluation_life487(
+        self,
+        condition: str,
+        source: SourceGenomes,
+        source_seed: int,
+        evaluation_seed: int,
+        family: str,
+        spec: dict[str, Any],
+        scenario: Any,
+        distilled: RLControllerBundle,
+        selective: RLControllerBundle,
+        bundle475: ControllerBundle,
+        bundle48: Any,
+        frozen: dict[str, Any],
+        frozen475: dict[str, Any],
+        frozen48: dict[str, Any],
+        completed: set[str],
+        path: Path,
+        static_target: int | None,
+    ) -> dict[str, Any]:
+        key = f"EVALUATION:{family}:{source_seed}:{evaluation_seed}:{condition}"
+        if key in completed:
+            return next(row for row in read_jsonl(path) if row["record_key"] == key)
+        initial_width = int(self.config["model"]["initial_width"])
+        audit: dict[str, Any] | None = None
+        policy_conditions = {
+            "STABLE87_G20",
+            "STABLE87_NEUTRAL",
+            "DISTILLED87_G20",
+            "SELECTIVE86_G20",
+            "RL48_G20",
+            "P475_G20",
+            "P475_NEUTRAL",
+        }
+        if condition in policy_conditions:
+            profile = (
+                "neutral" if condition in {"STABLE87_NEUTRAL", "P475_NEUTRAL"} else "g20_learning"
+            )
+            genome = self._genome(source, profile)
+            alias = str(self.config["stable_routing"]["aliases"].get(family, family))
+            if condition.startswith("STABLE87"):
+                policy = self._stable_policy(
+                    family, profile, spec, bundle475, bundle48, scenario.streams.structure
+                )
+            elif condition == "DISTILLED87_G20":
+                policy = self._policy(
+                    distilled, family, spec, genome, profile, seed=scenario.streams.structure
+                )
+            elif condition == "SELECTIVE86_G20":
+                policy = self._policy(
+                    selective, family, spec, genome, profile, seed=scenario.streams.structure
+                )
+            elif condition == "RL48_G20":
+                policy = self.p48._policy(bundle48, alias, spec, seed=scenario.streams.structure)
+            else:
+                policy = self.p475._policy(bundle475, alias, spec)
+            payload = run_policy_lifetime47(
+                genome=genome,
+                data=self.data(family),
+                config=self.base.p47_lifetime_config,
+                device=self.device,
+                scenario=scenario,
+                family=family,
+                input_features=int(spec["input_features"]),
+                classes=int(spec["classes"]),
+                initial_width=initial_width,
+                policy=policy,
+            )
+            audit = {
+                **policy.audit_dict(),
+                "genome_profile": profile,
+                "stable_route": str(
+                    self.config["stable_routing"][
+                        "routes_neutral" if profile == "neutral" else "routes_g20"
+                    ].get(family, self.config["stable_routing"]["default"])
+                ),
+                "controller_freezes": {
+                    "p487": frozen["freeze_sha256"],
+                    "p475": frozen475["freeze_sha256"],
+                    "p48": frozen48["freeze_sha256"],
+                },
+            }
+        else:
+            mapping = {
+                "HEURISTIC_G20_DEV": (source.dev_g20_learn_neutral, True),
+                "NO_GROWTH_G20_LEARN": (source.dev_neutral_learn_g20, False),
+                "STATIC87_MATCHED": (source.dev_neutral_learn_g20, False),
+            }
+            if condition not in mapping:
+                raise ValueError(f"unknown Phase 4.87 condition {condition}")
+            genome, growth = mapping[condition]
+            if condition == "STATIC87_MATCHED":
+                if static_target is None:
+                    raise RuntimeError("static match requires target")
+                initial_width = nearest_static_width(
+                    int(spec["input_features"]), int(spec["classes"]), static_target
+                )
+            payload = run_heuristic_lifetime(
+                genome=genome,
+                data=self.data(family),
+                config=self.base.p47_lifetime_config,
+                device=self.device,
+                scenario=scenario,
+                family=family,
+                input_features=int(spec["input_features"]),
+                classes=int(spec["classes"]),
+                initial_width=initial_width,
+                allow_growth=growth,
+            )
+        row = {
+            "schema_version": "4.87.0",
+            "record_key": key,
+            "experiment": "P487_FROZEN_EVALUATION",
+            "condition": condition,
+            "source_seed": source_seed,
+            "evaluation_seed": evaluation_seed,
+            "controller_freeze_sha256": frozen["freeze_sha256"],
+            "controller_updated": False,
+            "policy_audit": audit,
+            **payload,
+        }
+        if condition == "STATIC87_MATCHED":
+            row["matched_target_parameters"] = static_target
+            row["matched_parameter_error"] = int(payload["detail"]["parameters_final"]) - int(
+                cast(int, static_target)
+            )
+        append_jsonl(path, row)
+        completed.add(key)
+        return row
+
+    def _input_hashes(self) -> dict[str, str]:
+        hashes = super()._input_hashes()
+        provenance = self.config["provenance"]
+        for key in (
+            "phase486_preregistration",
+            "phase486_amendment",
+            "phase486_controller_genome",
+            "phase486_selective_controller",
+            "phase486_selective_transitions",
+            "phase486_controller_freeze",
+            "phase486_evaluation",
+            "phase486_final_freeze",
+        ):
+            hashes[key] = sha256_file((self.project / str(provenance[key])).resolve())
+        directory = (self.project / str(provenance["cifar10_train_directory"])).resolve()
+        for path in sorted(directory.glob("data_batch_*.bin")):
+            hashes[f"cifar10_{path.name}"] = sha256_file(path)
+        return hashes
+
+
+def load_campaign(project: Path, config_path: Path | None = None) -> Phase487Campaign:
+    path = config_path or project / "configs" / "canonical.yaml"
+    config = _load_yaml(path)
+    requested = str(config["runtime"]["requested_device"])
+    if requested == "cuda" and not torch.cuda.is_available():
+        raise RuntimeError("Phase 4.87 requires CUDA")
+    torch.set_num_threads(int(config["runtime"]["cpu_threads_per_worker"]))
+    torch.use_deterministic_algorithms(bool(config["runtime"]["deterministic"]), warn_only=False)
+    return Phase487Campaign(project, path, torch.device(requested))
+
+
+def _load_yaml(path: Path) -> dict[str, Any]:
+    return cast(dict[str, Any], OmegaConf.to_container(OmegaConf.load(path), resolve=True))
+
+
+def _finite(row: dict[str, Any]) -> bool:
+    return all(
+        math.isfinite(float(row["metrics"][key]))
+        for key in ("performance", "adaptation", "retention", "scalar_control")
+    )

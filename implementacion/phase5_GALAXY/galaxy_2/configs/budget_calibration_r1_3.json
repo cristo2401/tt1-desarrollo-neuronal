@@ -1,0 +1,27 @@
+{
+  "schema": "phase5-galaxy2-r13-pilot-config-v1",
+  "revision": "GALAXY.2-R1.3",
+  "status": "FULL_FUNNEL_HARDWARE_CALIBRATION_NOT_EFFICACY",
+  "seed_namespace": "GALAXY2_R13_20261015_FULL_BUDGET_CALIBRATION",
+  "replicates": 1,
+  "methods": ["UNIFORM_RANDOM_P0", "MAP_ELITES"],
+  "mechanisms": ["SET_COPY", "SEQUENCE_EPISODIC", "GRID_DISTANT"],
+  "funnel": {
+    "maximum_proposals": 4096, "short_unique": 512, "short_updates": 32,
+    "medium_global_top": 32, "medium_niche_top": 32, "medium_audit": 32,
+    "medium_updates": 128, "medium_seeds": 3,
+    "long_top": 8, "long_audit": 8, "long_updates": 512, "long_seeds": 8,
+    "dataset_examples": 256, "batch_size": 32
+  },
+  "controls": "CHAMPION_FROZEN_ON_LONG_SEARCH_INNER_BEFORE_LOCKED_PANELS",
+  "hardware_selection": "WALL_TIME_AND_RESOURCE_HEADROOM_NOT_SCIENTIFIC_OUTCOMES",
+  "calibration_results_in_scientific_campaign": false,
+  "sequential_efficacy_stopping": false,
+  "max_workers": 12,
+  "minimum_available_ram_gib": 12,
+  "minimum_free_vram_gib": 8,
+  "checkpoint_interval_updates": 16,
+  "automatic_full_campaign_after_pilot": false,
+  "galaxy2_advance_allowed": false,
+  "confirmatory_claims_allowed": false
+}

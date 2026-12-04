@@ -1,0 +1,19 @@
+\subsection{Primitivas: atención, memoria y procesamiento espacial}
+SOL.1 activó atención en un ensayo controlado de señales distantes: $100$\,\% frente
+a $57{,}3$\,\% de una MLP con MAC comparables ($n=6$, exploratorio).
+Esto muestra su utilidad local, no su descubrimiento autónomo~\citep{tt1sol1}.
+En GALAXY.4.6-R2, priorizar propuestas sensibles a posiciones elevó la precisión
+GRID de $51{,}79$ a $58{,}52$\,\% frente a muestreo uniforme ($n=32$);
+una CNN de referencia rondó $94$\,\% con otra arquitectura~\citep{tt1galaxy46}.
+
+GALAXY.5.2 estudia memoria dentro del episodio, distinta de retener tareas anteriores:
+señales iniciales opuestas exigen respuestas distintas a consultas idénticas.
+LONG selecciona candidatos tras 2\,048 actualizaciones; la Tabla~\ref{tab:memoria-causal}
+interviene sólo su estado durante la consulta.
+
+\input{tablas/memoria_causal}
+
+Al borrar o permutar, el acierto cae cerca del azar: hay uso causal de memoria
+episódica corta. SET cumple los criterios; GRID sólo alcanza $80$\,\% en 7/16
+contextos, frente a los 12 exigidos. Quedan cobertura espacial, persistencia
+con demoras y reducción del costo de selección~\citep{tt1galaxy52}.

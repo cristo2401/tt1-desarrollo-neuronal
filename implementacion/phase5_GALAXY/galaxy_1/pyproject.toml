@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurodev-galaxy1"
+version = "0.2.0"
+description = "Phase 5-GALAXY.1-R2: certified physical substrate for neural programs"
+requires-python = ">=3.11"
+dependencies = ["numpy", "torch"]
+
+[project.scripts]
+neurodev-galaxy1 = "neurodev_galaxy1.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "slow: end-to-end campaign smoke test",
+  "r2: GALAXY.1-R2 physical-substrate certification",
+]
+pythonpath = [
+  "src",
+  "../../phase5_sol_1/src",
+  "../../phase5_sol/src",
+]

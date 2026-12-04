@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurodev-continual-memory"
+version = "0.1.0"
+description = "Phase 3.6: retention and relearning under structural plasticity"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=2,<3",
+  "omegaconf>=2.3,<3",
+  "torch>=2.8",
+  "matplotlib>=3.10,<4",
+]
+
+[project.optional-dependencies]
+dev = ["mypy>=1.17", "pytest>=9,<10", "ruff>=0.12"]
+
+[project.scripts]
+neurodev-phase36-acquire = "neurodev_phase36.cli.acquire:main"
+neurodev-phase36-suite = "neurodev_phase36.cli.run_suite:main"
+neurodev-phase36-freeze = "neurodev_phase36.cli.freeze:main"
+neurodev-phase36-infer = "neurodev_phase36.cli.frozen_inference:main"
+neurodev-phase36-relearn = "neurodev_phase36.cli.relearn:main"
+neurodev-phase36-analyze = "neurodev_phase36.cli.analyze:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+markers = ["training: actualiza pesos", "gpu: requiere CUDA"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+packages = ["neurodev_phase36"]
+mypy_path = ["../phase1/src", "../phase2/src", "../phase3/src", "../phase3_5/src", "../phase5/src"]
+strict = true
+warn_unused_ignores = true

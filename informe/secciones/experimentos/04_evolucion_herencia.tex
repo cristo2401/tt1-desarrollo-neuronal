@@ -1,0 +1,11 @@
+\subsection{Evolución y herencia: distinguir selección de conocimiento transferido}
+En Fashion-MNIST secuencial, la evolución de fase 4 alcanzó $70{,}66$\,\% frente a
+$70{,}45$\,\% de búsqueda aleatoria con presupuesto igualado (tres semillas).
+Ganó sólo una y no cumplió el criterio de diversidad: aún no se acredita ventaja
+sobre esa búsqueda~\citep{tt1phase4}.
+En herencia, los sesgos escalares de 5.5--5.7 no bastaron; heredar un módulo neural
+en 5.8 mejoró el reaprendizaje sintético ($+0{,}1774$ AUC; 12 pares).
+La fase 5.89 localizó una mejora en sensores heredados ($+0{,}0220$ AUC,
+IC $[0{,}0086;0{,}0366]$; ocho pares, seis familias), con incertidumbre en
+HAR/CartPole~\citep{tt1extensiones,tt1phase589}. Transferir parámetros útiles
+todavía no demuestra evolución de las reglas de aprendizaje.

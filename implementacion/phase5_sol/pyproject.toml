@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurodev-phase5sol"
+version = "0.1.0"
+description = "Sustrato Organismico Latente con primitivas tipadas y reciclaje acotado"
+requires-python = ">=3.11"
+dependencies = [
+  "gymnasium",
+  "joblib",
+  "matplotlib",
+  "numpy",
+  "scikit-learn",
+  "torch",
+]
+
+[project.scripts]
+neurodev-phase5sol = "neurodev_phase5sol.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

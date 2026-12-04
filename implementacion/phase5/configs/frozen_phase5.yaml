@@ -1,0 +1,84 @@
+phase: P5_HETEROGENEOUS_ROUTING_CL
+input_gate: G3_IMPLEMENTATION_READY_EXPERIMENTAL_PENDING
+internal_checkpoint: P5_ANATOMICAL_DIVERGENCE_NOT_EVALUATED_REQUIRES_TRAINING
+core_objective: same_genotype_different_histories_produce_different_typed_anatomies
+genome:
+  schema_version: 2.0.0
+  previous_dimensions_unchanged: 64
+  module_dimensions: 8
+  routing_dimensions: 8
+  total_dimensions: 80
+  old_gene_mutation_sigma: 0.03
+  new_gene_mutation_sigma: [0.10, 0.15]
+module_families:
+  processing: [MLP, CONV1D, CONV2D]
+  stability: [RESIDUAL, IDENTITY, ADAPTER]
+  memory: [GRU_LITE, STATE_CELL, TEMPORAL_CONV]
+  relation: [ATTENTION_LITE]
+  composition: [BRANCH, ROUTER, GATED_SUM, CONCAT_PROJECTION]
+normalization: [LAYER_NORM, GROUP_NORM]
+batch_norm_enabled: false
+development_actions:
+  - NOOP
+  - WIDEN
+  - ADD_TYPED_MODULE
+  - ADD_BRANCH
+  - ADD_ROUTER
+  - ADD_FUSION
+  - FREEZE_MODULE
+  - UNFREEZE_MODULE
+  - MARK_DORMANT
+  - REACTIVATE
+  - PRUNE_BRANCH
+development_interval: {minimum: 250, default: 500, maximum: 1000}
+routing:
+  granularity: batch
+  stages: [ALL_ACTIVE, SOFT, HARD_TOP_K]
+  primary_top_k: 1
+  ablation_top_k: 2
+  primary_condition: ROUTE_CONTEXTUAL
+  task_id_contextual: false
+  task_id_oracle_only: true
+  max_route_groups: 3
+  max_branches_per_group: 4
+  minimum_immature_traffic: true
+trial_modules:
+  small: true
+  protected_while_immature: true
+  fixed_compute_budget: true
+benchmarks:
+  controlled: StructuralNeedSuite
+  pilot: cifar10-5x2
+  primary: cifar100-10x10
+continual_protocols:
+  - TASK_INCREMENTAL
+  - CLASS_INCREMENTAL
+  - BOUNDARY_AWARE_IDENTITY_BLIND
+hard_parameter_cap: 1500000
+population:
+  screening: {organisms: 8, islands: 2, generations: 8}
+  gate: {organisms: 16, islands: 4, generations: 10}
+crossover: {enabled: false}
+evaluation:
+  partitions: [T_EVO_P5, T_META_P5, T_TEST_P5]
+  test_partition_sealed: true
+  equal_parameters_view: true
+  equal_compute_view: true
+execution:
+  framework: pytorch-eager
+  training_enabled: false
+  device: cpu
+  gpu_visible: false
+forbidden:
+  - teacher
+  - engrams
+  - regeneration
+  - RL
+  - self-play
+  - teams
+  - communication
+  - algebraic module synthesis
+  - custom CUDA
+  - large Transformer
+  - crossover
+  - inherited weights

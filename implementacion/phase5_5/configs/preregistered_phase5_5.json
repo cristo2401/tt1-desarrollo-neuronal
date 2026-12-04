@@ -1,0 +1,42 @@
+{
+  "schema": "phase5.5-preregistration-v1",
+  "parent_phase5_freeze_sha256": "b7fe4470fc8ccc6be250ad5647310e865a908f5d141ee518adcfa0ecf5ec491e",
+  "status": "PREREGISTERED_NOT_RUN",
+  "controller_discovery": {
+    "evo_bank_seeds": [4101, 4102, 4103, 4104],
+    "meta_bank_seeds": [4201, 4202, 4203],
+    "test_audit_bank_seeds": [4301, 4302],
+    "trial_steps": 36,
+    "controller_seeds": [6101, 6102, 6103],
+    "ppo_updates": 140,
+    "selection_rule": "median EVO training reward; deterministic tie break by lower seed",
+    "canonical_updates_after_freeze": 0
+  },
+  "canonical": {
+    "seeds": [5501, 5502, 5503, 5504, 5505, 5506, 5507, 5508, 5509, 5510, 5511, 5512],
+    "history_assignment": ["local", "temporal", "relational", "local", "temporal", "relational", "local", "temporal", "relational", "local", "temporal", "relational"],
+    "conditions": ["JOINT_RL", "GENOME_FROZEN_RL", "PHENOTYPE_ONLY_RL", "MYOPIC_SEVEN", "LEGACY_MYOPIC_FOUR", "RANDOM_SAFE", "STATIC_MLP"],
+    "tasks_per_lifetime": 12,
+    "steps_per_task": 56,
+    "recovery_steps": 48,
+    "maximum_branches": 6,
+    "official_test_partitions": "SEALED"
+  },
+  "primary_endpoints": {
+    "acquisition": "mean final task accuracy",
+    "retention": "mean frozen inference accuracy across the 12 experienced tasks",
+    "forgetting": "mean max-past minus final accuracy",
+    "recovery": "accuracy AUC at [0,4,8,16,24,32,48] updates",
+    "resource": ["total parameters", "active expert parameters", "wall time"]
+  },
+  "paired_contrasts": [
+    "JOINT_RL - GENOME_FROZEN_RL",
+    "JOINT_RL - PHENOTYPE_ONLY_RL",
+    "PHENOTYPE_ONLY_RL - LEGACY_MYOPIC_FOUR",
+    "JOINT_RL - RANDOM_SAFE",
+    "JOINT_RL - STATIC_MLP",
+    "INHERITED_WEIGHTS_GENOME - REINITIALIZED_MATCHED_ANATOMY"
+  ],
+  "interpretation": "No individual structural action is assigned a causal effect. Conclusions use paired lifetime-level contrasts and bootstrap intervals."
+}
+

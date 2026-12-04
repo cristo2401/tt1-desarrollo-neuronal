@@ -1,0 +1,11 @@
+{
+  "schema": "phase5-galaxy2-external-evidence-v1",
+  "gate": "REPLACE_WITH_S_U_OR_FACTORIAL",
+  "status": "TEMPLATE_NOT_PREREGISTERED",
+  "linked_artifact_sha256": [],
+  "raw_analysis": {
+    "path": "REQUIRED_IMMUTABLE_RAW_ANALYSIS.json",
+    "sha256": "REQUIRED_FILE_SHA256"
+  },
+  "evidence_sha256": "COMPUTE_ONLY_AFTER_FREEZE_AND_EXECUTION"
+}

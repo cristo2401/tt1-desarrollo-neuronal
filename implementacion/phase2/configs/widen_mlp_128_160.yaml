@@ -1,0 +1,15 @@
+schema_version: "1.0.0"
+experiment_id: P2_EXP_01_WIDEN_MLP_128_160
+source_model: mlp_small_fmnist_v1
+action: WIDEN
+target_module: hidden
+old_width: 128
+new_width: 160
+selection: ROUND_ROBIN
+seed: 20260819
+shadow_split: validation
+optimizer_state_policy: ZERO_NEW_MOMENTS
+max_parameters: 1500000
+training_enabled: false
+device: cpu
+

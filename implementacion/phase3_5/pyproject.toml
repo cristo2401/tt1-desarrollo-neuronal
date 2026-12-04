@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurodev-capacity-scaling"
+version = "0.1.0"
+description = "Phase 3.5: capacity-limited real-data growth with matched scientific controls"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "gymnasium==1.2.2",
+  "numpy>=2,<3",
+  "omegaconf>=2.3,<3",
+  "scikit-learn>=1.9,<2",
+  "torch>=2.8",
+  "matplotlib>=3.10,<4",
+]
+
+[project.optional-dependencies]
+dev = ["mypy>=1.17", "pytest>=9,<10", "ruff>=0.12"]
+
+[project.scripts]
+neurodev-phase35-prepare = "neurodev_phase35.cli.prepare:main"
+neurodev-phase35-prepare-multidomain = "neurodev_phase35.cli.prepare_multidomain:main"
+neurodev-phase35-train = "neurodev_phase35.cli.train:main"
+neurodev-phase35-train-multidomain = "neurodev_phase35.cli.train_multidomain:main"
+neurodev-phase35-train-rl = "neurodev_phase35.cli.train_rl:main"
+neurodev-phase35-controls = "neurodev_phase35.cli.run_controls:main"
+neurodev-phase35-controls-multidomain = "neurodev_phase35.cli.run_multidomain_controls:main"
+neurodev-phase35-controls-rl = "neurodev_phase35.cli.run_rl_controls:main"
+neurodev-phase35-suite = "neurodev_phase35.cli.run_multidomain_suite:main"
+neurodev-phase35-seal = "neurodev_phase35.cli.sealed_evaluate:main"
+neurodev-phase35-seal-multidomain = "neurodev_phase35.cli.sealed_multidomain:main"
+neurodev-phase35-analyze = "neurodev_phase35.cli.analyze:main"
+neurodev-phase35-analyze-multidomain = "neurodev_phase35.cli.analyze_multidomain:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+markers = [
+  "training: actualiza pesos",
+  "gpu: requiere CUDA",
+  "data: requiere CIFAR-10 local",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+packages = ["neurodev_phase35"]
+mypy_path = ["../phase1/src", "../phase2/src", "../phase3/src"]
+strict = true
+warn_unused_ignores = true

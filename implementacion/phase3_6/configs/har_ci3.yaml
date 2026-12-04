@@ -1,0 +1,30 @@
+schema_version: 3.6.0
+experiment_id: P36-HAR-CI3
+stream: har_ci3
+source_manifest: ../phase3_5/data_multidomain/har/manifest.json
+tasks: 3
+condition: ADAPTIVE_PRUNE
+runtime: {device: cuda, deterministic: true, seed: 5001}
+model:
+  core_width: 8
+  branch_widths: [16, 32, 64, 128, 256, 512]
+  hard_parameter_cap: 12000000
+training:
+  steps_per_task: 1000
+  batch_size: 256
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  diagnostic_interval: 100
+  report_interval: 200
+  gradient_clip_norm: 5.0
+controller:
+  warmup_steps: 200
+  cooldown_steps: 200
+  persistence_windows: 2
+  plateau_window: 3
+  plateau_relative_improvement: 0.006
+  target_metric: 0.95
+  pressure_threshold: 0.48
+pruning: {enabled: true, maximum_task_damage: 0.010, minimum_branch_age_tasks: 1}
+relearning: {maximum_steps: 500, evaluation_interval: 50, targets: [0.90, 0.95, 1.00]}
+logging: {runs_dir: runs, artifacts_dir: artifacts}

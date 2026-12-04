@@ -1,0 +1,20 @@
+% GALAXY.5.2/auditor_artifacts/summary.json: families.<familia>.policies.LONG.
+% Las caídas e IC se transcriben del análisis pareado; no se restan IC marginales.
+\begin{table}[!ht]
+  \centering
+  \caption{Memoria episódica en GALAXY.5.2: intervenir el estado cambia la respuesta.}
+  \label{tab:memoria-causal}
+  \small
+  \renewcommand{\arraystretch}{1.08}
+  \begin{tabularx}{\linewidth}{@{}Yrrr>{\raggedright\arraybackslash}p{5.1cm}@{}}
+    \toprule
+    \textbf{Familia} & \textbf{Intacto} & \textbf{Borrado} & \textbf{Permutado} & \textbf{Caída al borrar (pp) [IC 95\,\%]} \\
+    \midrule
+    SET & 99,99 & 50,00 & 49,89 & $49{,}99\ [49{,}96;50{,}00]$ \\
+    GRID espacial & 71,92 & 50,00 & 50,43 & $21{,}92\ [9{,}50;34{,}35]$ \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{\citep{tt1galaxy52}. Precisión de consulta (\%); 16 contextos por familia, mismos modelos y pesos
+  congelados. Permutado: reasignado entre episodios. IC bootstrap pareados; azar: $50$\,\%.}
+\end{table}
+\FloatBarrier

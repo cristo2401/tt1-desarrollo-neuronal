@@ -1,0 +1,9 @@
+execution: {device: cpu, training_enabled: false}
+ablations:
+  - NO_MATURATION_PROTECTION
+  - NO_CAUSAL_IMPORTANCE
+  - NO_INTERMEDIATE_DORMANCY
+  - NO_HYSTERESIS_COOLDOWN
+  - NO_REPLAY_CONTROL
+  - NO_SAMPLE_WEIGHTING
+  - NO_LR_CONTROL

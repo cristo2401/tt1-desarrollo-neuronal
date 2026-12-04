@@ -1,0 +1,17 @@
+{
+  "schema": "phase5-sol1-runtime-dependencies-v1",
+  "dependencies": [
+    {
+      "path": "../phase5_sol/src/neurodev_phase5sol/__init__.py",
+      "sha256": "2fbd65f288e5f17a96bf936d78656d838d6f839663ff79611f5404e166c4624e"
+    },
+    {
+      "path": "../phase5_sol/src/neurodev_phase5sol/model.py",
+      "sha256": "bbcc7cb6ce20d2c060031da6f64090fcbde6184d53e036d3a328d74035c3c2c6"
+    },
+    {
+      "path": "../phase5_sol/src/neurodev_phase5sol/primitives.py",
+      "sha256": "c80c34a4d41059ecab5395a55b3bf7e4c2a162fc99c1b986043029469f3fe3d7"
+    }
+  ]
+}

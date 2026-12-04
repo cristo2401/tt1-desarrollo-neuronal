@@ -1,0 +1,93 @@
+{
+  "schema": "phase5.8-selection-freeze-v1",
+  "status": "FROZEN_BEFORE_CANONICAL",
+  "winner": {
+    "candidate": {
+      "name": "AR8S8_CONSOLIDATED_06",
+      "genome": {
+        "kind": "ATTENTION_RESIDUAL",
+        "input_dimension": 16,
+        "model_dimension": 48,
+        "classes": 2,
+        "rank": 8,
+        "slots": 8,
+        "attention_heads": 4,
+        "output_scale": 0.6
+      },
+      "training": {
+        "mode": "CONSOLIDATED",
+        "genome_learning_rate": 0.0006,
+        "genome_weight_decay": 5e-05,
+        "genome_loss_weight": 0.4,
+        "replay_weight": 0.45,
+        "consolidation_weight": 0.08,
+        "importance_decay": 0.9,
+        "genome_trainable": true,
+        "reset_each_task": false,
+        "capacity_matched_body": false
+      }
+    },
+    "median_acquisition": 0.9287109375,
+    "median_retention": 0.9568142394224802,
+    "median_forgetting": 0.004600694444444445,
+    "median_body_fixed_genome_gap": 0.09852431217829394,
+    "median_genome_only_recovery_gap": 0.4327256927887599,
+    "median_score": 1.141918737524989,
+    "genome_parameters": 21316
+  },
+  "alternate": {
+    "candidate": {
+      "name": "ATT4_CONSOLIDATED",
+      "genome": {
+        "kind": "ATTENTION",
+        "input_dimension": 16,
+        "model_dimension": 48,
+        "classes": 2,
+        "rank": 8,
+        "slots": 4,
+        "attention_heads": 4,
+        "output_scale": 0.6
+      },
+      "training": {
+        "mode": "CONSOLIDATED",
+        "genome_learning_rate": 0.0006,
+        "genome_weight_decay": 5e-05,
+        "genome_loss_weight": 0.4,
+        "replay_weight": 0.45,
+        "consolidation_weight": 0.08,
+        "importance_decay": 0.9,
+        "genome_trainable": true,
+        "reset_each_task": false,
+        "capacity_matched_body": false
+      }
+    },
+    "median_acquisition": 0.9280598958333334,
+    "median_retention": 0.959418406089147,
+    "median_forgetting": 0.008067491319444444,
+    "median_body_fixed_genome_gap": 0.0301649272441864,
+    "median_genome_only_recovery_gap": 0.39605034887790685,
+    "median_score": 1.1146131660335268,
+    "genome_parameters": 10803
+  },
+  "selection_rule": "preregistered consolidated-candidate score and tie breakers",
+  "discovery_seeds": [
+    8801,
+    8802,
+    8803
+  ],
+  "canonical_seeds_unseen": [
+    8501,
+    8502,
+    8503,
+    8504,
+    8505,
+    8506,
+    8507,
+    8508,
+    8509,
+    8510,
+    8511,
+    8512
+  ],
+  "official_test_loaded": false
+}

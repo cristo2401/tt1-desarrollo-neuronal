@@ -1,0 +1,9 @@
+experiment: OPTIONAL_MORPHO_ARENA_INDIVIDUAL
+mode: individual
+opponents: false
+communication: false
+self_play: false
+teams: false
+rules: fixed-per-episode
+gate_required: false
+execution: {training_enabled: false, device: cpu}

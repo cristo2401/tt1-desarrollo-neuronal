@@ -1,0 +1,16 @@
+suite,metric,effect,mean,ci95_low,ci95_high
+SYNTHETIC_CAPACITY,final_average_validation_accuracy,development_effect,0.004609375000000027,-0.0037306249604808425,0.012949374960480896
+SYNTHETIC_CAPACITY,final_average_validation_accuracy,learning_effect,0.0017578125,-0.0038754608319640296,0.007391085831964029
+SYNTHETIC_CAPACITY,final_average_validation_accuracy,interaction,0.005234375000000036,-0.0073162994869796945,0.017785049486979766
+SYNTHETIC_CAPACITY,average_forgetting,development_effect,0.00861328125,-0.008724091352130842,0.025950653852130842
+SYNTHETIC_CAPACITY,average_forgetting,learning_effect,-0.01908203125,-0.036392083649889315,-0.0017719788501106802
+SYNTHETIC_CAPACITY,average_forgetting,interaction,-0.0239453125,-0.052334200295983985,0.004443575295983982
+FMNIST_SPLIT_5X2,final_average_validation_accuracy,development_effect,0.0,0.0,0.0
+FMNIST_SPLIT_5X2,final_average_validation_accuracy,learning_effect,0.5896888888888889,0.5792347606250856,0.6001430171526922
+FMNIST_SPLIT_5X2,final_average_validation_accuracy,interaction,0.0,0.0,0.0
+FMNIST_SPLIT_5X2,average_forgetting,development_effect,0.0,0.0,0.0
+FMNIST_SPLIT_5X2,average_forgetting,learning_effect,-0.6085777777777778,-0.6207655883427805,-0.596389967212775
+FMNIST_SPLIT_5X2,average_forgetting,interaction,0.0,0.0,0.0
+FMNIST_SPLIT_5X2,sealed_average_accuracy,development_effect,0.0,0.0,0.0
+FMNIST_SPLIT_5X2,sealed_average_accuracy,learning_effect,0.57774,0.5698806346092322,0.5855993653907678
+FMNIST_SPLIT_5X2,sealed_average_accuracy,interaction,0.0,0.0,0.0

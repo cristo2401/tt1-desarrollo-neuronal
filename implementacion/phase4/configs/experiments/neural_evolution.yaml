@@ -1,0 +1,39 @@
+schema_version: 4.1.0
+experiment: P4-NEURAL-EVOLUTION-FMNIST-5X2
+data:
+  data_dir: ../phase1/data/fashion-mnist
+  split_manifest: ../phase1/data/fashion-mnist/splits/seed_20260819.json
+  evo_pairs: [[0, 1], [2, 3], [4, 5], [6, 7], [8, 9]]
+  meta_pairs: [[0, 2], [1, 3], [4, 6], [5, 7], [8, 9]]
+model: {input_features: 784, initial_width: 128, classes: 10}
+training:
+  steps_per_task: 120
+  batch_size: 256
+  diagnostic_interval: 30
+  probe_size: 384
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  gradient_clip_norm: 5.0
+  replay_capacity: 500
+  replay_add_interval: 5
+  replay_add_count: 24
+  time_scale: 0.25
+structure:
+  hard_parameter_cap: 1500000
+  maximum_prune_damage: 0.01
+  function_tolerance: 0.00001
+  maximum_actions_per_life: 8
+fitness_budget:
+  vram_bytes: 25769803776
+  gpu_seconds_per_life: 30.0
+  flops_reference: 180000000000
+evolution:
+  population: 16
+  islands: 4
+  genomes_per_island: 4
+  generations: 20
+  mutation_sigma: 0.10
+  migration_interval: 5
+  meta_probe_generations: [0, 5, 10, 20]
+  evolvability_cloud: 8
+runtime: {requested_device: cuda, deterministic: true, cpu_threads: 4}

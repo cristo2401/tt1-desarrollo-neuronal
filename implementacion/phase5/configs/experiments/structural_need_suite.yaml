@@ -1,0 +1,11 @@
+experiment: P5-STRUCTURAL-NEED-SUITE
+input_layout: BTD
+sequence_length: 16
+dimension: 16
+needs: [LOCAL_MOTIF, DELAYED_CUE, DISTANT_MATCH, GLOBAL_COMBINATION, MIXED_UNLABELED]
+task_id_given_to_contextual_router: false
+histories:
+  local: [LOCAL, LOCAL, GLOBAL, LOCAL]
+  temporal: [DELAYED, TEMPORAL, DELAYED, TEMPORAL]
+  relational: [DISTANT, GLOBAL, DISTANT, RELATIONAL]
+execution: {training_enabled: false, device: cpu}

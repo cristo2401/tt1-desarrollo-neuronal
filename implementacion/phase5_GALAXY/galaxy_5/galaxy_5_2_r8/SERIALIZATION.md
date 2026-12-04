@@ -1,0 +1,3 @@
+# Corrección de escritura de resultados
+
+Tras sellar las decisiones externas y antes de publicar el primer archivo de puntuación, el escritor canónico rechazó los identificadores enteros que servían de claves a las dos tablas de exactitud por contexto. El contrato de almacenamiento exige claves de texto. El ejecutor de entrega convierte esas claves a texto tras calcular las métricas. Usa intactas las funciones de puntuación, el protocolo y los estados sellados de la primera ejecución. El cambio es exclusivamente de representación JSON. El sello adicional identifica el ejecutor de entrega y el análisis original.

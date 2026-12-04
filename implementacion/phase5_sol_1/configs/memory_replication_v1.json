@@ -1,0 +1,126 @@
+{
+  "schema_version": "phase5-sol1-memory-locked-replication-v1",
+  "phase": "5-SOL.1-A-MEMORY",
+  "status": "LOCKED_AFTER_SINGLE_TECHNICAL_SEED_BEFORE_REPLICATION",
+  "evidence_class": "RETROSPECTIVE_MECHANISTIC_DISCOVERY",
+  "confirmatory_claims_allowed": false,
+  "external_suite_accessed": false,
+  "technical_result_observed_before_lock": {
+    "seed": 59203,
+    "used_for_replication_inference": false,
+    "used_for_hyperparameter_selection": true,
+    "episodic_acquisition_auc": 0.81055,
+    "episodic_frozen_accuracy": 1.0,
+    "episodic_recovery_inherited_auc": 0.91602,
+    "episodic_recovery_reset_auc": 0.65625,
+    "episodic_recovery_delta": 0.25977,
+    "control_accuracy": 0.5,
+    "interpretation": "TECHNICAL_SIGNAL_ONLY_NOT_IN_REPLICATION_SEED_SET"
+  },
+  "locked_replication_seeds": [
+    59301,
+    59302,
+    59303,
+    59304,
+    59305,
+    59306,
+    59307,
+    59308,
+    59309,
+    59310,
+    59311,
+    59312
+  ],
+  "conditions": [
+    "EPISODIC",
+    "STATELESS",
+    "SHUFFLED_STATE",
+    "NO_MEMORY"
+  ],
+  "expected_runs": 48,
+  "model_contract": {
+    "tokens": 8,
+    "dimension": 48,
+    "skill": "GATED_MEMORY",
+    "query_is_bitwise_paired_across_opposite_targets": true,
+    "memory_crosses_exactly_one_context_query_boundary": true,
+    "memory_crosses_unrelated_batches": false
+  },
+  "pilot_config": {
+    "pairs": 32,
+    "batch_size": 32,
+    "acquisition_updates": 160,
+    "recovery_updates": 80,
+    "evaluation_interval": 20,
+    "phenotype_learning_rate": 0.0007,
+    "genome_learning_rate": 0.0002,
+    "regulator_learning_rate": 0.005,
+    "weight_decay": 0.00008,
+    "gradient_clip": 3.0
+  },
+  "pilot_config_sha256": "67f1197810cca7c6762239c7d7323273c3ee25ba26a3d35fe47f5150d7b23d8e",
+  "primary_contrasts": [
+    {
+      "left": "EPISODIC",
+      "right": "STATELESS",
+      "metrics": ["acquisition_auc", "frozen_accuracy"]
+    },
+    {
+      "left": "EPISODIC",
+      "right": "SHUFFLED_STATE",
+      "metrics": ["acquisition_auc", "frozen_accuracy"]
+    },
+    {
+      "left": "EPISODIC",
+      "right": "NO_MEMORY",
+      "metrics": ["acquisition_auc", "frozen_accuracy"]
+    }
+  ],
+  "inheritance_endpoint": {
+    "condition": "EPISODIC",
+    "metric": "recovery.paired_auc_delta",
+    "contrast": "INHERITED_GENOME_MINUS_RESET_GENOME"
+  },
+  "analysis": {
+    "statistical_unit": "SEED",
+    "pairing": "WITHIN_SEED_ACROSS_ALL_FOUR_CONDITIONS",
+    "bootstrap": "PAIRED_SEED_PERCENTILE",
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 5912031,
+    "null_imputation": false,
+    "expected_seed_manifest_required": true
+  },
+  "decision_gate": {
+    "episodic_minus_each_control_ci95_lower_above_zero_for_frozen_accuracy": true,
+    "episodic_recovery_inherited_minus_reset_ci95_lower_above_zero": true,
+    "frozen_state_hash_invariant_for_every_run": true,
+    "no_nonfinite_or_missing_runs": true,
+    "scope_if_passed": "CROSS_CALL_MEMORY_MECHANISM_REPLICATED_IN_SYNTHETIC_DISCOVERY_ONLY"
+  },
+  "execution": {
+    "device": "cuda",
+    "parallel_workers": 4,
+    "mamba_environment": "ml-repro-pytorch",
+    "source_must_remain_unchanged_during_campaign": true,
+    "project_snapshot_required": true,
+    "overwrite_allowed": false
+  },
+  "project_snapshot": {
+    "path": "configs/project_snapshot_prerun_v1.json",
+    "schema": "phase5-sol1-project-snapshot-v1",
+    "required_before_campaign": true,
+    "verify_before_and_after": true
+  },
+  "prohibited_changes_after_lock": [
+    "MODEL_ARCHITECTURE",
+    "DATA_GENERATOR",
+    "OPTIMIZER",
+    "LEARNING_RATES",
+    "UPDATES",
+    "CONDITIONS",
+    "SEEDS",
+    "PRIMARY_METRICS",
+    "ANALYSIS"
+  ],
+  "manifest_payload_sha256": "2b1c7370dd22f0ab151f4b3fbf48f2ce74e470c075fd3d94f5b715dfc24730d9"
+}

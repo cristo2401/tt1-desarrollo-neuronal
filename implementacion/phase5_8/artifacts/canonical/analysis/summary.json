@@ -1,0 +1,1336 @@
+{
+  "schema": "phase5.8-analysis-v1",
+  "status": "P58_VALIDATED_NEURAL_GENOME",
+  "lifetimes": 108,
+  "recovery_files": 480,
+  "recovery_curves": 1920,
+  "all_inference_weights_unchanged": true,
+  "all_controller_updates_zero": true,
+  "official_test_loaded": false,
+  "condition_summaries": {
+    "SELECTED_CONSOLIDATED": {
+      "lifetimes": 12,
+      "acquisition": {
+        "mean": 0.9679361979166666,
+        "standard_deviation": 0.012030666456767005,
+        "ci95_low": 0.9612019856770834,
+        "ci95_high": 0.9741075303819445
+      },
+      "retention": {
+        "mean": 0.9800980285637909,
+        "standard_deviation": 0.006118336372228877,
+        "ci95_low": 0.9766437771316205,
+        "ci95_high": 0.9833125468033057
+      },
+      "forgetting": {
+        "mean": 0.006729547752293519,
+        "standard_deviation": 0.003411319489064087,
+        "ci95_low": 0.004908149325352593,
+        "ci95_high": 0.00860511573056332
+      },
+      "body_fixed_genome_gap": {
+        "mean": 0.11773907020688058,
+        "standard_deviation": 0.12012073743792534,
+        "ci95_low": 0.055994100848005914,
+        "ci95_high": 0.18357791644003638
+      },
+      "new_body_genome_gap": {
+        "mean": 0.4654179385138883,
+        "standard_deviation": 0.012302531211505652,
+        "ci95_low": 0.458283496208282,
+        "ci95_high": 0.4714718323925304
+      },
+      "genome_only_accuracy": {
+        "mean": 0.9778284293909868,
+        "standard_deviation": 0.005925465267201723,
+        "ci95_low": 0.9742747135770818,
+        "ci95_high": 0.9806360466095309
+      },
+      "parameters": {
+        "mean": 53324.0,
+        "standard_deviation": 6995.535615337438,
+        "ci95_low": 49772.0,
+        "ci95_high": 56876.0
+      },
+      "genome_parameters": {
+        "mean": 21316.0,
+        "standard_deviation": 0.0,
+        "ci95_low": 21316.0,
+        "ci95_high": 21316.0
+      },
+      "wall_seconds": {
+        "mean": 7.039132776500385,
+        "standard_deviation": 1.1628129526335944,
+        "ci95_low": 6.421697719549759,
+        "ci95_high": 7.68082458775037
+      }
+    },
+    "SELECTED_DUAL": {
+      "lifetimes": 12,
+      "acquisition": {
+        "mean": 0.9677937825520831,
+        "standard_deviation": 0.012042977328438282,
+        "ci95_low": 0.961127217610677,
+        "ci95_high": 0.9739652845594617
+      },
+      "retention": {
+        "mean": 0.9799036209781965,
+        "standard_deviation": 0.0064643207123120374,
+        "ci95_low": 0.9762822012830937,
+        "ci95_high": 0.9832808975751199
+      },
+      "forgetting": {
+        "mean": 0.0067393469432043655,
+        "standard_deviation": 0.0033661671591630722,
+        "ci95_low": 0.00496998298697619,
+        "ci95_high": 0.00855491355613426
+      },
+      "body_fixed_genome_gap": {
+        "mean": 0.11710611234108607,
+        "standard_deviation": 0.11754384668310523,
+        "ci95_low": 0.05612916769459844,
+        "ci95_high": 0.1816240015025767
+      },
+      "new_body_genome_gap": {
+        "mean": 0.4650743313961559,
+        "standard_deviation": 0.013458995284498535,
+        "ci95_low": 0.45720294530296496,
+        "ci95_high": 0.4717972359671775
+      },
+      "genome_only_accuracy": {
+        "mean": 0.9775662049651147,
+        "standard_deviation": 0.005763905853143072,
+        "ci95_low": 0.9741527566065391,
+        "ci95_high": 0.9802925609880023
+      },
+      "parameters": {
+        "mean": 53324.0,
+        "standard_deviation": 6995.535615337438,
+        "ci95_low": 49772.0,
+        "ci95_high": 56876.0
+      },
+      "genome_parameters": {
+        "mean": 21316.0,
+        "standard_deviation": 0.0,
+        "ci95_low": 21316.0,
+        "ci95_high": 21316.0
+      },
+      "wall_seconds": {
+        "mean": 5.493459584833545,
+        "standard_deviation": 1.0607385390135293,
+        "ci95_low": 4.939518885028671,
+        "ci95_high": 6.093330927024454
+      }
+    },
+    "SELECTED_JOINT": {
+      "lifetimes": 12,
+      "acquisition": {
+        "mean": 0.9699367947048613,
+        "standard_deviation": 0.009912816268730168,
+        "ci95_low": 0.9644436306423612,
+        "ci95_high": 0.9750162760416669
+      },
+      "retention": {
+        "mean": 0.9795509738226732,
+        "standard_deviation": 0.0059976448233833015,
+        "ci95_low": 0.9762189085802269,
+        "ci95_high": 0.9826976731523044
+      },
+      "forgetting": {
+        "mean": 0.005697397217070883,
+        "standard_deviation": 0.0027286348226431764,
+        "ci95_low": 0.004281083572287388,
+        "ci95_high": 0.007185419586313751
+      },
+      "body_fixed_genome_gap": {
+        "mean": 0.20744266940487757,
+        "standard_deviation": 0.14098258009570058,
+        "ci95_low": 0.13253173797080917,
+        "ci95_high": 0.28301357649680636
+      },
+      "new_body_genome_gap": {
+        "mean": 0.3802625921865305,
+        "standard_deviation": 0.13034758679842343,
+        "ci95_low": 0.3040982932835404,
+        "ci95_high": 0.44497341913585037
+      },
+      "genome_only_accuracy": {
+        "mean": 0.8985234159562322,
+        "standard_deviation": 0.12165791207941276,
+        "ci95_low": 0.8256425786866911,
+        "ci95_high": 0.9573886569589375
+      },
+      "parameters": {
+        "mean": 53324.0,
+        "standard_deviation": 6995.535615337438,
+        "ci95_low": 49772.0,
+        "ci95_high": 56876.0
+      },
+      "genome_parameters": {
+        "mean": 21316.0,
+        "standard_deviation": 0.0,
+        "ci95_low": 21316.0,
+        "ci95_high": 21316.0
+      },
+      "wall_seconds": {
+        "mean": 5.437430675750875,
+        "standard_deviation": 1.0610460104499622,
+        "ci95_low": 4.890443442838963,
+        "ci95_high": 6.0278617917745425
+      }
+    },
+    "SELECTED_RESET_EACH_TASK": {
+      "lifetimes": 12,
+      "acquisition": {
+        "mean": 0.9556274414062499,
+        "standard_deviation": 0.03223228111939921,
+        "ci95_low": 0.9373909844292534,
+        "ci95_high": 0.9719441731770834
+      },
+      "retention": {
+        "mean": 0.9597891482214135,
+        "standard_deviation": 0.011794920217636704,
+        "ci95_low": 0.9533601138223378,
+        "ci95_high": 0.9661096756760446
+      },
+      "forgetting": {
+        "mean": 0.025059452274011195,
+        "standard_deviation": 0.01585614842952813,
+        "ci95_low": 0.01695808181285629,
+        "ci95_high": 0.034058751731188754
+      },
+      "body_fixed_genome_gap": {
+        "mean": -0.004796910617086629,
+        "standard_deviation": 0.01355887787080155,
+        "ci95_low": -0.010950272706233815,
+        "ci95_high": 0.003205474072860344
+      },
+      "new_body_genome_gap": {
+        "mean": 0.20269098008672393,
+        "standard_deviation": 0.11539260457486177,
+        "ci95_low": 0.14050101749081578,
+        "ci95_high": 0.26526806766374234
+      },
+      "genome_only_accuracy": {
+        "mean": 0.8207917606665026,
+        "standard_deviation": 0.06084429458229564,
+        "ci95_low": 0.787036494113919,
+        "ci95_high": 0.8521191847924556
+      },
+      "parameters": {
+        "mean": 53324.0,
+        "standard_deviation": 6995.535615337438,
+        "ci95_low": 49772.0,
+        "ci95_high": 56876.0
+      },
+      "genome_parameters": {
+        "mean": 21316.0,
+        "standard_deviation": 0.0,
+        "ci95_low": 21316.0,
+        "ci95_high": 21316.0
+      },
+      "wall_seconds": {
+        "mean": 5.702484581415774,
+        "standard_deviation": 1.1776985784685996,
+        "ci95_low": 5.098641543890608,
+        "ci95_high": 6.367137983541729
+      }
+    },
+    "SELECTED_FROZEN": {
+      "lifetimes": 12,
+      "acquisition": {
+        "mean": 0.951144748263889,
+        "standard_deviation": 0.03334381584107122,
+        "ci95_low": 0.9326170179578993,
+        "ci95_high": 0.9683297051323784
+      },
+      "retention": {
+        "mean": 0.9685736878050698,
+        "standard_deviation": 0.012560648101003578,
+        "ci95_low": 0.9616336540836427,
+        "ci95_high": 0.9753420331722331
+      },
+      "forgetting": {
+        "mean": 0.013347074659432245,
+        "standard_deviation": 0.013806448714042758,
+        "ci95_low": 0.0063009652362069355,
+        "ci95_high": 0.021301098937156475
+      },
+      "body_fixed_genome_gap": {
+        "mean": 0.0,
+        "standard_deviation": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "new_body_genome_gap": {
+        "mean": 0.0,
+        "standard_deviation": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "genome_only_accuracy": {
+        "mean": 0.5000271308753226,
+        "standard_deviation": 0.0016894776323374118,
+        "ci95_low": 0.49919524478415656,
+        "ci95_high": 0.5010172610895501
+      },
+      "parameters": {
+        "mean": 53324.0,
+        "standard_deviation": 6995.535615337438,
+        "ci95_low": 49772.0,
+        "ci95_high": 56876.0
+      },
+      "genome_parameters": {
+        "mean": 21316.0,
+        "standard_deviation": 0.0,
+        "ci95_low": 21316.0,
+        "ci95_high": 21316.0
+      },
+      "wall_seconds": {
+        "mean": 6.844774911166193,
+        "standard_deviation": 1.3405854531565402,
+        "ci95_low": 6.175705305071824,
+        "ci95_high": 7.630125638645858
+      }
+    },
+    "ALTERNATE_CONSOLIDATED": {
+      "lifetimes": 12,
+      "acquisition": {
+        "mean": 0.9694892035590277,
+        "standard_deviation": 0.011066536436182814,
+        "ci95_low": 0.9633043077256943,
+        "ci95_high": 0.9751790364583334
+      },
+      "retention": {
+        "mean": 0.9804687640733188,
+        "standard_deviation": 0.005105070395458382,
+        "ci95_low": 0.9775345548987388,
+        "ci95_high": 0.9830322410600879
+      },
+      "forgetting": {
+        "mean": 0.005148904545673751,
+        "standard_deviation": 0.0020992540316204845,
+        "ci95_low": 0.004054979040241594,
+        "ci95_high": 0.006324748494446572
+      },
+      "body_fixed_genome_gap": {
+        "mean": 0.12045626797609855,
+        "standard_deviation": 0.12607843545773198,
+        "ci95_low": 0.05548309873168665,
+        "ci95_high": 0.18912771348324084
+      },
+      "new_body_genome_gap": {
+        "mean": 0.45933702795041925,
+        "standard_deviation": 0.014651764677425651,
+        "ci95_low": 0.45123958728379676,
+        "ci95_high": 0.4669370320159942
+      },
+      "genome_only_accuracy": {
+        "mean": 0.9750841106805538,
+        "standard_deviation": 0.003187688201626702,
+        "ci95_low": 0.9733027898396054,
+        "ci95_high": 0.9767478816521665
+      },
+      "parameters": {
+        "mean": 42811.0,
+        "standard_deviation": 6995.535615337438,
+        "ci95_low": 39259.0,
+        "ci95_high": 46363.0
+      },
+      "genome_parameters": {
+        "mean": 10803.0,
+        "standard_deviation": 0.0,
+        "ci95_low": 10803.0,
+        "ci95_high": 10803.0
+      },
+      "wall_seconds": {
+        "mean": 5.8290432919178174,
+        "standard_deviation": 1.0350358828200021,
+        "ci95_low": 5.271417950400791,
+        "ci95_high": 6.403945855964486
+      }
+    },
+    "FAST_HEAD_CONSOLIDATED": {
+      "lifetimes": 12,
+      "acquisition": {
+        "mean": 0.9483778211805557,
+        "standard_deviation": 0.03921350646533889,
+        "ci95_low": 0.9265609741210938,
+        "ci95_high": 0.968505859375
+      },
+      "retention": {
+        "mean": 0.968618901239501,
+        "standard_deviation": 0.012287451023624475,
+        "ci95_low": 0.961841740914517,
+        "ci95_high": 0.9751926085704731
+      },
+      "forgetting": {
+        "mean": 0.01254851742014014,
+        "standard_deviation": 0.01230517204515564,
+        "ci95_low": 0.006234640256322996,
+        "ci95_high": 0.019448165477650544
+      },
+      "body_fixed_genome_gap": {
+        "mean": 0.005072701308462352,
+        "standard_deviation": 0.00464692079429166,
+        "ci95_low": 0.0025996499074002256,
+        "ci95_high": 0.007600007785691126
+      },
+      "new_body_genome_gap": {
+        "mean": 0.25571470914615524,
+        "standard_deviation": 0.12708836760695708,
+        "ci95_low": 0.18675662836887774,
+        "ci95_high": 0.3234969619454608
+      },
+      "genome_only_accuracy": {
+        "mean": 0.876514595001936,
+        "standard_deviation": 0.09021746202573934,
+        "ci95_low": 0.8263568074235486,
+        "ci95_high": 0.9228698942396375
+      },
+      "parameters": {
+        "mean": 33210.0,
+        "standard_deviation": 6995.535615337438,
+        "ci95_low": 29658.0,
+        "ci95_high": 36762.0
+      },
+      "genome_parameters": {
+        "mean": 1202.0,
+        "standard_deviation": 0.0,
+        "ci95_low": 1202.0,
+        "ci95_high": 1202.0
+      },
+      "wall_seconds": {
+        "mean": 4.516152627165866,
+        "standard_deviation": 1.0719012678517232,
+        "ci95_low": 3.937301231736774,
+        "ci95_high": 5.115688579483776
+      }
+    },
+    "NO_GENOME": {
+      "lifetimes": 12,
+      "acquisition": {
+        "mean": 0.9487440321180555,
+        "standard_deviation": 0.03675059360103472,
+        "ci95_low": 0.9273949517144097,
+        "ci95_high": 0.9671768188476562
+      },
+      "retention": {
+        "mean": 0.9694281804064909,
+        "standard_deviation": 0.013473924298300726,
+        "ci95_low": 0.962008905576335,
+        "ci95_high": 0.9764812439059216
+      },
+      "forgetting": {
+        "mean": 0.011261399296474165,
+        "standard_deviation": 0.010999591532470314,
+        "ci95_low": 0.005552454635426844,
+        "ci95_high": 0.017396159273740552
+      },
+      "body_fixed_genome_gap": {
+        "mean": 0.0,
+        "standard_deviation": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "new_body_genome_gap": {
+        "mean": 0.0,
+        "standard_deviation": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "genome_only_accuracy": {
+        "mean": 0.5000271308753226,
+        "standard_deviation": 0.0016894776323374118,
+        "ci95_low": 0.4991952447841565,
+        "ci95_high": 0.5010127369314433
+      },
+      "parameters": {
+        "mean": 32008.0,
+        "standard_deviation": 6995.535615337438,
+        "ci95_low": 28456.0,
+        "ci95_high": 35560.0
+      },
+      "genome_parameters": {
+        "mean": 0.0,
+        "standard_deviation": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "wall_seconds": {
+        "mean": 3.416826527917389,
+        "standard_deviation": 1.1708168741868916,
+        "ci95_low": 2.80799745327375,
+        "ci95_high": 4.065088043534721
+      }
+    },
+    "CAPACITY_MATCHED_BODY": {
+      "lifetimes": 12,
+      "acquisition": {
+        "mean": 0.9679633246527778,
+        "standard_deviation": 0.01201856631576701,
+        "ci95_low": 0.961249457465278,
+        "ci95_high": 0.9741753472222222
+      },
+      "retention": {
+        "mean": 0.9798403262264199,
+        "standard_deviation": 0.006221795155968762,
+        "ci95_low": 0.9763589489170247,
+        "ci95_high": 0.9830864916452102
+      },
+      "forgetting": {
+        "mean": 0.00676854683914417,
+        "standard_deviation": 0.003336749185730525,
+        "ci95_low": 0.004984435594787158,
+        "ci95_high": 0.008581541158343725
+      },
+      "body_fixed_genome_gap": {
+        "mean": 0.11831777501437397,
+        "standard_deviation": 0.11903248015322421,
+        "ci95_low": 0.05645954603743221,
+        "ci95_high": 0.18439918359120674
+      },
+      "new_body_genome_gap": {
+        "mean": 0.46563043155603934,
+        "standard_deviation": 0.012983258910229003,
+        "ci95_low": 0.458084457838494,
+        "ci95_high": 0.47202341112618645
+      },
+      "genome_only_accuracy": {
+        "mean": 0.9776385414103667,
+        "standard_deviation": 0.005682143943862384,
+        "ci95_low": 0.9742612631474104,
+        "ci95_high": 0.9804101068009106
+      },
+      "parameters": {
+        "mean": 53324.0,
+        "standard_deviation": 6995.535615337438,
+        "ci95_low": 49772.0,
+        "ci95_high": 56876.0
+      },
+      "genome_parameters": {
+        "mean": 21316.0,
+        "standard_deviation": 0.0,
+        "ci95_low": 21316.0,
+        "ci95_high": 21316.0
+      },
+      "wall_seconds": {
+        "mean": 6.9310657130002555,
+        "standard_deviation": 1.2304049390008285,
+        "ci95_low": 6.314758294471828,
+        "ci95_high": 7.6355364996923525
+      }
+    }
+  },
+  "recovery_summaries": {
+    "ALTERNATE_CONSOLIDATED|INHERITED_ALL": {
+      "lifetimes": 12,
+      "mean_auc": 0.8770984641852834,
+      "ci95_low": 0.8672068452728647,
+      "ci95_high": 0.887117916287943,
+      "mean_initial_accuracy": 0.8107639066874981,
+      "mean_final_accuracy": 0.9401313091317812
+    },
+    "ALTERNATE_CONSOLIDATED|INHERITED_BODY_GENOME_RESET": {
+      "lifetimes": 12,
+      "mean_auc": 0.82279655088981,
+      "ci95_low": 0.8036528259870552,
+      "ci95_high": 0.8406325723088924,
+      "mean_initial_accuracy": 0.7218831591308117,
+      "mean_final_accuracy": 0.9165446124970913
+    },
+    "ALTERNATE_CONSOLIDATED|REINITIALIZED_ALL": {
+      "lifetimes": 12,
+      "mean_auc": 0.6901119364691631,
+      "ci95_low": 0.6832701864275371,
+      "ci95_high": 0.6982945716230287,
+      "mean_initial_accuracy": 0.5027398150414228,
+      "mean_final_accuracy": 0.8949652959903082
+    },
+    "ALTERNATE_CONSOLIDATED|REINITIALIZED_BODY_INHERITED_GENOME": {
+      "lifetimes": 12,
+      "mean_auc": 0.8727078079467727,
+      "ci95_low": 0.8619829634559296,
+      "ci95_high": 0.8838319960050284,
+      "mean_initial_accuracy": 0.8002251721918583,
+      "mean_final_accuracy": 0.9368354106942812
+    },
+    "CAPACITY_MATCHED_BODY|INHERITED_ALL": {
+      "lifetimes": 12,
+      "mean_auc": 0.8721245823516731,
+      "ci95_low": 0.8637462004886142,
+      "ci95_high": 0.880444738149111,
+      "mean_initial_accuracy": 0.8035617582499981,
+      "mean_final_accuracy": 0.9398329171041647
+    },
+    "CAPACITY_MATCHED_BODY|INHERITED_BODY_GENOME_RESET": {
+      "lifetimes": 12,
+      "mean_auc": 0.8721245823516731,
+      "ci95_low": 0.8635563603735398,
+      "ci95_high": 0.8803305649331639,
+      "mean_initial_accuracy": 0.8035617582499981,
+      "mean_final_accuracy": 0.9398329171041647
+    },
+    "CAPACITY_MATCHED_BODY|REINITIALIZED_ALL": {
+      "lifetimes": 12,
+      "mean_auc": 0.691284199112228,
+      "ci95_low": 0.6845779851411603,
+      "ci95_high": 0.6994512839730651,
+      "mean_initial_accuracy": 0.5027398150414228,
+      "mean_final_accuracy": 0.8988579846918583
+    },
+    "CAPACITY_MATCHED_BODY|REINITIALIZED_BODY_INHERITED_GENOME": {
+      "lifetimes": 12,
+      "mean_auc": 0.6912900119842518,
+      "ci95_low": 0.6844947145919184,
+      "ci95_high": 0.6995520906389825,
+      "mean_initial_accuracy": 0.5027398150414228,
+      "mean_final_accuracy": 0.8988851110140482
+    },
+    "FAST_HEAD_CONSOLIDATED|INHERITED_ALL": {
+      "lifetimes": 12,
+      "mean_auc": 0.8628743656334423,
+      "ci95_low": 0.8538565661226,
+      "ci95_high": 0.8714465111516239,
+      "mean_initial_accuracy": 0.7876247999568781,
+      "mean_final_accuracy": 0.9295654421051344
+    },
+    "FAST_HEAD_CONSOLIDATED|INHERITED_BODY_GENOME_RESET": {
+      "lifetimes": 12,
+      "mean_auc": 0.8615877819025798,
+      "ci95_low": 0.8556121006718881,
+      "ci95_high": 0.8672379919061702,
+      "mean_initial_accuracy": 0.7778049235542616,
+      "mean_final_accuracy": 0.9322645540038744
+    },
+    "FAST_HEAD_CONSOLIDATED|REINITIALIZED_ALL": {
+      "lifetimes": 12,
+      "mean_auc": 0.6891237491120895,
+      "ci95_low": 0.6822025054511394,
+      "ci95_high": 0.6973451360040122,
+      "mean_initial_accuracy": 0.5027398150414228,
+      "mean_final_accuracy": 0.8906250211099783
+    },
+    "FAST_HEAD_CONSOLIDATED|REINITIALIZED_BODY_INHERITED_GENOME": {
+      "lifetimes": 12,
+      "mean_auc": 0.7851078288540955,
+      "ci95_low": 0.7717944137042477,
+      "ci95_high": 0.7987721008381674,
+      "mean_initial_accuracy": 0.6531846995155016,
+      "mean_final_accuracy": 0.8951144951085249
+    },
+    "NO_GENOME|INHERITED_ALL": {
+      "lifetimes": 12,
+      "mean_auc": 0.8681524537858509,
+      "ci95_low": 0.8603864556754983,
+      "ci95_high": 0.8753914673413549,
+      "mean_initial_accuracy": 0.783094639579455,
+      "mean_final_accuracy": 0.9360216073691845
+    },
+    "NO_GENOME|INHERITED_BODY_GENOME_RESET": {
+      "lifetimes": 12,
+      "mean_auc": 0.8681524537858509,
+      "ci95_low": 0.8606382981297515,
+      "ci95_high": 0.8754188848127211,
+      "mean_initial_accuracy": 0.783094639579455,
+      "mean_final_accuracy": 0.9360216073691845
+    },
+    "NO_GENOME|REINITIALIZED_ALL": {
+      "lifetimes": 12,
+      "mean_auc": 0.6864246375681389,
+      "ci95_low": 0.6793755598809748,
+      "ci95_high": 0.69468095015424,
+      "mean_initial_accuracy": 0.5027398150414228,
+      "mean_final_accuracy": 0.8897705289224783
+    },
+    "NO_GENOME|REINITIALIZED_BODY_INHERITED_GENOME": {
+      "lifetimes": 12,
+      "mean_auc": 0.6864207625566494,
+      "ci95_low": 0.6794064190748724,
+      "ci95_high": 0.6947467324678742,
+      "mean_initial_accuracy": 0.5027398150414228,
+      "mean_final_accuracy": 0.8897705289224783
+    },
+    "SELECTED_CONSOLIDATED|INHERITED_ALL": {
+      "lifetimes": 12,
+      "mean_auc": 0.8717409331528913,
+      "ci95_low": 0.8631649618524879,
+      "ci95_high": 0.8801192175064767,
+      "mean_initial_accuracy": 0.8040771670639515,
+      "mean_final_accuracy": 0.9386664666235447
+    },
+    "SELECTED_CONSOLIDATED|INHERITED_ATTENTION_ONLY": {
+      "lifetimes": 12,
+      "mean_auc": 0.8623938347612109,
+      "ci95_low": 0.8531376593524502,
+      "ci95_high": 0.8706307247192377,
+      "mean_initial_accuracy": 0.7532416631778082,
+      "mean_final_accuracy": 0.9400363663832346
+    },
+    "SELECTED_CONSOLIDATED|INHERITED_BODY_GENOME_RESET": {
+      "lifetimes": 12,
+      "mean_auc": 0.8262959002029328,
+      "ci95_low": 0.8129087590967259,
+      "ci95_high": 0.8380456996283361,
+      "mean_initial_accuracy": 0.7161322856942812,
+      "mean_final_accuracy": 0.9144016032417616
+    },
+    "SELECTED_CONSOLIDATED|INHERITED_HEAD_ONLY": {
+      "lifetimes": 12,
+      "mean_auc": 0.8317580622221743,
+      "ci95_low": 0.8185410962617471,
+      "ci95_high": 0.8442305459773967,
+      "mean_initial_accuracy": 0.7136908856530985,
+      "mean_final_accuracy": 0.9227566321690878
+    },
+    "SELECTED_CONSOLIDATED|INHERITED_RESIDUAL_ONLY": {
+      "lifetimes": 12,
+      "mean_auc": 0.7917751931541023,
+      "ci95_low": 0.768438158077853,
+      "ci95_high": 0.8153973490665002,
+      "mean_initial_accuracy": 0.6013183823476235,
+      "mean_final_accuracy": 0.919311540822188
+    },
+    "SELECTED_CONSOLIDATED|INHERITED_SWAPPED_GENOME": {
+      "lifetimes": 12,
+      "mean_auc": 0.8965347706384601,
+      "ci95_low": 0.8813859422779863,
+      "ci95_high": 0.9111120970653634,
+      "mean_initial_accuracy": 0.8300374541431665,
+      "mean_final_accuracy": 0.9428575473527113
+    },
+    "SELECTED_CONSOLIDATED|REINITIALIZED_ALL": {
+      "lifetimes": 12,
+      "mean_auc": 0.6912841989348332,
+      "ci95_low": 0.684401661550094,
+      "ci95_high": 0.6993684529792517,
+      "mean_initial_accuracy": 0.5027398150414228,
+      "mean_final_accuracy": 0.8988715472320715
+    },
+    "SELECTED_CONSOLIDATED|REINITIALIZED_BODY_INHERITED_GENOME": {
+      "lifetimes": 12,
+      "mean_auc": 0.8686969272260153,
+      "ci95_low": 0.8613707731610962,
+      "ci95_high": 0.8761452485408101,
+      "mean_initial_accuracy": 0.7932942875971397,
+      "mean_final_accuracy": 0.9395345250765482
+    },
+    "SELECTED_DUAL|INHERITED_ALL": {
+      "lifetimes": 12,
+      "mean_auc": 0.8712584633557569,
+      "ci95_low": 0.8628489814476952,
+      "ci95_high": 0.8796971540232854,
+      "mean_initial_accuracy": 0.8037652062873045,
+      "mean_final_accuracy": 0.9407416594525179
+    },
+    "SELECTED_DUAL|INHERITED_BODY_GENOME_RESET": {
+      "lifetimes": 12,
+      "mean_auc": 0.8261040741843836,
+      "ci95_low": 0.8127962316519447,
+      "ci95_high": 0.8379759439001127,
+      "mean_initial_accuracy": 0.7152235433459282,
+      "mean_final_accuracy": 0.9145507949093977
+    },
+    "SELECTED_DUAL|REINITIALIZED_ALL": {
+      "lifetimes": 12,
+      "mean_auc": 0.6912803241007386,
+      "ci95_low": 0.6844986390455493,
+      "ci95_high": 0.6994087548283417,
+      "mean_initial_accuracy": 0.5027398150414228,
+      "mean_final_accuracy": 0.8988444221516451
+    },
+    "SELECTED_DUAL|REINITIALIZED_BODY_INHERITED_GENOME": {
+      "lifetimes": 12,
+      "mean_auc": 0.8676661104850826,
+      "ci95_low": 0.8603380177280909,
+      "ci95_high": 0.8751997363443176,
+      "mean_initial_accuracy": 0.7942437200496594,
+      "mean_final_accuracy": 0.9398600446681181
+    },
+    "SELECTED_FROZEN|INHERITED_ALL": {
+      "lifetimes": 12,
+      "mean_auc": 0.8701307675135986,
+      "ci95_low": 0.8625797496909009,
+      "ci95_high": 0.8772749811610473,
+      "mean_initial_accuracy": 0.7847629288832346,
+      "mean_final_accuracy": 0.9385037086904049
+    },
+    "SELECTED_FROZEN|INHERITED_BODY_GENOME_RESET": {
+      "lifetimes": 12,
+      "mean_auc": 0.8701268921473195,
+      "ci95_low": 0.8625720959201101,
+      "ci95_high": 0.8773988944722252,
+      "mean_initial_accuracy": 0.7847629288832346,
+      "mean_final_accuracy": 0.9384765811264515
+    },
+    "SELECTED_FROZEN|REINITIALIZED_ALL": {
+      "lifetimes": 12,
+      "mean_auc": 0.6864246375681389,
+      "ci95_low": 0.6793870889315647,
+      "ci95_high": 0.6946537760596369,
+      "mean_initial_accuracy": 0.5027398150414228,
+      "mean_final_accuracy": 0.8897705289224783
+    },
+    "SELECTED_FROZEN|REINITIALIZED_BODY_INHERITED_GENOME": {
+      "lifetimes": 12,
+      "mean_auc": 0.6864207625566494,
+      "ci95_low": 0.6793581229390665,
+      "ci95_high": 0.6945452200514929,
+      "mean_initial_accuracy": 0.5027398150414228,
+      "mean_final_accuracy": 0.8897705289224783
+    },
+    "SELECTED_JOINT|INHERITED_ALL": {
+      "lifetimes": 12,
+      "mean_auc": 0.8703652203437828,
+      "ci95_low": 0.8629169943032876,
+      "ci95_high": 0.8774278603893306,
+      "mean_initial_accuracy": 0.7973768649001917,
+      "mean_final_accuracy": 0.9417182256778082
+    },
+    "SELECTED_JOINT|INHERITED_BODY_GENOME_RESET": {
+      "lifetimes": 12,
+      "mean_auc": 0.7953287936924469,
+      "ci95_low": 0.7782505800991896,
+      "ci95_high": 0.8126415139529855,
+      "mean_initial_accuracy": 0.6413574361552795,
+      "mean_final_accuracy": 0.9082980863749981
+    },
+    "SELECTED_JOINT|REINITIALIZED_ALL": {
+      "lifetimes": 12,
+      "mean_auc": 0.6898949222550507,
+      "ci95_low": 0.6829871953509393,
+      "ci95_high": 0.6979690009728075,
+      "mean_initial_accuracy": 0.5027398150414228,
+      "mean_final_accuracy": 0.8968641683459282
+    },
+    "SELECTED_JOINT|REINITIALIZED_BODY_INHERITED_GENOME": {
+      "lifetimes": 12,
+      "mean_auc": 0.8531920603875602,
+      "ci95_low": 0.8408803488926164,
+      "ci95_high": 0.8657869074338426,
+      "mean_initial_accuracy": 0.7511800297846397,
+      "mean_final_accuracy": 0.9386393415431181
+    },
+    "SELECTED_RESET_EACH_TASK|INHERITED_ALL": {
+      "lifetimes": 12,
+      "mean_auc": 0.8745407995191358,
+      "ci95_low": 0.8654551351243364,
+      "ci95_high": 0.8828009387411707,
+      "mean_initial_accuracy": 0.783854183430473,
+      "mean_final_accuracy": 0.9450005578498045
+    },
+    "SELECTED_RESET_EACH_TASK|INHERITED_BODY_GENOME_RESET": {
+      "lifetimes": 12,
+      "mean_auc": 0.8672688960851658,
+      "ci95_low": 0.859729552268982,
+      "ci95_high": 0.8748141019605099,
+      "mean_initial_accuracy": 0.7755805260191361,
+      "mean_final_accuracy": 0.9386664678653082
+    },
+    "SELECTED_RESET_EACH_TASK|REINITIALIZED_ALL": {
+      "lifetimes": 12,
+      "mean_auc": 0.6912861367953674,
+      "ci95_low": 0.6844810571388477,
+      "ci95_high": 0.6994339917387281,
+      "mean_initial_accuracy": 0.5027398150414228,
+      "mean_final_accuracy": 0.8988579846918583
+    },
+    "SELECTED_RESET_EACH_TASK|REINITIALIZED_BODY_INHERITED_GENOME": {
+      "lifetimes": 12,
+      "mean_auc": 0.79683045368819,
+      "ci95_low": 0.7885431872636436,
+      "ci95_high": 0.8049395072096517,
+      "mean_initial_accuracy": 0.631958027680715,
+      "mean_final_accuracy": 0.9344889509181181
+    }
+  },
+  "contrasts": {
+    "H1": {
+      "left": "SELECTED_CONSOLIDATED",
+      "right": "NO_GENOME",
+      "metric": "acquisition",
+      "paired_lifetimes": 12,
+      "mean_effect": 0.019192165798611115,
+      "ci95_low": 0.006218634711371542,
+      "ci95_high": 0.03436974419487847,
+      "positive_fraction": 0.8333333333333334,
+      "effects_by_seed": {
+        "8501": -0.007568359375,
+        "8502": 0.004964192708333259,
+        "8503": 0.056884765625,
+        "8504": 0.0038248697916666297,
+        "8505": 0.006103515625,
+        "8506": 0.070556640625,
+        "8507": -0.0022786458333332593,
+        "8508": 0.004964192708333259,
+        "8509": 0.0244140625,
+        "8510": 0.005126953125,
+        "8511": 0.00870768229166674,
+        "8512": 0.05460611979166674
+      }
+    },
+    "H2": {
+      "left_source": "SELECTED_CONSOLIDATED",
+      "left_recovery": "INHERITED_ALL",
+      "right_source": "SELECTED_CONSOLIDATED",
+      "right_recovery": "INHERITED_BODY_GENOME_RESET",
+      "paired_lifetimes": 12,
+      "mean_auc_effect": 0.045445032949958525,
+      "ci95_low": 0.028684536979666785,
+      "ci95_high": 0.06427495876948036,
+      "positive_fraction": 1.0,
+      "effects_by_seed": {
+        "8501": 0.017578125,
+        "8502": 0.029947921633720398,
+        "8503": 0.09177362067358841,
+        "8504": 0.025204607418605307,
+        "8505": 0.0207403302192688,
+        "8506": 0.0890066964285714,
+        "8507": 0.031203497733388597,
+        "8508": 0.024437314697674295,
+        "8509": 0.1041201608521597,
+        "8510": 0.0199032723903656,
+        "8511": 0.0209728458098003,
+        "8512": 0.0704520025423595
+      }
+    },
+    "H3": {
+      "left_source": "SELECTED_CONSOLIDATED",
+      "left_recovery": "REINITIALIZED_BODY_INHERITED_GENOME",
+      "right_source": "SELECTED_CONSOLIDATED",
+      "right_recovery": "REINITIALIZED_ALL",
+      "paired_lifetimes": 12,
+      "mean_auc_effect": 0.17741272829118226,
+      "ci95_low": 0.16681382813757017,
+      "ci95_high": 0.18841678480218557,
+      "positive_fraction": 1.0,
+      "effects_by_seed": {
+        "8501": 0.1628766741071429,
+        "8502": 0.144438236951828,
+        "8503": 0.198614205632891,
+        "8504": 0.1691080725618771,
+        "8505": 0.1571800623621259,
+        "8506": 0.1956845096179417,
+        "8507": 0.1825706884264946,
+        "8508": 0.1638764973197665,
+        "8509": 0.2130998766848018,
+        "8510": 0.1785016826220921,
+        "8511": 0.1708054361598832,
+        "8512": 0.1921967970473425
+      }
+    },
+    "H4": {
+      "left": "SELECTED_CONSOLIDATED",
+      "right": "SELECTED_DUAL",
+      "metric": "retention",
+      "paired_lifetimes": 12,
+      "mean_effect": 0.0001944075855944046,
+      "ci95_low": -0.00018536590246689087,
+      "ci95_high": 0.0005515760017765864,
+      "positive_fraction": 0.5833333333333334,
+      "effects_by_seed": {
+        "8501": 0.00043403605620073726,
+        "8502": 0.0,
+        "8503": 0.0002170105775197717,
+        "8504": 0.0002712706724803393,
+        "8505": -0.0013563384612401697,
+        "8506": -0.00016276538372039795,
+        "8507": 0.00048828125,
+        "8508": 0.0002712706724803393,
+        "8509": 0.0,
+        "8510": 0.0015733490387598303,
+        "8511": -5.4255127906799316e-05,
+        "8512": 0.0006510317325592041
+      }
+    },
+    "H6": {
+      "left_source": "SELECTED_CONSOLIDATED",
+      "left_recovery": "REINITIALIZED_BODY_INHERITED_GENOME",
+      "right_source": "CAPACITY_MATCHED_BODY",
+      "right_recovery": "REINITIALIZED_ALL",
+      "paired_lifetimes": 12,
+      "mean_auc_effect": 0.1774127281137875,
+      "ci95_low": 0.1667478545901498,
+      "ci95_high": 0.18821318747165297,
+      "positive_fraction": 1.0,
+      "effects_by_seed": {
+        "8501": 0.1628766741071429,
+        "8502": 0.144438236951828,
+        "8503": 0.198614205632891,
+        "8504": 0.1691080725618771,
+        "8505": 0.1571800623621259,
+        "8506": 0.1956845096179417,
+        "8507": 0.1825706862977572,
+        "8508": 0.1638764973197665,
+        "8509": 0.2130998766848018,
+        "8510": 0.1785016826220921,
+        "8511": 0.1708054361598832,
+        "8512": 0.1921967970473425
+      }
+    },
+    "selected_vs_no_genome_retention": {
+      "left": "SELECTED_CONSOLIDATED",
+      "right": "NO_GENOME",
+      "metric": "retention",
+      "paired_lifetimes": 12,
+      "mean_effect": 0.010669848157299914,
+      "ci95_low": 0.003182877517408837,
+      "ci95_high": 0.01891185384657652,
+      "positive_fraction": 0.6666666666666666,
+      "effects_by_seed": {
+        "8501": 0.029296870032946343,
+        "8502": 0.004448796312014336,
+        "8503": 0.02034505208333337,
+        "8504": -0.0006510416666666297,
+        "8505": 0.000434031089146969,
+        "8506": 0.04047306378682458,
+        "8507": -0.005262598395347595,
+        "8508": 0.0013020982344945642,
+        "8509": 0.019911030928293827,
+        "8510": -0.0017361144224803393,
+        "8511": -0.0008137921492258338,
+        "8512": 0.020290782054265377
+      }
+    },
+    "frozen_body_fixed_gap": {
+      "left": "SELECTED_CONSOLIDATED",
+      "right": "NO_GENOME",
+      "metric": "body_fixed_genome_gap",
+      "paired_lifetimes": 12,
+      "mean_effect": 0.11773907020688058,
+      "ci95_low": 0.055097899689442585,
+      "ci95_high": 0.18367546183160607,
+      "positive_fraction": 1.0,
+      "effects_by_seed": {
+        "8501": 0.022515187660853142,
+        "8502": 0.09364148477713274,
+        "8503": 0.2827690839767456,
+        "8504": 0.015407974521319145,
+        "8505": 0.01307508846124017,
+        "8506": 0.2701822817325592,
+        "8507": 0.0228407084941864,
+        "8508": 0.04584418733914697,
+        "8509": 0.262912318110466,
+        "8510": 0.009006063143412235,
+        "8511": 0.0863172709941864,
+        "8512": 0.28835719327131915
+      }
+    },
+    "frozen_new_body_gap": {
+      "left": "SELECTED_CONSOLIDATED",
+      "right": "NO_GENOME",
+      "metric": "new_body_genome_gap",
+      "paired_lifetimes": 12,
+      "mean_effect": 0.4654179385138883,
+      "ci95_low": 0.45819759571717855,
+      "ci95_high": 0.4714536360723691,
+      "positive_fraction": 1.0,
+      "effects_by_seed": {
+        "8501": 0.4648980150620143,
+        "8502": 0.46495226025581365,
+        "8503": 0.47634548942248023,
+        "8504": 0.4473198875784874,
+        "8505": 0.47493490825096774,
+        "8506": 0.4677191848556201,
+        "8507": 0.4740125884612401,
+        "8508": 0.45855036377906805,
+        "8509": 0.46679687003294623,
+        "8510": 0.4376627827684084,
+        "8511": 0.473904088139534,
+        "8512": 0.477918823560079
+      }
+    },
+    "selected_vs_joint_new_body_gap": {
+      "left": "SELECTED_CONSOLIDATED",
+      "right": "SELECTED_JOINT",
+      "metric": "new_body_genome_gap",
+      "paired_lifetimes": 12,
+      "mean_effect": 0.08515534632735783,
+      "ci95_low": 0.023790035852127616,
+      "ci95_high": 0.1585164335866768,
+      "positive_fraction": 0.75,
+      "effects_by_seed": {
+        "8501": 0.154568150639534,
+        "8502": 0.014865448077519772,
+        "8503": 0.012478301922480228,
+        "8504": 0.1959635317325592,
+        "8505": 0.018988728523254395,
+        "8506": 0.02533637483914697,
+        "8507": 0.3828124850988388,
+        "8508": -0.0205078125,
+        "8509": -0.000759546955426571,
+        "8510": 0.22281902531782782,
+        "8511": -0.0029296825329462317,
+        "8512": 0.018229151765505547
+      }
+    },
+    "selected_vs_frozen_retention": {
+      "left": "SELECTED_CONSOLIDATED",
+      "right": "SELECTED_FROZEN",
+      "metric": "retention",
+      "paired_lifetimes": 12,
+      "mean_effect": 0.011524340758721052,
+      "ci95_low": 0.004276874464833115,
+      "ci95_high": 0.019174188499649376,
+      "positive_fraction": 0.8333333333333334,
+      "effects_by_seed": {
+        "8501": 0.02859157820542657,
+        "8502": 0.0033637285232543945,
+        "8503": 0.020236536860466003,
+        "8504": 0.0025499115387599414,
+        "8505": 0.003038202722867367,
+        "8506": 0.029296860098838806,
+        "8507": -0.006890192627906799,
+        "8508": 0.0033637235562007373,
+        "8509": 0.025499125321706173,
+        "8510": -0.0022786508003871386,
+        "8511": 0.0021158953507741662,
+        "8512": 0.029405370354652405
+      }
+    },
+    "selected_vs_reset_each_task_retention": {
+      "left": "SELECTED_CONSOLIDATED",
+      "right": "SELECTED_RESET_EACH_TASK",
+      "metric": "retention",
+      "paired_lifetimes": 12,
+      "mean_effect": 0.02030888034237756,
+      "ci95_low": 0.014001916659375039,
+      "ci95_high": 0.02663856368097994,
+      "positive_fraction": 1.0,
+      "effects_by_seed": {
+        "8501": 0.030544698238372803,
+        "8502": 0.008409296472867367,
+        "8503": 0.03407117227713263,
+        "8504": 0.008029510577519772,
+        "8505": 0.012044275800387028,
+        "8506": 0.029296860098838806,
+        "8507": 0.006673167149225945,
+        "8508": 0.022732218106587765,
+        "8509": 0.0320095419883728,
+        "8510": 0.010796432693799263,
+        "8511": 0.011827265222867367,
+        "8512": 0.037272125482559204
+      }
+    },
+    "alternate_H2": {
+      "left_source": "ALTERNATE_CONSOLIDATED",
+      "left_recovery": "INHERITED_ALL",
+      "right_source": "ALTERNATE_CONSOLIDATED",
+      "right_recovery": "INHERITED_BODY_GENOME_RESET",
+      "paired_lifetimes": 12,
+      "mean_auc_effect": 0.05430191329547338,
+      "ci95_low": 0.028901552502065914,
+      "ci95_high": 0.08194986890469282,
+      "positive_fraction": 1.0,
+      "effects_by_seed": {
+        "8501": 0.029599142926079902,
+        "8502": 0.016787575823920098,
+        "8503": 0.1069568459476743,
+        "8504": 0.017020087156977004,
+        "8505": 0.021809899381228903,
+        "8506": 0.12288411174501701,
+        "8507": 0.0386672211544854,
+        "8508": 0.010858448488371697,
+        "8509": 0.1160249241760799,
+        "8510": 0.023507256593023107,
+        "8511": 0.015508743269102898,
+        "8512": 0.1319987028837204
+      }
+    },
+    "alternate_H3": {
+      "left_source": "ALTERNATE_CONSOLIDATED",
+      "left_recovery": "REINITIALIZED_BODY_INHERITED_GENOME",
+      "right_source": "ALTERNATE_CONSOLIDATED",
+      "right_recovery": "REINITIALIZED_ALL",
+      "paired_lifetimes": 12,
+      "mean_auc_effect": 0.18259587147760958,
+      "ci95_low": 0.16858869398988427,
+      "ci95_high": 0.1972194084276755,
+      "positive_fraction": 1.0,
+      "effects_by_seed": {
+        "8501": 0.1610863081046514,
+        "8502": 0.1419270890099661,
+        "8503": 0.206682475549834,
+        "8504": 0.1799200166549002,
+        "8505": 0.1584588864019938,
+        "8506": 0.2169596254825592,
+        "8507": 0.1923828050494194,
+        "8508": 0.1625279017857143,
+        "8509": 0.2294689299804824,
+        "8510": 0.1677129875336374,
+        "8511": 0.1744094139763288,
+        "8512": 0.199614018201828
+      }
+    },
+    "H5_attention": {
+      "left_source": "SELECTED_CONSOLIDATED",
+      "left_recovery": "INHERITED_ALL",
+      "right_source": "SELECTED_CONSOLIDATED",
+      "right_recovery": "INHERITED_ATTENTION_ONLY",
+      "paired_lifetimes": 12,
+      "mean_auc_effect": 0.009347098391680492,
+      "ci95_low": 0.005952283380819211,
+      "ci95_high": 0.013220407121947842,
+      "positive_fraction": 0.9166666666666666,
+      "effects_by_seed": {
+        "8501": -0.0009765646287374086,
+        "8502": 0.007719491209302598,
+        "8503": 0.008975069437708205,
+        "8504": 0.005975633859634399,
+        "8505": 0.0028134328978401957,
+        "8506": 0.006510417376245803,
+        "8507": 0.0059523859194346995,
+        "8508": 0.0188802140099662,
+        "8509": 0.013811386057308694,
+        "8510": 0.010021392788205796,
+        "8511": 0.008510044642857206,
+        "8512": 0.02397227713039951
+      }
+    },
+    "H5_residual": {
+      "left_source": "SELECTED_CONSOLIDATED",
+      "left_recovery": "INHERITED_ALL",
+      "right_source": "SELECTED_CONSOLIDATED",
+      "right_recovery": "INHERITED_RESIDUAL_ONLY",
+      "paired_lifetimes": 12,
+      "mean_auc_effect": 0.07996573999878906,
+      "ci95_low": 0.051991871992746984,
+      "ci95_high": 0.10881342587194272,
+      "positive_fraction": 1.0,
+      "effects_by_seed": {
+        "8501": 0.015555237020765,
+        "8502": 0.0930292074169431,
+        "8503": 0.1300920737641199,
+        "8504": 0.09370348708970211,
+        "8505": 0.016624814697674295,
+        "8506": 0.1211635002068111,
+        "8507": 0.0420619398355484,
+        "8508": 0.0783575198480061,
+        "8509": 0.1516229478376252,
+        "8510": 0.0273437414850507,
+        "8511": 0.0295758971146175,
+        "8512": 0.1604585136686053
+      }
+    },
+    "H5_head": {
+      "left_source": "SELECTED_CONSOLIDATED",
+      "left_recovery": "INHERITED_ALL",
+      "right_source": "SELECTED_CONSOLIDATED",
+      "right_recovery": "INHERITED_HEAD_ONLY",
+      "paired_lifetimes": 12,
+      "mean_auc_effect": 0.03998287093071709,
+      "ci95_low": 0.02311580805107949,
+      "ci95_high": 0.058253160855244984,
+      "positive_fraction": 1.0,
+      "effects_by_seed": {
+        "8501": 0.011393227747508394,
+        "8502": 0.021414624793188897,
+        "8503": 0.0754743260996682,
+        "8504": 0.018368680562291906,
+        "8505": 0.013369611331394693,
+        "8506": 0.0871698239019939,
+        "8507": 0.020949593612125894,
+        "8508": 0.021995906318936997,
+        "8509": 0.0941452724593026,
+        "8510": 0.008207774588039896,
+        "8511": 0.0335984059742519,
+        "8512": 0.07370720377990181
+      }
+    }
+  },
+  "component_contrasts": {
+    "INHERITED_ATTENTION_ONLY": {
+      "left_source": "SELECTED_CONSOLIDATED",
+      "left_recovery": "INHERITED_ALL",
+      "right_source": "SELECTED_CONSOLIDATED",
+      "right_recovery": "INHERITED_ATTENTION_ONLY",
+      "paired_lifetimes": 12,
+      "mean_auc_effect": 0.009347098391680492,
+      "ci95_low": 0.005952283380819211,
+      "ci95_high": 0.013220407121947842,
+      "positive_fraction": 0.9166666666666666,
+      "effects_by_seed": {
+        "8501": -0.0009765646287374086,
+        "8502": 0.007719491209302598,
+        "8503": 0.008975069437708205,
+        "8504": 0.005975633859634399,
+        "8505": 0.0028134328978401957,
+        "8506": 0.006510417376245803,
+        "8507": 0.0059523859194346995,
+        "8508": 0.0188802140099662,
+        "8509": 0.013811386057308694,
+        "8510": 0.010021392788205796,
+        "8511": 0.008510044642857206,
+        "8512": 0.02397227713039951
+      }
+    },
+    "INHERITED_RESIDUAL_ONLY": {
+      "left_source": "SELECTED_CONSOLIDATED",
+      "left_recovery": "INHERITED_ALL",
+      "right_source": "SELECTED_CONSOLIDATED",
+      "right_recovery": "INHERITED_RESIDUAL_ONLY",
+      "paired_lifetimes": 12,
+      "mean_auc_effect": 0.07996573999878906,
+      "ci95_low": 0.051991871992746984,
+      "ci95_high": 0.10881342587194272,
+      "positive_fraction": 1.0,
+      "effects_by_seed": {
+        "8501": 0.015555237020765,
+        "8502": 0.0930292074169431,
+        "8503": 0.1300920737641199,
+        "8504": 0.09370348708970211,
+        "8505": 0.016624814697674295,
+        "8506": 0.1211635002068111,
+        "8507": 0.0420619398355484,
+        "8508": 0.0783575198480061,
+        "8509": 0.1516229478376252,
+        "8510": 0.0273437414850507,
+        "8511": 0.0295758971146175,
+        "8512": 0.1604585136686053
+      }
+    },
+    "INHERITED_HEAD_ONLY": {
+      "left_source": "SELECTED_CONSOLIDATED",
+      "left_recovery": "INHERITED_ALL",
+      "right_source": "SELECTED_CONSOLIDATED",
+      "right_recovery": "INHERITED_HEAD_ONLY",
+      "paired_lifetimes": 12,
+      "mean_auc_effect": 0.03998287093071709,
+      "ci95_low": 0.02311580805107949,
+      "ci95_high": 0.058253160855244984,
+      "positive_fraction": 1.0,
+      "effects_by_seed": {
+        "8501": 0.011393227747508394,
+        "8502": 0.021414624793188897,
+        "8503": 0.0754743260996682,
+        "8504": 0.018368680562291906,
+        "8505": 0.013369611331394693,
+        "8506": 0.0871698239019939,
+        "8507": 0.020949593612125894,
+        "8508": 0.021995906318936997,
+        "8509": 0.0941452724593026,
+        "8510": 0.008207774588039896,
+        "8511": 0.0335984059742519,
+        "8512": 0.07370720377990181
+      }
+    }
+  },
+  "history_effect_selected_vs_no_genome_retention": {
+    "local": 0.005411778887112945,
+    "temporal": 0.0013427833716075088,
+    "relational": 0.02525498221317929
+  },
+  "history_effect_selected_vs_no_genome_acquisition": {
+    "local": -0.00022379557291665741,
+    "temporal": 0.006184895833333315,
+    "relational": 0.051615397135416685
+  },
+  "hypotheses": {
+    "H1_acquisition_noninferiority": true,
+    "H2_causal_genome_retention": true,
+    "H3_genome_only_recovery": true,
+    "H4_consolidation": false,
+    "H5_full_genome_composition": true,
+    "H6_capacity_control": true
+  }
+}

@@ -1,0 +1,16 @@
+schema_version: "1.0.0"
+experiment_id: P2_WIDEN_CNN_CONV1
+source_model: cnn_seed_fmnist_v1
+action: WIDEN
+target_module: conv1
+new_width: 40
+selection: ROUND_ROBIN
+shadow_split: validation
+max_abs_output_error: 0.0005
+max_relative_output_error: 0.00005
+max_loss_shock: 0.00001
+max_parameters: 1500000
+max_candidate_parameter_bytes: 12582912
+optimizer_state_policy: ZERO_NEW_MOMENTS
+training_enabled: false
+device: cpu

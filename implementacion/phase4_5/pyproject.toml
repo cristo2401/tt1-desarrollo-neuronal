@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurodev-causal-genome-audit"
+version = "0.1.0"
+description = "Phase 4.5: causal audit, matched controls and genotype transfer"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=2,<3",
+  "omegaconf>=2.3,<3",
+  "torch>=2.8",
+  "matplotlib>=3.10,<4",
+  "scikit-learn>=1.7,<2",
+]
+
+[project.optional-dependencies]
+dev = ["mypy>=1.17", "pytest>=9,<10", "ruff>=0.12"]
+
+[project.scripts]
+neurodev-phase45-validate = "neurodev_phase45.cli.validate:main"
+neurodev-phase45-run = "neurodev_phase45.cli.run_campaign:main"
+neurodev-phase45-analyze = "neurodev_phase45.cli.analyze:main"
+neurodev-phase45-freeze = "neurodev_phase45.cli.freeze:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+markers = [
+  "training: actualiza pesos",
+  "gpu: requiere CUDA",
+  "data: requiere datasets locales",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+packages = ["neurodev_phase45"]
+mypy_path = [
+  "../phase1/src",
+  "../phase2/src",
+  "../phase3/src",
+  "../phase3_5/src",
+  "../phase4/src",
+  "src",
+]
+strict = true
+warn_unused_ignores = true

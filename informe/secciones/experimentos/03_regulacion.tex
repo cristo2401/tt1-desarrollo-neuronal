@@ -1,0 +1,19 @@
+\subsection{Regulación del aprendizaje: reducir el olvido}
+En fase 3, aprender cinco pares de clases de Fashion-MNIST dejó $19{,}97$\,\% de
+precisión sin regulación y $78{,}94$\,\% con regulación/replay, en validación
+($n=5$). No hubo crecimiento: la mejora procede de proteger el aprendizaje previo,
+no de agrandar la red~\citep{tt1fases123}.
+
+GALAXY.5.0 llevó esta pregunta a organismos persistentes que aprenden A$\to$B$\to$C,
+en 32 contextos sintéticos de conjuntos (SET) y cuadrículas (GRID).
+Replay mezcla ejemplos anteriores con los nuevos;
+aislamiento congela componentes previos y conserva rutas por tarea.
+La Tabla~\ref{tab:conservacion} separa precisión final de retención de A/B.
+
+\input{tablas/conservacion}
+
+Añadir replay al dinámico mejora la retención en $6{,}55\pp\ [5{,}33;7{,}86]$,
+con una pérdida de adquisición de $0{,}56\pp$ dentro del margen previo de $2\pp$.
+El olvido baja de $12{,}59$ a $5{,}98\pp$, pero no desaparece. Aislar conserva más
+mediante protección explícita. El control fijo recibe las actualizaciones de
+búsqueda como entrenamiento; no se igualan todos los FLOPs~\citep{tt1galaxy5}.

@@ -1,0 +1,10 @@
+id: FMNIST_STANDARD
+family: fashion_mnist
+view: standard
+data_dir: data/fashion-mnist
+split_manifest: data/fashion-mnist/splits/seed_20260819.json
+train_split: train
+eval_splits: [validation]
+sealed_test: sealed_test
+class_pairs: []
+

@@ -1,0 +1,10 @@
+id: SUP_STATIC_CNN_SEED
+family: cnn
+variant: seed
+num_classes: 10
+activation: relu
+channels: [32, 64]
+hidden_features: 128
+kernel_size: 3
+pool_size: 2
+

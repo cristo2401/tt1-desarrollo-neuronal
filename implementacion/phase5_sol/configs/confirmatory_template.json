@@ -1,0 +1,246 @@
+{
+  "schema": "phase5-sol-confirmatory-template-v1",
+  "phase_name": "Phase 5-SOL — Sustrato Organísmico Latente",
+  "subtitle": "primitivas, compatibilidad y reciclaje",
+  "status": "NOT_PREREGISTERED",
+  "results_observed": false,
+  "discovery_results_observed": true,
+  "execution_authorized": false,
+  "warning": "Template only. Do not execute or interpret as confirmatory until a separate immutable preregistration resolves every null and changes status.",
+  "candidate": {
+    "revision": "CAUSALLY_ISOLATED_CONSERVATIVE_CORRECTION_V12",
+    "status": "DISCOVERY_CANDIDATE_NOT_FROZEN",
+    "source_tree_hash": null,
+    "architecture_hash": null,
+    "checkpoint_selection_rule": null,
+    "code_freeze": null
+  },
+  "evidence_status": {
+    "legacy_six_families": "ECOLOGICAL_REPLICATION_NONCONFIRMATORY",
+    "legacy_tests": "PREVIOUSLY_OPENED_CONTAMINATED_FOR_SOL",
+    "current_algebra_arena": "EXCLUDED_CONTAMINATED_DEVELOPMENT",
+    "current_modal_arena": "EXCLUDED_CONTAMINATED_DEVELOPMENT",
+    "future_confirmatory_arena": "NEW_UNOBSERVED_SUITE_REQUIRED",
+    "new_external_suite": "NEW_EXTERNAL_SUITE_REQUIRED",
+    "new_external_test": "SEALED_NOT_ACCESSED",
+    "external_access_authorized": false
+  },
+  "prerequisites": {
+    "discovery_report_acknowledged": true,
+    "candidate_revision_frozen": false,
+    "valid_T1_training_compute_control": false,
+    "valid_pattern_training_compute_control": false,
+    "revision_specific_static_resource_match": false,
+    "resource_match_hash": null,
+    "new_arena_generator_hash": null,
+    "new_arena_seed_manifest_hash": null,
+    "new_arena_composition_manifest_hash": null,
+    "new_arena_split_manifest_hash": null,
+    "analysis_source_hash": null,
+    "protocol_hash": null,
+    "new_external_suite_protocol_hash": null,
+    "preregistration_freeze_hash": null
+  },
+  "candidate_mechanisms": {
+    "P": "fresh phenotype and task heads",
+    "C": "geometry-aware pattern path",
+    "A": "coordinate-aware causally masked recycler with bounded adaptive continuation and conservative residual logit correction",
+    "K": "residual EMA memory; not eligible for confirmatory claim until a separate write-enabled discovery protocol succeeds",
+    "structural_slot_bank": "OUT_OF_SCOPE_ISOLATED_NOT_CONNECTED"
+  },
+  "candidate_revision_contract": {
+    "token_coordinates": "NORMALIZED_SEQUENCE_OR_CANONICAL_2x4_GRID",
+    "hard_temporal_mask": "CAUSAL_NO_FUTURE_KEYS",
+    "first_iteration_always_active": true,
+    "maximum_iterations": 2,
+    "adaptive_continuation_after_first": true,
+    "adaptive_continuation_is_early_exit": false,
+    "bank_branch_values_detached_from_P_and_C": true,
+    "pre_recycler_base_excludes_A_and_memory": true,
+    "recycler_output": "GATED_RESIDUAL_LOGIT_CORRECTION",
+    "recycler_correction_head_bias": false,
+    "recycler_auxiliary_weight": 0.25,
+    "deployed_correction_l2_weight": 0.01,
+    "residual_memory_capacity": 8,
+    "residual_memory_confirmatory_status": "OUT_OF_SCOPE_UNTIL_SEPARATE_FREEZE"
+  },
+  "splits": {
+    "current_algebra_train_and_heldouts": "FORBIDDEN_FOR_CONFIRMATORY_ENDPOINTS",
+    "current_modal_train_and_heldouts": "FORBIDDEN_FOR_CONFIRMATORY_ENDPOINTS",
+    "legacy_validation_and_tests": "FORBIDDEN_FOR_SELECTION_OR_CONFIRMATORY_GATES",
+    "new_confirmatory_arena": "MUST_BE_GENERATED_ONLY_AFTER_GENERATOR_AND_MANIFEST_FREEZE",
+    "new_external_definition": "FREEZE_PROTOCOL_BEFORE_DOWNLOAD",
+    "new_external_test": "SEALED_NOT_ACCESSED",
+    "preprocessors": "fit on the corresponding training split only"
+  },
+  "planned_confirmatory_seeds": {
+    "status": "PLACEHOLDER_NOT_FROZEN",
+    "values": [
+      51001, 51002, 51003, 51004, 51005, 51006,
+      51007, 51008, 51009, 51010, 51011, 51012,
+      51013, 51014, 51015, 51016, 51017, 51018,
+      51019, 51020, 51021, 51022, 51023, 51024
+    ],
+    "unit": "paired_seed_or_donor"
+  },
+  "conditions": {
+    "SOL_FULL_T2": {
+      "implemented": true,
+      "confirmatory_role": "CANDIDATE_REFERENCE_NOT_FROZEN"
+    },
+    "SOL_T1": {
+      "implemented": true,
+      "confirmatory_role": "INVALID_AS_EQUAL_MAC_UNTIL_REDESIGNED",
+      "issue": "one iteration has lower forward and backward training compute; the available T1 shim equalizes forward only"
+    },
+    "SOL_NO_PATTERN_SHAM": {
+      "implemented": true,
+      "confirmatory_role": "INVALID_AS_RESOURCE_MATCHED_UNTIL_REDESIGNED",
+      "issue": "pattern forward executes under no_grad but backward is not equalized"
+    },
+    "STATIC_PARAM_MATCHED": {
+      "implemented": true,
+      "confirmatory_role": "UNRESOLVED",
+      "resolved_architecture": null
+    },
+    "STATIC_COMPUTE_MATCHED": {
+      "implemented": true,
+      "confirmatory_role": "UNRESOLVED",
+      "resolved_architecture": null
+    },
+    "NO_MEMORY_CONTROL": {
+      "implemented": false,
+      "confirmatory_role": "OUT_OF_SCOPE_PENDING_WRITE_ENABLED_DISCOVERY"
+    },
+    "STRUCTURAL_SLOT_CONTROLS": {
+      "implemented": false,
+      "confirmatory_role": "OUT_OF_SCOPE"
+    }
+  },
+  "resource_controls": {
+    "status": "UNRESOLVED_FOR_V12",
+    "parameter_match_tolerance_fraction_placeholder": 0.01,
+    "compute_match_tolerance_fraction_placeholder": 0.05,
+    "same_examples_and_environment_interactions_required": true,
+    "forward_and_backward_macs_required": true,
+    "last_report": "STALE_PRE_V12_NO_FEASIBLE_MATCH_IN_FIXED_GRID",
+    "unmatched_control_verdict": "INVALID_RESOURCE_CONTROL"
+  },
+  "new_confirmatory_arena": {
+    "status": "NOT_CREATED",
+    "must_not_reuse_current_templates": true,
+    "required_held_out_units": [
+      "complete_algebraic_program_graphs",
+      "complete_modal_composition_templates",
+      "complete_depth_templates",
+      "difficulty_and_order_manifests"
+    ],
+    "freeze_required_before_first_access": [
+      "generator",
+      "generator_version",
+      "seeds",
+      "templates",
+      "splits",
+      "analysis_code",
+      "candidate_source_tree"
+    ],
+    "weights_updated_during_evaluation": false
+  },
+  "confirmatory_external_suite": {
+    "status": "NEW_EXTERNAL_SUITE_REQUIRED",
+    "definition_required_before_download": [
+      "name",
+      "provider",
+      "license",
+      "tasks_and_families",
+      "split_policy",
+      "metrics",
+      "training_budget",
+      "analysis_plan",
+      "protocol_hash"
+    ],
+    "download_authorized": false,
+    "test_status": "SEALED_NOT_ACCESSED"
+  },
+  "training_budget": {
+    "status": "UNRESOLVED_NOT_FROZEN",
+    "batch_size": null,
+    "updates_per_arena_or_stage": null,
+    "checkpoint_fractions": null,
+    "resource_budget": null,
+    "values_must_be_resolved_without_confirmatory_score_selection": true
+  },
+  "metrics": {
+    "status": "CANDIDATE_LIST_NOT_FROZEN",
+    "functional": [
+      "adaptation_auc",
+      "endpoint_accuracy",
+      "retention",
+      "forgetting",
+      "recovery_auc"
+    ],
+    "resources": [
+      "allocated_parameters",
+      "trainable_parameters",
+      "parameter_steps",
+      "forward_macs",
+      "differentiable_forward_macs",
+      "training_macs",
+      "wall_seconds",
+      "peak_vram_bytes"
+    ],
+    "mechanism": [
+      "pattern_ablation_delta",
+      "pre_recycler_accuracy",
+      "deployed_correction_delta",
+      "continuation_probability",
+      "T2_vs_T1_decision_flips"
+    ],
+    "memory_metrics_excluded_until_separate_freeze": true,
+    "structural_transaction_metrics_excluded": true
+  },
+  "statistics": {
+    "status": "PLACEHOLDER_NOT_FROZEN",
+    "unit": "paired_seed_or_donor",
+    "checkpoints_are_replicates": false,
+    "episodes_are_replicates": false,
+    "bootstrap_resamples": null,
+    "confidence": null,
+    "multiple_testing": null,
+    "noninferiority_margin": null
+  },
+  "decision_rules": {
+    "status": "UNRESOLVED_NOT_FROZEN",
+    "pattern_C": null,
+    "adaptive_T2": null,
+    "compatibility": null,
+    "algebraic_program": null,
+    "residual_memory_K": null,
+    "inheritance": null,
+    "static_controls": null
+  },
+  "verdicts": {
+    "allowed_before_preregistration": [
+      "TECHNICAL_DISCOVERY_ONLY",
+      "MECHANISM_NOT_TESTED",
+      "INVALID_RESOURCE_CONTROL"
+    ],
+    "forbidden_before_new_arena_and_external_test": [
+      "VALIDATED",
+      "SOL_GO_FULL",
+      "SOL_GO_MINIMAL",
+      "SOL_GO_BLUEPRINT_ONLY",
+      "SOL_GO_WEIGHTS_ONLY"
+    ]
+  },
+  "integrity_gate": {
+    "status": "NOT_EVALUABLE_BEFORE_FREEZE",
+    "all_inputs_match_future_freeze": null,
+    "finite_lifetimes_fraction": null,
+    "zero_parameter_cap_violations": null,
+    "zero_evaluation_weight_updates": null,
+    "all_frozen_seeds_present": null,
+    "resource_controls_valid": false,
+    "new_external_test_status": "SEALED_NOT_ACCESSED"
+  }
+}

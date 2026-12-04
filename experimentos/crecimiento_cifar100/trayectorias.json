@@ -1,0 +1,148 @@
+{
+  "4101": {
+    "ancho_inicial": 8,
+    "pasos": 12000,
+    "cambios": [
+      {
+        "paso": 2400,
+        "ancho": 16
+      },
+      {
+        "paso": 4900,
+        "ancho": 32
+      },
+      {
+        "paso": 6200,
+        "ancho": 64
+      },
+      {
+        "paso": 8100,
+        "ancho": 128
+      },
+      {
+        "paso": 8900,
+        "ancho": 256
+      },
+      {
+        "paso": 9500,
+        "ancho": 512
+      }
+    ]
+  },
+  "4102": {
+    "ancho_inicial": 8,
+    "pasos": 12000,
+    "cambios": [
+      {
+        "paso": 3000,
+        "ancho": 16
+      },
+      {
+        "paso": 4800,
+        "ancho": 32
+      },
+      {
+        "paso": 5900,
+        "ancho": 64
+      },
+      {
+        "paso": 7200,
+        "ancho": 128
+      },
+      {
+        "paso": 8000,
+        "ancho": 256
+      },
+      {
+        "paso": 8500,
+        "ancho": 512
+      }
+    ]
+  },
+  "4103": {
+    "ancho_inicial": 8,
+    "pasos": 12000,
+    "cambios": [
+      {
+        "paso": 3200,
+        "ancho": 16
+      },
+      {
+        "paso": 4500,
+        "ancho": 32
+      },
+      {
+        "paso": 6300,
+        "ancho": 64
+      },
+      {
+        "paso": 7400,
+        "ancho": 128
+      },
+      {
+        "paso": 8200,
+        "ancho": 256
+      },
+      {
+        "paso": 8800,
+        "ancho": 512
+      }
+    ]
+  },
+  "4104": {
+    "ancho_inicial": 8,
+    "pasos": 12000,
+    "cambios": [
+      {
+        "paso": 4200,
+        "ancho": 16
+      },
+      {
+        "paso": 6800,
+        "ancho": 32
+      },
+      {
+        "paso": 8400,
+        "ancho": 64
+      },
+      {
+        "paso": 10300,
+        "ancho": 128
+      },
+      {
+        "paso": 10800,
+        "ancho": 256
+      }
+    ]
+  },
+  "4105": {
+    "ancho_inicial": 8,
+    "pasos": 12000,
+    "cambios": [
+      {
+        "paso": 4100,
+        "ancho": 16
+      },
+      {
+        "paso": 6000,
+        "ancho": 32
+      },
+      {
+        "paso": 8100,
+        "ancho": 64
+      },
+      {
+        "paso": 8600,
+        "ancho": 128
+      },
+      {
+        "paso": 9300,
+        "ancho": 256
+      },
+      {
+        "paso": 9800,
+        "ancho": 512
+      }
+    ]
+  }
+}

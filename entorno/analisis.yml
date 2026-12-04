@@ -1,0 +1,7 @@
+name: tt1-analisis
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - matplotlib-base>=3.10,<4

@@ -1,0 +1,124 @@
+{
+  "schema": "phase5.8-neural-genome-preregistration-v1",
+  "status": "PREREGISTERED_NOT_RUN",
+  "parent": {
+    "phase": "5.7",
+    "status": "P57_OPTIONS_ACTIVE_NO_VALIDATED_GENETIC_MEMORY",
+    "frozen_conclusion": "phenotype, inherited weights and anatomy work; seven scalar routing biases do not carry causal memory"
+  },
+  "scientific_change": {
+    "controller": "frozen phenotype controller from Phase 5.5 seed 6101",
+    "body": "Phase 5 modular organism; unchanged",
+    "genome": "separate trainable and serializable neural substrate",
+    "task_id_given": false,
+    "candidate_contents": [
+      "FAST_HEAD",
+      "LOW_RANK_RESIDUAL",
+      "ATTENTION",
+      "ATTENTION_RESIDUAL"
+    ],
+    "training_modes": ["JOINT", "DUAL", "CONSOLIDATED"],
+    "inheritance_components": [
+      "FULL",
+      "ATTENTION_ONLY",
+      "RESIDUAL_ONLY",
+      "HEAD_ONLY",
+      "RESET"
+    ]
+  },
+  "genome_definition": {
+    "input_dimension": 16,
+    "model_dimension": 48,
+    "classes": 2,
+    "attention_heads": 4,
+    "candidate_ranks": [4, 8, 12],
+    "candidate_slots": [4, 8],
+    "candidate_output_scales": [0.4, 0.6],
+    "dual_genome_loss_weight": 0.4,
+    "replay_weight": 0.45,
+    "consolidation_weight": 0.08,
+    "importance_decay": 0.9,
+    "gradient_clip": 3.0
+  },
+  "discovery": {
+    "partition": "T_EVO_P5",
+    "seeds": [8801, 8802, 8803],
+    "tasks_per_lifetime": 6,
+    "steps_per_task": 28,
+    "evaluation_size": 512,
+    "selection_rule": "maximum median preregistered score among acquisition-eligible CONSOLIDATED candidates; JOINT and DUAL diagnose training but cannot win",
+    "eligibility": "acquisition >= NO_GENOME - 0.02",
+    "score": "retention + 0.50 body_fixed_genome_gap + 0.35 genome_only_recovery_gap - 0.25 forgetting - 0.015 log1p(genome_parameters/1000)",
+    "tie_breakers": [
+      "larger body-fixed genome gap",
+      "larger genome-only recovery gap",
+      "fewer genome parameters",
+      "lexicographic candidate id"
+    ],
+    "canonical_freeze": "best candidate plus best alternate architecture are frozen before canonical seeds"
+  },
+  "canonical": {
+    "training_partition": "T_META_P5",
+    "evaluation_partition": "T_TEST_P5",
+    "seeds": [8501, 8502, 8503, 8504, 8505, 8506, 8507, 8508, 8509, 8510, 8511, 8512],
+    "history_assignment": [
+      "local",
+      "temporal",
+      "relational",
+      "local",
+      "temporal",
+      "relational",
+      "local",
+      "temporal",
+      "relational",
+      "local",
+      "temporal",
+      "relational"
+    ],
+    "conditions": [
+      "SELECTED_CONSOLIDATED",
+      "SELECTED_DUAL",
+      "SELECTED_JOINT",
+      "SELECTED_RESET_EACH_TASK",
+      "SELECTED_FROZEN",
+      "ALTERNATE_CONSOLIDATED",
+      "FAST_HEAD_CONSOLIDATED",
+      "NO_GENOME",
+      "CAPACITY_MATCHED_BODY"
+    ],
+    "tasks_per_lifetime": 12,
+    "steps_per_task": 56,
+    "recovery_steps": 48,
+    "controller_updates": 0,
+    "official_test_partitions": "SEALED"
+  },
+  "recovery": {
+    "common_conditions": [
+      "INHERITED_ALL",
+      "INHERITED_BODY_GENOME_RESET",
+      "REINITIALIZED_BODY_INHERITED_GENOME",
+      "REINITIALIZED_ALL"
+    ],
+    "selected_component_ablations": [
+      "INHERITED_ATTENTION_ONLY",
+      "INHERITED_RESIDUAL_ONLY",
+      "INHERITED_HEAD_ONLY",
+      "INHERITED_SWAPPED_GENOME"
+    ],
+    "curve_steps": [0, 4, 8, 16, 24, 32, 48]
+  },
+  "primary_hypotheses": {
+    "H1_acquisition_noninferiority": "SELECTED_CONSOLIDATED - NO_GENOME lower paired 95% CI > -0.01",
+    "H2_causal_genome_retention": "INHERITED_ALL - INHERITED_BODY_GENOME_RESET lower paired 95% CI > 0",
+    "H3_genome_only_recovery": "REINITIALIZED_BODY_INHERITED_GENOME - REINITIALIZED_ALL lower paired 95% CI > 0",
+    "H4_consolidation": "SELECTED_CONSOLIDATED - SELECTED_DUAL retention lower paired 95% CI > 0 without H1 failure",
+    "H5_full_genome_composition": "FULL recovery exceeds every single component with lower paired 95% CI > 0",
+    "H6_capacity_control": "genome-only recovery exceeds reinitialized CAPACITY_MATCHED_BODY lower paired 95% CI > 0"
+  },
+  "decision_rule": {
+    "validated_neural_genome": "H1, H2 and H3 pass",
+    "promising_but_incomplete": "H1 and exactly one of H2/H3 pass",
+    "representation_rejected": "H2 and H3 fail",
+    "no_posthoc_hyperparameter_changes": true
+  }
+}

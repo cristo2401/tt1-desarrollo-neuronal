@@ -1,0 +1,148 @@
+schema_version: 5.0.0
+experiment: P5-LEARNED-HETEROGENEOUS-ANATOMY-ROUTING-CL
+status: PREREGISTRATION_READY_NOT_RUN
+
+provenance:
+  phase487_final: ../phase4_87/artifacts/canonical/analysis/final_freeze.json
+  phase487_report: ../phase4_87/artifacts/canonical/analysis/SCIENTIFIC_REPORT.md
+  phase5_foundation: .
+  data_root: ../phase1/data
+
+data_policy:
+  official_test_allowed: false
+  test_partition_feedback_allowed: false
+  structural_development_partition: T_META_P5
+  structural_evaluation_partition: T_TEST_P5
+  cifar_source: official_train_only_internal_split
+  cifar_split_seed: 505001
+
+discovery:
+  revision: discovery_v3
+  seeds: [5001, 5002, 5003]
+  partition: T_EVO_P5
+  selection_weights: {final_accuracy: 0.55, adaptation_auc: 0.45}
+
+pilot:
+  revision: pilot_v2
+
+structural:
+  sequence_length: 24
+  input_dimension: 16
+  model_dimension: 32
+  classes: 2
+  maximum_branches: 4
+  trial_steps: 96
+  task_steps: 128
+  batch_size: 256
+  evaluation_size: 2048
+  learning_rate: 0.0008
+  weight_decay: 0.0001
+  gradient_clip_norm: 5.0
+  balance_weight: 0.08
+  entropy_weight: 0.015
+  cost_weight: 0.025
+  minimum_trial_accuracy: 0.53
+  parameter_cap: 1500000
+  autocast_bfloat16: true
+  histories: [local, temporal, relational]
+  canonical_seeds: [51001, 51002, 51003, 51004, 51005]
+  ablation_seeds: [51001, 51002, 51003]
+  variant_offset: 100
+
+reinitialization:
+  seeds: [51001, 51002, 51003]
+  training_steps: 96
+  origins: [local, temporal, relational]
+  targets: [local, temporal, relational]
+
+evolution:
+  seed: 50701
+  screening_organisms: 8
+  screening_islands: 2
+  screening_generations: 8
+  gate_organisms: 16
+  gate_islands: 4
+  gate_generations: 10
+  migrants_per_generation: 1
+  sigma_old: 0.03
+  sigma_new: 0.12
+  crossover_enabled: false
+
+cifar10:
+  dataset: cifar10
+  tasks: 5
+  classes_per_task: 2
+  model_dimension: 48
+  maximum_branches: 4
+  steps_per_task: 240
+  batch_size: 192
+  replay_batch_size: 96
+  replay_per_class: 24
+  evaluation_per_class: 100
+  learning_rate: 0.0008
+  weight_decay: 0.0002
+  gradient_clip_norm: 5.0
+  ewc_strength: 12.0
+  fisher_batches: 12
+  balance_weight: 0.05
+  entropy_weight: 0.01
+  route_temperature: 1.25
+  autocast_bfloat16: true
+  parameter_cap: 1500000
+  seeds: [52001, 52002, 52003]
+  order_seed: 505010
+
+cifar100:
+  dataset: cifar100
+  tasks: 10
+  classes_per_task: 10
+  model_dimension: 64
+  maximum_branches: 4
+  steps_per_task: 240
+  batch_size: 160
+  replay_batch_size: 80
+  replay_per_class: 24
+  evaluation_per_class: 100
+  learning_rate: 0.0007
+  weight_decay: 0.0002
+  gradient_clip_norm: 5.0
+  ewc_strength: 15.0
+  fisher_batches: 12
+  balance_weight: 0.05
+  entropy_weight: 0.01
+  route_temperature: 1.25
+  autocast_bfloat16: true
+  parameter_cap: 1500000
+  seeds: [53001, 53002, 53003]
+  order_seed: 505100
+
+cifar_conditions:
+  - STATIC_SMALL
+  - STATIC_LARGE
+  - STATIC_REPLAY
+  - EWC_STATIC
+  - PROGRESSIVE_TASK_AWARE
+  - DEN_ADAPTED
+  - P4_HOMOGENEOUS
+  - HETERO_CONTEXT_ROUTE
+  - P5_FULL_EVOLVED
+
+execution:
+  requested_device: cuda
+  deterministic: true
+  shards: 3
+  minimum_free_vram_bytes: 8589934592
+
+gate:
+  invalid_graph_commits: 0
+  hard_budget_violations: 0
+  task_id_leakage: 0
+  nonfinite_lifetimes: 0
+  maximum_insertion_shock: 0.000001
+  minimum_between_within_morphology_ratio: 1.5
+  minimum_causally_useful_families: 2
+  causal_contribution_threshold: 0.01
+  maximum_context_vs_all_active_degradation: 0.02
+  maximum_active_compute_ratio: 0.75
+  minimum_context_vs_random_delta: 0.0
+  require_all_baseline_families: true

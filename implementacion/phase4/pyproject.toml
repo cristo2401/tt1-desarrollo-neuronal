@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurodev-evolutionary-genome"
+version = "0.1.0"
+description = "Phase 4: typed genome, island evolution, diversity, QD and evolvability"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=2,<3",
+  "omegaconf>=2.3,<3",
+  "torch>=2.8",
+  "matplotlib>=3.10,<4",
+]
+
+[project.optional-dependencies]
+dev = ["mypy>=1.17", "pytest>=9,<10", "ruff>=0.12"]
+
+[project.scripts]
+neurodev-phase4-validate = "neurodev_phase4.cli.validate_foundation:main"
+neurodev-phase4-validate-configs = "neurodev_phase4.cli.validate_configs:main"
+neurodev-phase4-evolve = "neurodev_phase4.cli.run_neural_evolution:main"
+neurodev-phase4-analyze = "neurodev_phase4.cli.analyze_neural_campaigns:main"
+neurodev-phase4-freeze-test = "neurodev_phase4.cli.freeze_and_test:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+markers = [
+  "training: actualiza pesos; prohibido en la verificación actual",
+  "gpu: requiere GPU; prohibido en la verificación actual",
+  "data: requiere datasets locales",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+packages = ["neurodev_phase4"]
+mypy_path = ["../phase1/src", "../phase2/src", "../phase3/src"]
+strict = true
+warn_unused_ignores = true

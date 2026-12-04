@@ -1,0 +1,13 @@
+\subsection{Crecimiento estructural: utilidad frente a redes fijas}
+La fase 3.5 comparó crecimiento en clasificación de imágenes con redes fijas de
+tamaño inicial, tamaño final y cómputo comparable, y con el mismo crecimiento
+en otro calendario. La Tabla~\ref{tab:crecimiento} muestra el control de cómputo:
+cinco semillas pareadas y test oficial~\citep{tt1phase35,tt1multidominio}.
+
+\input{tablas/crecimiento}
+
+En CIFAR-100, la mejora persiste frente al tamaño final ($+2{,}27\pp$) y al otro
+calendario ($+1{,}67\pp$), con IC positivos: importa cuándo crecer. Sin embargo,
+su AUC es menor; terminar mejor no implica aprender más rápido. En K49-LT, el
+calendario sigue sin resolverse; en CIFAR-10 no hay ventaja clara a cómputo
+comparable. Texto y HAR no activaron crecimiento; en RL la evidencia fue inconclusa.

@@ -1,0 +1,36 @@
+{
+  "schema": "phase5.6-safe-genome-preregistration-v1",
+  "parent_phase5_5_status": "P55_MIXED_JOINT_CONTROL_EVIDENCE",
+  "motivation_frozen_before_training": {
+    "v1_genome_retention_effect": 0.00441,
+    "v1_genome_acquisition_effect": -0.02395,
+    "v1_genome_recovery_effect": -0.00102,
+    "failure_mode": "unconditional saturated MLP/CONV gene writes"
+  },
+  "intervention": {
+    "phenotype_actor": "frozen phenotype-only v1 seed 6101",
+    "genome_actor": "PPO-trained residual actor",
+    "gene_application": "raw genes times learned contextual sigmoid gate",
+    "safety": ["write cost", "gene magnitude cost", "gate L1 cost", "base phenotype frozen"],
+    "controller_seeds": [7101, 7102, 7103],
+    "ppo_updates": 180,
+    "selection_rule": "median EVO training reward"
+  },
+  "canonical": {
+    "seeds": [6501, 6502, 6503, 6504, 6505, 6506, 6507, 6508, 6509, 6510, 6511, 6512],
+    "history_assignment": ["local", "temporal", "relational", "local", "temporal", "relational", "local", "temporal", "relational", "local", "temporal", "relational"],
+    "conditions": ["SAFE_JOINT_RL", "SAFE_GENOME_FROZEN_RL", "LEGACY_JOINT_RL", "PHENOTYPE_ONLY_RL", "MYOPIC_SEVEN", "RANDOM_SAFE", "STATIC_MLP"],
+    "passes": ["acquisition", "frozen_inference", "fine_tuning_recovery"],
+    "steps_per_task": 56,
+    "recovery_steps": 48,
+    "controller_updates": 0,
+    "official_test_partitions": "SEALED"
+  },
+  "primary_hypotheses": {
+    "noninferior_acquisition": "SAFE_JOINT_RL - PHENOTYPE_ONLY_RL lower CI > -0.01",
+    "genome_retention": "SAFE_JOINT_RL - SAFE_GENOME_FROZEN_RL lower CI > 0",
+    "safe_over_legacy_retention": "SAFE_JOINT_RL - LEGACY_JOINT_RL lower CI > 0",
+    "genome_recovery": "inherited genome - genome reset lower CI > 0"
+  }
+}
+

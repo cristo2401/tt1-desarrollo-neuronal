@@ -1,0 +1,29 @@
+{
+  "schema": "phase5-galaxy2-r13-pilot-config-v1",
+  "revision": "GALAXY.2-R1.3",
+  "status": "AUDIT_CORRECTION_BREADTH_PILOT_NOT_CONFIRMATORY",
+  "seed_namespace": "GALAXY2_R13_20261015_BREADTH_PILOT",
+  "replicates": 1,
+  "methods": ["ENUMERATIVE_P0", "UNIFORM_RANDOM_P0", "RANDOM_MUTATION_WALK", "AGING_EVOLUTION", "MAP_ELITES", "MAP_DESCRIPTOR_CONTROL"],
+  "mechanisms": ["SET_COPY", "SEQUENCE_LAG", "GRID_LOCAL", "SET_EPISODIC", "SEQUENCE_EPISODIC", "GRID_EPISODIC", "SET_BINDING", "SEQUENCE_DELAYED", "GRID_DISTANT", "SET_COMPOSITION", "SEQUENCE_ROUTING", "GRID_MULTISCALE"],
+  "funnel": {
+    "maximum_proposals": 768, "short_unique": 32, "short_updates": 16,
+    "medium_global_top": 3, "medium_niche_top": 2, "medium_audit": 3,
+    "medium_updates": 64, "medium_seeds": 2,
+    "long_top": 1, "long_audit": 1, "long_updates": 128, "long_seeds": 2,
+    "dataset_examples": 256, "batch_size": 32
+  },
+  "controls": "CHAMPION_FROZEN_ON_LONG_SEARCH_INNER_BEFORE_LOCKED_PANELS",
+  "noop": "FUNCTIONAL_IDENTITY_WITH_PROGRAM_INDEPENDENT_OPTIMIZER_AND_CACHE",
+  "descriptors": "FIXED_UNIFORM_GRID_PRIOR_RANDOM_INIT_SPAN_AND_STRUCTURAL_NONLINEARITY_PROXY",
+  "grammar": "R13_VERTICAL_SHIFT_EXPLICIT_VECTOR_STATE_AND_UNMASKED_SET_GRID_PAIR_REGISTERS",
+  "sequential_efficacy_stopping": false,
+  "pilot_results_in_future_confirmation": false,
+  "max_workers": 12,
+  "minimum_available_ram_gib": 12,
+  "minimum_free_vram_gib": 8,
+  "checkpoint_interval_updates": 16,
+  "automatic_full_campaign_after_pilot": false,
+  "galaxy2_advance_allowed": false,
+  "confirmatory_claims_allowed": false
+}

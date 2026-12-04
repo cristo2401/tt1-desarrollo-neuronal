@@ -1,0 +1,535 @@
+{
+  "excluded_paths": [
+    "configs/project_snapshot_prerun_v2.json"
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "895e148fc1aa6c941310172593fea18c1efb83f321a1143c0a20878202a290be",
+      "size_bytes": 3918
+    },
+    {
+      "path": "configs/capability_expected_design_v1.json",
+      "sha256": "aca2df808a77df90e15570bf63fb2a4c708c0661787a3abfeb3a78d5ff2763d3",
+      "size_bytes": 550
+    },
+    {
+      "path": "configs/confirmatory_template.json",
+      "sha256": "55183e16dc6d1ae23de186a43752c3c4269908f4e6f421d8d4b4d021fc16242e",
+      "size_bytes": 658
+    },
+    {
+      "path": "configs/discovery.json",
+      "sha256": "c3734381b144b6ac39deb65d2e3a2dea5d814b947bdfd02da319f46e11cf060a",
+      "size_bytes": 5956
+    },
+    {
+      "path": "configs/ecology_lifetimes_replication_v1.json",
+      "sha256": "e61a4eda3e3a865cfc46ce0dfc76616c46dd0c76c65e323b4bc684ddc4bb7381",
+      "size_bytes": 3859
+    },
+    {
+      "path": "configs/evolution_replication_v1.json",
+      "sha256": "b90b91b820beb25f6351a03de3d6ac8975fc288c22e5b4cf3ca9828a562daf76",
+      "size_bytes": 2504
+    },
+    {
+      "path": "configs/historical_evidence_manifest.json",
+      "sha256": "1154b15e661324d36a44bd0e9a58aa9f9259e7c37801e2a3e10753ca4e91c189",
+      "size_bytes": 34998
+    },
+    {
+      "path": "configs/memory_replication_v1.json",
+      "sha256": "0e8ee2ca4958c27f38aaa9a81ac8dd4eddee9c78095fe04b19c836cc9514a38c",
+      "size_bytes": 3729
+    },
+    {
+      "path": "configs/project_snapshot_prerun_v1.json",
+      "sha256": "b0df09b99f384a47b6c6a2106267261f2f8968713a03aeee4e4b7e409ada5329",
+      "size_bytes": 17924
+    },
+    {
+      "path": "configs/resource_capability_replication_v1.json",
+      "sha256": "d07f7900dde142816cfda46c692a3d94b6e0fce1d4d8353a1a5162e61e88517d",
+      "size_bytes": 1217
+    },
+    {
+      "path": "configs/rl_ecology_replication_v1.json",
+      "sha256": "30464528f2692e3aa9fb1faed42eb55af18d30e3bb21c220a00a0bf4b19d5fc0",
+      "size_bytes": 2657
+    },
+    {
+      "path": "configs/runtime_dependencies_v1.json",
+      "sha256": "d2d7540ca2c260340801fb0f3f3d1a3a9f1e707682c617b0f50cd55c08c41c72",
+      "size_bytes": 563
+    },
+    {
+      "path": "configs/technical_amendment_v2.json",
+      "sha256": "0ffd31555b1c9a4c5d1b825843a9866d386530ae8bb5b78a70b15c4686e84e1f",
+      "size_bytes": 1979
+    },
+    {
+      "path": "configs/upstream_manifest.json",
+      "sha256": "b384e811ffd980cc3815468d853fcb722faa15265c434984680b16657d411382",
+      "size_bytes": 7519
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "180eb246a485274095a5f1b57935a97d682f0c5dfccc153632e9d7cd5aa3bdc1",
+      "size_bytes": 4703
+    },
+    {
+      "path": "docs/PRE_RUN_AUDIT.md",
+      "sha256": "ca9a4fb6cef5bfb288b724c7104bb4e3c6d0fd07e10112067cc9e0fe21bc579a",
+      "size_bytes": 4372
+    },
+    {
+      "path": "docs/PROTOCOL.md",
+      "sha256": "6f5a3e4ca09840332b6405443105d3504c03be9135c8db6509adc8f0857a2567",
+      "size_bytes": 6542
+    },
+    {
+      "path": "docs/SOL1_RESEARCH_PROGRAM.md",
+      "sha256": "1c6d69f30ad1c8c3483602166a6e9ec703494a1e19349abf69631ee1a2ea7970",
+      "size_bytes": 10077
+    },
+    {
+      "path": "docs/TECHNICAL_AMENDMENT_V2.md",
+      "sha256": "cbda1b32b47ec28202ebe27e45351472dfcc2e28d8b36f04db5b10e972e5322d",
+      "size_bytes": 911
+    },
+    {
+      "path": "docs/THREATS_TO_VALIDITY.md",
+      "sha256": "52b42e43e61e3ecb0ab5c09ea6cf4824ab9e941af02c03440700d9ca5cd45b5e",
+      "size_bytes": 4597
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "68e77d7814977cd98f7ce99a265ffd22f6b3d768007d999b8cababdc0c5bdf7e",
+      "size_bytes": 710
+    },
+    {
+      "path": "scripts/run_capability_pilots.sh",
+      "sha256": "cda55794c5848e95d660369f62c52a7560067793fc3dcdf4f47e67947cdd315f",
+      "size_bytes": 4990
+    },
+    {
+      "path": "scripts/run_ecology_lifetimes.sh",
+      "sha256": "19c7a1eb64a2d5b25b28650c628de07d523191cf88739d84cbc482e265a4c34f",
+      "size_bytes": 3685
+    },
+    {
+      "path": "scripts/run_evolution_pilots.sh",
+      "sha256": "1668b6d85bc5304a97c3d11d2b4282e146b28fe5413b15226dedd66a2ca62a7a",
+      "size_bytes": 6767
+    },
+    {
+      "path": "scripts/run_memory_pilots.sh",
+      "sha256": "1fc914bcf143e97cb5afb0fe144bcb54e779d52817d5bc061767128a803e0e45",
+      "size_bytes": 6232
+    },
+    {
+      "path": "scripts/run_resource_capability_pilots.sh",
+      "sha256": "ad00383d136cd7d60dadd0c88dfa7a38bd9a8d9e841b4b5b737bdf2ffbfdc9ed",
+      "size_bytes": 3763
+    },
+    {
+      "path": "scripts/run_rl_ecology_pilots.sh",
+      "sha256": "fdcb8cb9030aa2fabacdd92273c3c3af77b122190c1b22fa8b3cf9869cd7cf18",
+      "size_bytes": 7472
+    },
+    {
+      "path": "scripts/verify_phase5_sol1.sh",
+      "sha256": "39e4090bbe20695af2396c0073fac46d7ef90f609f71e0bc66833213e5dd44be",
+      "size_bytes": 1305
+    },
+    {
+      "path": "src/neurodev_phase5sol1/__init__.py",
+      "sha256": "161d1fcda82eaea3aa1f893e97473b12c2f055f239b604785ea680916403c02a",
+      "size_bytes": 265
+    },
+    {
+      "path": "src/neurodev_phase5sol1/analysis.py",
+      "sha256": "3c5b373b302b58c41429d1fb706c60932a0fcaba26f09ce84b94773c5f77ad50",
+      "size_bytes": 41128
+    },
+    {
+      "path": "src/neurodev_phase5sol1/arena.py",
+      "sha256": "b7a74189c8d2368d4074ee07a93fd846170570d015db53bfa05ae4690bc43a0c",
+      "size_bytes": 16032
+    },
+    {
+      "path": "src/neurodev_phase5sol1/artifacts.py",
+      "sha256": "17e0d3065546bde906df0c24c8352bbc6b7383527f7057d59e374d9eee8aee9a",
+      "size_bytes": 42491
+    },
+    {
+      "path": "src/neurodev_phase5sol1/checkpoint_v2.py",
+      "sha256": "841584e251fa8a26ea3f177822880e9dea7c39ed8f00c50e32e838fb29d098bb",
+      "size_bytes": 12404
+    },
+    {
+      "path": "src/neurodev_phase5sol1/cli.py",
+      "sha256": "ccc96e339e3f05f584cfc2c0ffde904db8ad144cc77e1d8488f84492d6c455f0",
+      "size_bytes": 13418
+    },
+    {
+      "path": "src/neurodev_phase5sol1/contracts.py",
+      "sha256": "79fbf31b1a8a9d4b79c9741adabf2e02cf917b6cb909924c22dc533b049868df",
+      "size_bytes": 15563
+    },
+    {
+      "path": "src/neurodev_phase5sol1/controller.py",
+      "sha256": "e63f67fac586ddeb196ca338ed36cc3f7f69e43830b0acac5600091f26966fc5",
+      "size_bytes": 35336
+    },
+    {
+      "path": "src/neurodev_phase5sol1/controls.py",
+      "sha256": "252cea45b3c94482a91b34edc89da219ebefe93b7ac9df38ae770e2e878aab9e",
+      "size_bytes": 17127
+    },
+    {
+      "path": "src/neurodev_phase5sol1/curriculum.py",
+      "sha256": "2e2df35a8192645bbd93ba109504202671899adf12e79cfddb821d5e4cbf2dd2",
+      "size_bytes": 10319
+    },
+    {
+      "path": "src/neurodev_phase5sol1/dna.py",
+      "sha256": "4bc6d10ce29ec8df42064cd8d9ca98dbbe166e6af92330fb6c975663adc4eeed",
+      "size_bytes": 6201
+    },
+    {
+      "path": "src/neurodev_phase5sol1/ecology.py",
+      "sha256": "24e70ea676a46f427dd910b25b50e6579efce39979fd77a3d9d5691ac8c309ad",
+      "size_bytes": 56824
+    },
+    {
+      "path": "src/neurodev_phase5sol1/ecology_analysis.py",
+      "sha256": "bb9f3b69789e26fde3b19068c166f4f8ddfc546aa362bb7e60a75b154466e503",
+      "size_bytes": 62504
+    },
+    {
+      "path": "src/neurodev_phase5sol1/ecology_lifetimes.py",
+      "sha256": "c10508515dac19f955bea242095d07eacd5b98591933a5613a9e7980a6503ceb",
+      "size_bytes": 74065
+    },
+    {
+      "path": "src/neurodev_phase5sol1/episodic_arena.py",
+      "sha256": "07066a2bf776835820b60fc46e9aa974d5a4fa1d350ee28386f7a82fb84b42b4",
+      "size_bytes": 7187
+    },
+    {
+      "path": "src/neurodev_phase5sol1/evolution_analysis.py",
+      "sha256": "41711493290441dd649842dcd7a2a6f80fbbba44674365a681663ae3876f8ca6",
+      "size_bytes": 27250
+    },
+    {
+      "path": "src/neurodev_phase5sol1/evolution_pilot.py",
+      "sha256": "b58b02b059752afe33e3b878c88ed7668b1142ea947e97fc7017e100f291ff42",
+      "size_bytes": 51864
+    },
+    {
+      "path": "src/neurodev_phase5sol1/genome.py",
+      "sha256": "311665cdf18e6400f07020cd7ce6ff947a1f012996ed179fcd724163ed29703a",
+      "size_bytes": 10615
+    },
+    {
+      "path": "src/neurodev_phase5sol1/historical_evidence.py",
+      "sha256": "b186185407280e4931cd95f161725feac5c2c99b18c0ba78ff3e6c7286ddf04c",
+      "size_bytes": 45794
+    },
+    {
+      "path": "src/neurodev_phase5sol1/inheritance.py",
+      "sha256": "7671743ee8f174aebf92363619c38253a2830bd1d7f2ba372a74dba005f2e7c6",
+      "size_bytes": 18805
+    },
+    {
+      "path": "src/neurodev_phase5sol1/lineage.py",
+      "sha256": "afcd060d13b4610f0f77b04e3b58eadb959d49d2c21c8176ae8648b52f8bd6fa",
+      "size_bytes": 58547
+    },
+    {
+      "path": "src/neurodev_phase5sol1/memory_analysis.py",
+      "sha256": "0dc24ea2b1ad533967e70f913768eeb2359a11d7e4a79000e9cb0007b68c38e0",
+      "size_bytes": 27784
+    },
+    {
+      "path": "src/neurodev_phase5sol1/memory_pilot.py",
+      "sha256": "e4cc6020994ce339fc631f8f5d5c1eb29cae5e3f2ce7c2f93325936db6a50ecd",
+      "size_bytes": 17197
+    },
+    {
+      "path": "src/neurodev_phase5sol1/meta_controller.py",
+      "sha256": "74b8537fadab3c87c4c5886fa23ea9943f1edaabcfd5556a0602b8237bacd5b4",
+      "size_bytes": 52559
+    },
+    {
+      "path": "src/neurodev_phase5sol1/phenotype.py",
+      "sha256": "996afb2c3da29d6eead3c42bbfa9995cdf75718b086e344c8e6efca5f66245d0",
+      "size_bytes": 7147
+    },
+    {
+      "path": "src/neurodev_phase5sol1/provenance.py",
+      "sha256": "d995a8660e203603f170dde80ef1af093f49d5ba8e2660ae53313452694c074f",
+      "size_bytes": 18286
+    },
+    {
+      "path": "src/neurodev_phase5sol1/regulatory_dna.py",
+      "sha256": "df27e89b98db328b13189034286531b15794a1f3b0707f4bc3389d397f9d2cdc",
+      "size_bytes": 20570
+    },
+    {
+      "path": "src/neurodev_phase5sol1/resource.py",
+      "sha256": "ca9740475768d1f507a5225b4b411b3228791f70be1526236332a1dc277548d2",
+      "size_bytes": 8480
+    },
+    {
+      "path": "src/neurodev_phase5sol1/resource_capability_analysis.py",
+      "sha256": "33111f2ce1a3684ed382d7b9b21ee847dc22a1a2bba4e464b9e024f1295332e0",
+      "size_bytes": 25456
+    },
+    {
+      "path": "src/neurodev_phase5sol1/resource_capability_pilot.py",
+      "sha256": "bc6c211babe6e9316e9c3535aeee2e92278dc4fdafbd632815e23c0cfdc0e682",
+      "size_bytes": 26445
+    },
+    {
+      "path": "src/neurodev_phase5sol1/resource_controls.py",
+      "sha256": "8ccb406b423f6e84f5051b365f2b1d900eb5d15028e95e3875a410394028c344",
+      "size_bytes": 37214
+    },
+    {
+      "path": "src/neurodev_phase5sol1/rewards.py",
+      "sha256": "68e0d6c430595aeb71dd00acf34088719ecaa2b905542b5250efe933fbb7134b",
+      "size_bytes": 12480
+    },
+    {
+      "path": "src/neurodev_phase5sol1/rl_ecology_analysis.py",
+      "sha256": "d4a60a1d4ff7aaa5523e3a053370162a264b048abe8d0118fd0977e313a62bcc",
+      "size_bytes": 57017
+    },
+    {
+      "path": "src/neurodev_phase5sol1/rl_ecology_pilot.py",
+      "sha256": "effd1bbc0f42e75bc89b26ea31a57f4a66e415288e1e4889da753be2e6cc3959",
+      "size_bytes": 68659
+    },
+    {
+      "path": "src/neurodev_phase5sol1/runners.py",
+      "sha256": "63396e596a72a808f3e95bf711077098e057f8807a9b5d501742f7d5255f886a",
+      "size_bytes": 91092
+    },
+    {
+      "path": "src/neurodev_phase5sol1/skill_library.py",
+      "sha256": "9f8206a27cafc2fbbdb57c259fd9dd5b0cec908c08b47cfa58e9049202fa79c2",
+      "size_bytes": 15092
+    },
+    {
+      "path": "src/neurodev_phase5sol1/snapshot.py",
+      "sha256": "62ac6f69ea7bccfb88f8fafd85512d65f31a5e75ef347018bab35d589e51d782",
+      "size_bytes": 15607
+    },
+    {
+      "path": "src/neurodev_phase5sol1/telemetry.py",
+      "sha256": "4e0b269b0b9bd409de8e4631f16674571703407235979347d2ab66e627117c47",
+      "size_bytes": 7154
+    },
+    {
+      "path": "src/neurodev_phase5sol1/transactions.py",
+      "sha256": "597d8d528d73380c969ea02c3f887b30cf5f8583eb4baa68e626c7bca6da3d6c",
+      "size_bytes": 18168
+    },
+    {
+      "path": "tests/conftest.py",
+      "sha256": "c95d65018317b6f7b8e3ed053380c12a3fff2eccfd5c89bd7344f4a5cd04342a",
+      "size_bytes": 1250
+    },
+    {
+      "path": "tests/test_analysis_cli.py",
+      "sha256": "f19904daf23d16dc6e0dff6c1d4c6300bc10083dbbcbbe1f83271d673b2f53d0",
+      "size_bytes": 18724
+    },
+    {
+      "path": "tests/test_arena.py",
+      "sha256": "ea9d9e165e267291a17c5b761ae02876173e92b55e47e6ae271725b775786cae",
+      "size_bytes": 2330
+    },
+    {
+      "path": "tests/test_artifacts.py",
+      "sha256": "76cf6c61f8674a1bc918e913ca2df8dd8e423ca22f505a9bbbed961a33ea1bd0",
+      "size_bytes": 2544
+    },
+    {
+      "path": "tests/test_campaign_script_contracts.py",
+      "sha256": "90a2456b8cdc433638dac7c80b10a37f8cf784b230d0faa11c34a37574dfb0be",
+      "size_bytes": 7203
+    },
+    {
+      "path": "tests/test_controller_safety.py",
+      "sha256": "03b8790d881ffc791ccb9d81df1f30552591f89ed7f1dca014667a84e90ca1a2",
+      "size_bytes": 7658
+    },
+    {
+      "path": "tests/test_core_contracts.py",
+      "sha256": "8e3c0f46954f1a13dc4c6bfef60b7d3011e32291b0ccda8f3f6ba031392fb417",
+      "size_bytes": 3695
+    },
+    {
+      "path": "tests/test_curriculum.py",
+      "sha256": "612d1b1b6c3ce31cd8d66542c4097f29cbccf7f0c203785399ad03a2af99b823",
+      "size_bytes": 2903
+    },
+    {
+      "path": "tests/test_dna_genome.py",
+      "sha256": "ede17136b8029a615b79c52e464fe4b84593a41ad26980491e35da297faa9786",
+      "size_bytes": 5596
+    },
+    {
+      "path": "tests/test_ecology.py",
+      "sha256": "5e23470c2443cd5c451ecd2c22170580d3a4cb3e83abd2a0602dc583f74b433f",
+      "size_bytes": 17141
+    },
+    {
+      "path": "tests/test_ecology_analysis.py",
+      "sha256": "0d8d25eb66203cbdbeaa7b5c905ce35e4f79c9c2bb2554595dd48702f9c91da4",
+      "size_bytes": 12345
+    },
+    {
+      "path": "tests/test_ecology_lifetimes.py",
+      "sha256": "bfc4cf105a75464fe3c6d7e4dcabc7b50fb7ce8e052fada7f75bed75ea34760c",
+      "size_bytes": 13570
+    },
+    {
+      "path": "tests/test_episodic_arena.py",
+      "sha256": "b42433b3bab940b04c09705f0d7556b801a582ed3863642abcb925b0c6bda540",
+      "size_bytes": 1343
+    },
+    {
+      "path": "tests/test_evolution_analysis.py",
+      "sha256": "b9be150622d6df5618722d834aaf76eebcc35da2fd01bab920d8db8d67db9d37",
+      "size_bytes": 10118
+    },
+    {
+      "path": "tests/test_evolution_pilot.py",
+      "sha256": "db4a569e18637ad1577197de0ea285f38d7188d525e17063b84fa0385c9c8860",
+      "size_bytes": 11382
+    },
+    {
+      "path": "tests/test_historical_evidence.py",
+      "sha256": "fd18dd02c0d4ce8e6c0c8d9ad34186129bda3ee25fdd4624e056b6cac8003b02",
+      "size_bytes": 7721
+    },
+    {
+      "path": "tests/test_historical_inheritance.py",
+      "sha256": "52006895d773e531f2bb4e483cf220fe01ec69c770bee6de839b939ca72dab44",
+      "size_bytes": 11248
+    },
+    {
+      "path": "tests/test_lineage.py",
+      "sha256": "84427de0985e4b788fa5882d18f333feb10c5cbbacc5357c4f0de51f3a5b4f7b",
+      "size_bytes": 26159
+    },
+    {
+      "path": "tests/test_memory_analysis.py",
+      "sha256": "42b34c54948e44b119aad70b2265ad8b5b24ad5306fe629c1236e2a7c3d616fb",
+      "size_bytes": 6341
+    },
+    {
+      "path": "tests/test_memory_pilot.py",
+      "sha256": "8baa7991f54c4cab8bbbf9430140acf8202d45eb696aa52437c84fbf73493d83",
+      "size_bytes": 1907
+    },
+    {
+      "path": "tests/test_meta_controller.py",
+      "sha256": "e2a68f2e5c44620e7ce6e8cc376bfa474940fe71cf1702098a4dde9885d5c00b",
+      "size_bytes": 14361
+    },
+    {
+      "path": "tests/test_operational_script.py",
+      "sha256": "d388793786f447c177fcb9815aa90ed640b5e3408cd5a0a617fd2080dc35b193",
+      "size_bytes": 3605
+    },
+    {
+      "path": "tests/test_phenotype.py",
+      "sha256": "ff0d5bb5348f316f250638a2c4641817ad43488daed9d1bbc63372de92b2096f",
+      "size_bytes": 3891
+    },
+    {
+      "path": "tests/test_provenance.py",
+      "sha256": "10ed650e93dd3a61b0a03e72f9385e41ee92913a3aae621d2cf86be553b52540",
+      "size_bytes": 2182
+    },
+    {
+      "path": "tests/test_regulatory_dna.py",
+      "sha256": "9ed15541b53095f0a8398e484ec9db12df9880cde086c51dbd599f6274d80198",
+      "size_bytes": 5112
+    },
+    {
+      "path": "tests/test_resource.py",
+      "sha256": "c5f28007b816a08d4085cfba6c5aea98439f166466bd6ce59ef5c2aee5de56ef",
+      "size_bytes": 2442
+    },
+    {
+      "path": "tests/test_resource_capability_analysis.py",
+      "sha256": "c5060655ca3abfd233803e9833e5eed8854bcd1ff2ed06061e60ce76a39b4ee0",
+      "size_bytes": 7224
+    },
+    {
+      "path": "tests/test_resource_capability_pilot.py",
+      "sha256": "d3de921d4fd72f5c0a1895fa48aba7c52d2da4f0643b50c011439f5c8d7169ce",
+      "size_bytes": 7142
+    },
+    {
+      "path": "tests/test_resource_controls.py",
+      "sha256": "e32ada7efacd5ea3b9a9761b09ef2731fa8ebccec11965a4ffcb1393e8e34cbc",
+      "size_bytes": 11665
+    },
+    {
+      "path": "tests/test_rewards_safety.py",
+      "sha256": "8af36eea252178d715e9781c54a6bab4ccc447ce97f9a6b4639396e140bec5c4",
+      "size_bytes": 3435
+    },
+    {
+      "path": "tests/test_rl_ecology_analysis.py",
+      "sha256": "b14ef418a170c41de2bd50afea7e73ec076b210924142e9b656971dcf4ae9e70",
+      "size_bytes": 21506
+    },
+    {
+      "path": "tests/test_rl_ecology_pilot.py",
+      "sha256": "7f8acca7f3e197f40c493becf328916423adb1b9b61a883c2f3addf8f39dc9da",
+      "size_bytes": 15316
+    },
+    {
+      "path": "tests/test_runners.py",
+      "sha256": "eff7ca9189c96f5cfa646563663388fd2102c2666569163aab3295094553a72a",
+      "size_bytes": 10426
+    },
+    {
+      "path": "tests/test_skill_library.py",
+      "sha256": "8c20e3130b6f2e3bdf72b26b942a6711da3ebecc9fa5a77c9b8619a93d548521",
+      "size_bytes": 8403
+    },
+    {
+      "path": "tests/test_snapshot.py",
+      "sha256": "d97bd752e02ede69f90123c73a9bd2713b91739e9e7751793feb7dfa3b80bbb6",
+      "size_bytes": 7839
+    },
+    {
+      "path": "tests/test_snapshot_cli.py",
+      "sha256": "76a619683d3387538ad3ce4c25a908469139600a89211ab0aa365386afb9525c",
+      "size_bytes": 1981
+    },
+    {
+      "path": "tests/test_telemetry.py",
+      "sha256": "b1e052dc6b8ba6a1f7369db0d1a2a0350edd71069d367e19f249438f48ab26b9",
+      "size_bytes": 2112
+    },
+    {
+      "path": "tests/test_transactions_checkpoint_v2.py",
+      "sha256": "45c750eda1ad9702de697869465f33f95f870757a3995a4b83567724ad14e789",
+      "size_bytes": 8828
+    }
+  ],
+  "project": "phase5_sol_1",
+  "schema": "phase5-sol1-project-snapshot-v1",
+  "tree_sha256": "e8185e05bb8a27335aee3e7b23920a5b7710d89b5218e52ad725964015be217c"
+}

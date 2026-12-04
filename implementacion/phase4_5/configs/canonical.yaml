@@ -1,0 +1,54 @@
+schema_version: 4.5.0
+experiment: P4.5-CAUSAL-GENOME-AUDIT
+provenance:
+  phase4_root: ../phase4
+  phase4_freeze: ../phase4/artifacts/neural_campaigns/analysis/global_freeze.json
+  phase4_campaigns: ../phase4/artifacts/neural_campaigns/canonical
+  phase4_config: ../phase4/configs/experiments/neural_evolution.yaml
+  multidomain_root: ../phase3_5/data_multidomain
+source_seeds: [4601, 4602, 4603]
+pilot_seed: 45099
+fashion:
+  evaluation_seeds: [45101, 45102, 45103, 45104, 45105]
+  conditions:
+    - FULL_G20
+    - FOUNDER_G0
+    - NEUTRAL
+    - DEV_G20_LEARN_NEUTRAL
+    - DEV_NEUTRAL_LEARN_G20
+    - FULL_G20_NO_GROWTH
+    - FULL_G20_STATIC_MATCHED
+    - RANDOM_SEARCH_G20
+transfer:
+  evaluation_seeds: [45201, 45202, 45203]
+  families: [text20, har, k49lt, cifar100]
+  conditions:
+    - FULL_G20
+    - NEUTRAL
+    - DEV_G20_LEARN_NEUTRAL
+    - DEV_NEUTRAL_LEARN_G20
+    - FULL_G20_NO_GROWTH
+  task_groups:
+    text20: 4
+    har: 3
+    k49lt: 7
+    cifar100: 5
+  steps_per_task: 120
+  batch_size: 256
+  diagnostic_interval: 30
+  probe_size: 384
+pruning_probe:
+  widths: [128, 512]
+  birth_age: 100000
+  expected_function_tolerance: 0.00001
+runtime:
+  requested_device: cuda
+  deterministic: true
+  cpu_threads: 4
+gate:
+  minimum_fashion_full_minus_neutral: 0.0
+  minimum_factorial_interaction: 0.0
+  minimum_transfer_families_positive: 2
+  minimum_static_matched_wins_fraction: 0.5
+  dormant_prune_required: true
+

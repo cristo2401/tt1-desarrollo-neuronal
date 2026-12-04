@@ -1,0 +1,20 @@
+{
+  "activation_gain": 0.25,
+  "batch_size": 64,
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 60100031,
+  "evaluation_interval": 16,
+  "evaluation_seeds": [60100, 60101, 60102, 60103, 60104, 60105, 60106, 60107],
+  "grammar_samples_per_layout": 1000,
+  "grammar_seed": 60010001,
+  "gradient_clip": 3.0,
+  "learning_rate": 0.002,
+  "maximum_attention_edges": 256,
+  "maximum_depth": 24,
+  "maximum_nodes": 40,
+  "maximum_parameters": 30000,
+  "pairs_per_split": 32,
+  "schema": "phase5-galaxy1-discovery-v1",
+  "updates": 64,
+  "weight_decay": 0.00008
+}

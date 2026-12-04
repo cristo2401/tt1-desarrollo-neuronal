@@ -1,0 +1,41 @@
+{
+  "schema": "phase5.87-stable-compartmental-preregistration-v1",
+  "status": "PREREGISTERED_NOT_RUN",
+  "parent": "P586_REPRESENTATION_ITERATION_REQUIRED",
+  "failure_diagnosis": {
+    "plastic_core_retention_effect": -0.0650444748,
+    "fresh_body_genome_effect": -0.0101426223,
+    "positive_held_out_families": 1,
+    "evidence": "frozen inherited core was best overall while learned phenotype-to-gene interfaces made genome coordinates body-dependent"
+  },
+  "intervention": {
+    "genetic_interface": "fixed deterministic random projection from each input space to 8x16 canonical tokens",
+    "stable_core": "inherited Phase 5.85 attention-residual encoder, frozen",
+    "plastic_genome": "neutral low-rank residual compartment per domain",
+    "shared_compartments": {"vision": ["k49lt", "cifar100"], "rl": ["cartpole", "acrobot"]},
+    "phenotype_homeostasis": "domain-routed residual growth and redundancy pruning"
+  },
+  "seeds": [8801, 8802, 8803, 8804, 8805, 8806, 8807, 8808],
+  "conditions": [
+    "CANONICAL_COMPARTMENTAL",
+    "CANONICAL_STABLE_ONLY",
+    "CANONICAL_RESET_COMPARTMENTAL",
+    "CANONICAL_PLASTIC_CORE",
+    "LEARNED_INTERFACE_COMPARTMENTAL",
+    "CANONICAL_CAPACITY_MATCHED"
+  ],
+  "families_and_partitions": "identical to frozen Phase 5.86 protocol; official external tests sealed",
+  "primary_hypotheses": {
+    "H1_adaptation": "CANONICAL_COMPARTMENTAL - CANONICAL_STABLE_ONLY held-out AUC lower paired 95% CI > 0 and positive mean in >=3/4 families",
+    "H2_retention": "source frozen retention versus CANONICAL_STABLE_ONLY lower paired 95% CI > -0.02",
+    "H3_compartment_recovery": "fresh-body learned compartments - reset compartments mean recovery AUC lower paired 95% CI > 0",
+    "H4_stable_inheritance": "CANONICAL_COMPARTMENTAL - CANONICAL_RESET_COMPARTMENTAL held-out AUC lower paired 95% CI > 0",
+    "H5_capacity": "CANONICAL_COMPARTMENTAL - CANONICAL_CAPACITY_MATCHED held-out AUC lower paired 95% CI > 0"
+  },
+  "decision": {
+    "complete_phase5": "H1, H2, H3 and H4 pass; H5 reported separately",
+    "iterate": "if causal recovery still fails, genetically inherit or canonicalize the minimum interface component implicated by the paired curves"
+  },
+  "controller_updates": 0
+}
+

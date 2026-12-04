@@ -1,0 +1,468 @@
+{
+  "equipo": "NVIDIA GeForce RTX 5090",
+  "python": "3.12.13",
+  "torch": "2.13.0+cu130",
+  "numpy": "2.5.2",
+  "semillas": [
+    4101,
+    4102,
+    4103,
+    4104,
+    4105
+  ],
+  "trayectorias": {
+    "4101": {
+      "ancho_inicial": 8,
+      "pasos": 12000,
+      "cambios": [
+        {
+          "paso": 2400,
+          "ancho": 16
+        },
+        {
+          "paso": 4900,
+          "ancho": 32
+        },
+        {
+          "paso": 6200,
+          "ancho": 64
+        },
+        {
+          "paso": 8100,
+          "ancho": 128
+        },
+        {
+          "paso": 8900,
+          "ancho": 256
+        },
+        {
+          "paso": 9500,
+          "ancho": 512
+        }
+      ]
+    },
+    "4102": {
+      "ancho_inicial": 8,
+      "pasos": 12000,
+      "cambios": [
+        {
+          "paso": 3000,
+          "ancho": 16
+        },
+        {
+          "paso": 4800,
+          "ancho": 32
+        },
+        {
+          "paso": 5900,
+          "ancho": 64
+        },
+        {
+          "paso": 7200,
+          "ancho": 128
+        },
+        {
+          "paso": 8000,
+          "ancho": 256
+        },
+        {
+          "paso": 8500,
+          "ancho": 512
+        }
+      ]
+    },
+    "4103": {
+      "ancho_inicial": 8,
+      "pasos": 12000,
+      "cambios": [
+        {
+          "paso": 3200,
+          "ancho": 16
+        },
+        {
+          "paso": 4500,
+          "ancho": 32
+        },
+        {
+          "paso": 6300,
+          "ancho": 64
+        },
+        {
+          "paso": 7400,
+          "ancho": 128
+        },
+        {
+          "paso": 8200,
+          "ancho": 256
+        },
+        {
+          "paso": 8800,
+          "ancho": 512
+        }
+      ]
+    },
+    "4104": {
+      "ancho_inicial": 8,
+      "pasos": 12000,
+      "cambios": [
+        {
+          "paso": 4200,
+          "ancho": 16
+        },
+        {
+          "paso": 6800,
+          "ancho": 32
+        },
+        {
+          "paso": 8400,
+          "ancho": 64
+        },
+        {
+          "paso": 10300,
+          "ancho": 128
+        },
+        {
+          "paso": 10800,
+          "ancho": 256
+        }
+      ]
+    },
+    "4105": {
+      "ancho_inicial": 8,
+      "pasos": 12000,
+      "cambios": [
+        {
+          "paso": 4100,
+          "ancho": 16
+        },
+        {
+          "paso": 6000,
+          "ancho": 32
+        },
+        {
+          "paso": 8100,
+          "ancho": 64
+        },
+        {
+          "paso": 8600,
+          "ancho": 128
+        },
+        {
+          "paso": 9300,
+          "ancho": 256
+        },
+        {
+          "paso": 9800,
+          "ancho": 512
+        }
+      ]
+    }
+  },
+  "entrenamientos": [
+    {
+      "run_id": "run_1796419127854_67986127cfe6",
+      "seed": 4101,
+      "condition": "ADAPTIVE",
+      "global_steps": 12000,
+      "wall_seconds": 16.399416610001936,
+      "training_macs_total": 8567262412800,
+      "validation_auc": 0.18588333333333337,
+      "parameters_initial": 25484,
+      "parameters_final": 1624676
+    },
+    {
+      "run_id": "run_1796419181607_6e0dfa6f3b64",
+      "seed": 4101,
+      "condition": "STATIC_COMPUTE",
+      "global_steps": 12000,
+      "wall_seconds": 16.020206516001053,
+      "training_macs_total": 8594546688000,
+      "validation_auc": 0.21758750000000002,
+      "parameters_initial": 466531,
+      "parameters_final": 466531
+    },
+    {
+      "run_id": "run_1796419164673_eed38a3c5c83",
+      "seed": 4101,
+      "condition": "STATIC_FINAL",
+      "global_steps": 12000,
+      "wall_seconds": 16.53312368799743,
+      "training_macs_total": 29934747648000,
+      "validation_auc": 0.23609166666666667,
+      "parameters_initial": 1624676,
+      "parameters_final": 1624676
+    },
+    {
+      "run_id": "run_1796419148133_f96992a57d20",
+      "seed": 4101,
+      "condition": "STATIC_SMALL",
+      "global_steps": 12000,
+      "wall_seconds": 16.0885709580034,
+      "training_macs_total": 467730432000,
+      "validation_auc": 0.12011249999999997,
+      "parameters_initial": 25484,
+      "parameters_final": 25484
+    },
+    {
+      "run_id": "run_1796419198026_9568ed59ed2d",
+      "seed": 4101,
+      "condition": "YOKED_COMPUTE",
+      "global_steps": 12000,
+      "wall_seconds": 15.995793006000895,
+      "training_macs_total": 8567262412800,
+      "validation_auc": 0.2098750000000001,
+      "parameters_initial": 25484,
+      "parameters_final": 1624676
+    },
+    {
+      "run_id": "run_1796419214440_114571bbd49c",
+      "seed": 4102,
+      "condition": "ADAPTIVE",
+      "global_steps": 12000,
+      "wall_seconds": 16.147735729999113,
+      "training_macs_total": 10687640371200,
+      "validation_auc": 0.18434583333333335,
+      "parameters_initial": 25484,
+      "parameters_final": 1624676
+    },
+    {
+      "run_id": "run_1796419265107_4a75ebd99d2b",
+      "seed": 4102,
+      "condition": "STATIC_COMPUTE",
+      "global_steps": 12000,
+      "wall_seconds": 16.257061811000312,
+      "training_macs_total": 10699333632000,
+      "validation_auc": 0.2208958333333333,
+      "parameters_initial": 580759,
+      "parameters_final": 580759
+    },
+    {
+      "run_id": "run_1796419247952_fec19b939a9c",
+      "seed": 4102,
+      "condition": "STATIC_FINAL",
+      "global_steps": 12000,
+      "wall_seconds": 16.73601035200045,
+      "training_macs_total": 29934747648000,
+      "validation_auc": 0.2351291666666667,
+      "parameters_initial": 1624676,
+      "parameters_final": 1624676
+    },
+    {
+      "run_id": "run_1796419231764_30dcd17ac86a",
+      "seed": 4102,
+      "condition": "STATIC_SMALL",
+      "global_steps": 12000,
+      "wall_seconds": 15.79044720499951,
+      "training_macs_total": 467730432000,
+      "validation_auc": 0.11936666666666668,
+      "parameters_initial": 25484,
+      "parameters_final": 25484
+    },
+    {
+      "run_id": "run_1796419281769_bca5405d3c60",
+      "seed": 4102,
+      "condition": "YOKED_COMPUTE",
+      "global_steps": 12000,
+      "wall_seconds": 16.463896992001537,
+      "training_macs_total": 10687640371200,
+      "validation_auc": 0.21325416666666663,
+      "parameters_initial": 25484,
+      "parameters_final": 1624676
+    },
+    {
+      "run_id": "run_1796419298654_349c8ac7ed3f",
+      "seed": 4103,
+      "condition": "ADAPTIVE",
+      "global_steps": 12000,
+      "wall_seconds": 16.30751658200097,
+      "training_macs_total": 10079590809600,
+      "validation_auc": 0.18172083333333333,
+      "parameters_initial": 25484,
+      "parameters_final": 1624676
+    },
+    {
+      "run_id": "run_1796419350296_61c5cf0634eb",
+      "seed": 4103,
+      "condition": "STATIC_COMPUTE",
+      "global_steps": 12000,
+      "wall_seconds": 16.34141748300317,
+      "training_macs_total": 10056204288000,
+      "validation_auc": 0.2201,
+      "parameters_initial": 545856,
+      "parameters_final": 545856
+    },
+    {
+      "run_id": "run_1796419332934_57ace95563f8",
+      "seed": 4103,
+      "condition": "STATIC_FINAL",
+      "global_steps": 12000,
+      "wall_seconds": 16.935938922000787,
+      "training_macs_total": 29934747648000,
+      "validation_auc": 0.2315083333333333,
+      "parameters_initial": 1624676,
+      "parameters_final": 1624676
+    },
+    {
+      "run_id": "run_1796419316137_d469ff49d2d3",
+      "seed": 4103,
+      "condition": "STATIC_SMALL",
+      "global_steps": 12000,
+      "wall_seconds": 16.385253202999593,
+      "training_macs_total": 467730432000,
+      "validation_auc": 0.11953749999999999,
+      "parameters_initial": 25484,
+      "parameters_final": 25484
+    },
+    {
+      "run_id": "run_1796419367055_0eb8c5f7cb65",
+      "seed": 4103,
+      "condition": "YOKED_COMPUTE",
+      "global_steps": 12000,
+      "wall_seconds": 16.25165977600045,
+      "training_macs_total": 10079590809600,
+      "validation_auc": 0.2153458333333333,
+      "parameters_initial": 25484,
+      "parameters_final": 1624676
+    },
+    {
+      "run_id": "run_1796419383733_f8c65caee9e8",
+      "seed": 4104,
+      "condition": "ADAPTIVE",
+      "global_steps": 12000,
+      "wall_seconds": 16.225873269002477,
+      "training_macs_total": 3016861286400,
+      "validation_auc": 0.16542916666666668,
+      "parameters_initial": 25484,
+      "parameters_final": 812388
+    },
+    {
+      "run_id": "run_1796419434279_3e35f744c6b4",
+      "seed": 4104,
+      "condition": "STATIC_COMPUTE",
+      "global_steps": 12000,
+      "wall_seconds": 16.091721493001387,
+      "training_macs_total": 3040247808000,
+      "validation_auc": 0.19980833333333328,
+      "parameters_initial": 165096,
+      "parameters_final": 165096
+    },
+    {
+      "run_id": "run_1796419417601_7c003b083cd0",
+      "seed": 4104,
+      "condition": "STATIC_FINAL",
+      "global_steps": 12000,
+      "wall_seconds": 16.25711990399941,
+      "training_macs_total": 14967373824000,
+      "validation_auc": 0.22042500000000004,
+      "parameters_initial": 812388,
+      "parameters_final": 812388
+    },
+    {
+      "run_id": "run_1796419401111_174709caef00",
+      "seed": 4104,
+      "condition": "STATIC_SMALL",
+      "global_steps": 12000,
+      "wall_seconds": 16.0838378490007,
+      "training_macs_total": 467730432000,
+      "validation_auc": 0.11858333333333335,
+      "parameters_initial": 25484,
+      "parameters_final": 25484
+    },
+    {
+      "run_id": "run_1796419450783_c6f77b8f820b",
+      "seed": 4104,
+      "condition": "YOKED_COMPUTE",
+      "global_steps": 12000,
+      "wall_seconds": 16.42874794099771,
+      "training_macs_total": 3016861286400,
+      "validation_auc": 0.1982958333333333,
+      "parameters_initial": 25484,
+      "parameters_final": 812388
+    },
+    {
+      "run_id": "run_1796419467627_ad1852f9879f",
+      "seed": 4105,
+      "condition": "ADAPTIVE",
+      "global_steps": 12000,
+      "wall_seconds": 18.23239137999917,
+      "training_macs_total": 7339470028800,
+      "validation_auc": 0.17082916666666662,
+      "parameters_initial": 25484,
+      "parameters_final": 1624676
+    },
+    {
+      "run_id": "run_1796419522310_25a2cb36cb72",
+      "seed": 4105,
+      "condition": "STATIC_COMPUTE",
+      "global_steps": 12000,
+      "wall_seconds": 16.32680795000124,
+      "training_macs_total": 7366754304000,
+      "validation_auc": 0.21835416666666665,
+      "parameters_initial": 399898,
+      "parameters_final": 399898
+    },
+    {
+      "run_id": "run_1796419504912_359a6512ff0a",
+      "seed": 4105,
+      "condition": "STATIC_FINAL",
+      "global_steps": 12000,
+      "wall_seconds": 16.973838769001304,
+      "training_macs_total": 29934747648000,
+      "validation_auc": 0.2365208333333333,
+      "parameters_initial": 1624676,
+      "parameters_final": 1624676
+    },
+    {
+      "run_id": "run_1796419487060_a225aa52b2b3",
+      "seed": 4105,
+      "condition": "STATIC_SMALL",
+      "global_steps": 12000,
+      "wall_seconds": 17.42960250499891,
+      "training_macs_total": 467730432000,
+      "validation_auc": 0.12265000000000001,
+      "parameters_initial": 25484,
+      "parameters_final": 25484
+    },
+    {
+      "run_id": "run_1796419539056_10336d17fae7",
+      "seed": 4105,
+      "condition": "YOKED_COMPUTE",
+      "global_steps": 12000,
+      "wall_seconds": 16.28806154599806,
+      "training_macs_total": 7339470028800,
+      "validation_auc": 0.21794166666666662,
+      "parameters_initial": 25484,
+      "parameters_final": 1624676
+    }
+  ],
+  "demostracion_cpu": {
+    "python_torch": "2.15.0 (CPU)",
+    "numpy": "2.5.5",
+    "semilla": 4101,
+    "pasos": 12000,
+    "segundos_entrenamiento": 42.76110389400128,
+    "ancho_final": 256,
+    "cambios": [
+      {
+        "paso": 2400,
+        "ancho": 16
+      },
+      {
+        "paso": 3900,
+        "ancho": 32
+      },
+      {
+        "paso": 5200,
+        "ancho": 64
+      },
+      {
+        "paso": 6200,
+        "ancho": 128
+      },
+      {
+        "paso": 7000,
+        "ancho": 256
+      }
+    ]
+  }
+}

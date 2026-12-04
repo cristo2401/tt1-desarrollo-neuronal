@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurodev-individual-organism"
+version = "0.1.0"
+description = "Phase 3: lifecycle, diagnostics, XAI, homeostasis and learning regulation"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=2,<3",
+  "omegaconf>=2.3,<3",
+  "torch>=2.8",
+  "matplotlib>=3.10,<4",
+]
+
+[project.optional-dependencies]
+dev = ["mypy>=1.17", "pytest>=9,<10", "ruff>=0.12"]
+
+[project.scripts]
+neurodev-phase3-validate = "neurodev_phase3.cli.validate_foundation:main"
+neurodev-phase3-validate-configs = "neurodev_phase3.cli.validate_configs:main"
+neurodev-phase3-train = "neurodev_phase3.cli.train:main"
+neurodev-phase3-lifecycle-assay = "neurodev_phase3.cli.run_lifecycle_assay:main"
+neurodev-phase3-analyze = "neurodev_phase3.cli.analyze:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+markers = [
+  "training: actualiza pesos; separado de la verificación rápida",
+  "gpu: requiere GPU",
+  "data: requiere Fashion-MNIST local",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+packages = ["neurodev_phase3"]
+mypy_path = ["../phase1/src", "../phase2/src"]
+strict = true
+warn_unused_ignores = true

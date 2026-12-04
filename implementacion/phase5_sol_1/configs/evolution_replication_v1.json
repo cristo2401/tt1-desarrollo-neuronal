@@ -1,0 +1,75 @@
+{
+  "schema_version": "phase5-sol1-c-evolution-locked-replication-v1",
+  "phase": "5-SOL.1-C-EVOLUTION-PILOT",
+  "status": "LOCKED_NOT_RUN",
+  "results_observed": false,
+  "external_suite_accessed": false,
+  "evidence_class": "RETROSPECTIVE_CONTAMINATED_MECHANISTIC_REPLICATION",
+  "confirmatory_claims_allowed": false,
+  "causal_claims_allowed": false,
+  "superiority_claims_allowed": false,
+  "equal_compute_claims_allowed": false,
+  "seeds": [59401, 59402, 59403, 59404, 59405, 59406, 59407, 59408],
+  "conditions": [
+    "REFERENCE_FIXED",
+    "EVOLVED",
+    "SHUFFLED_MATCHED",
+    "RANDOM_SAFE",
+    "NO_MUTATION_SHAM"
+  ],
+  "expected_runs": 40,
+  "pilot_config": {
+    "generations": 16,
+    "pairs_per_capability": 24,
+    "batch_size": 32,
+    "updates_per_evaluation": 8,
+    "recovery_updates": 16,
+    "phenotype_learning_rate": 0.0007,
+    "genome_learning_rate": 0.00014,
+    "weight_decay": 0.00008,
+    "gradient_clip": 3.0,
+    "minimum_adaptation_delta": 0.0,
+    "retention_noninferiority": 0.02,
+    "maximum_damage": 0.25,
+    "maximum_resident_parameters": 100000,
+    "maximum_active_parameters": 100000,
+    "maximum_training_macs_per_branch": 20000000000.0
+  },
+  "pilot_config_sha256": "238a32de4fee91a91c94273f1c8b3c546231f894e8a74e38ab565f6f6cd9480b",
+  "pilot_source_sha256": "8aac78702e7c3057f5455e1a433c75a84774ef4d0ef63cda9f2af2d86c12c2a1",
+  "analysis_source_sha256": "41711493290441dd649842dcd7a2a6f80fbbba44674365a681663ae3876f8ca6",
+  "analysis": {
+    "statistical_unit": "SEED",
+    "pairing": "WITHIN_SEED_ACROSS_ALL_FIVE_CONDITIONS",
+    "expected_seed_manifest_required": true,
+    "bootstrap_method": "SEED_PAIRED_NONPARAMETRIC_PERCENTILE_OF_MEAN",
+    "bootstrap_samples": 10000,
+    "bootstrap_seed": 5940101,
+    "minimum_pairs_before_not_underpowered": 6,
+    "null_imputation": false
+  },
+  "resources": {
+    "device": "cuda",
+    "parallel_workers": 4,
+    "mamba_environment": "ml-repro-pytorch",
+    "resource_status": "PROXY_UNMATCHED_NOT_VALID_FOR_EQUAL_COMPUTE_CLAIMS",
+    "source_must_remain_unchanged": true,
+    "overwrite_allowed": false
+  },
+  "campaign_execution": {
+    "status": "NOT_RUN",
+    "artifacts_observed": 0,
+    "expected_artifacts": 40
+  },
+  "prohibited_changes_after_lock": [
+    "SEEDS",
+    "CONDITIONS",
+    "PILOT_CONFIG",
+    "SOURCE_SNAPSHOT",
+    "PRIMARY_METRICS",
+    "PAIRING",
+    "BOOTSTRAP",
+    "NULL_POLICY"
+  ],
+  "manifest_payload_sha256": "6a19f9215f925c5da5af8513d4bc6c36e1ac6a0818e42d6c7efad2e81e50f11c"
+}

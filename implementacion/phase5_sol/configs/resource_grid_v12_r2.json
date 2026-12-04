@@ -1,0 +1,113 @@
+{
+  "schema": "phase5-sol-resource-grid-v12-r2",
+  "revision": "V12_R2_RETROSPECTIVE_RESOURCE_MATCH",
+  "status": "FROZEN_RESOURCE_ONLY_AMENDMENT_STATIC_RUNNER_NOT_EXECUTED",
+  "created_date": "2026-08-21",
+  "evidence_flags": {
+    "previous_results_observed": true,
+    "posthoc_amendment": true,
+    "descriptive_only": true,
+    "confirmatory_claims_allowed": false,
+    "performance_used_for_selection": false
+  },
+  "parent_contract": {
+    "path": "configs/discovery.json",
+    "schema": "phase5-sol-discovery-v1",
+    "config_sha256": "9d56075a98f449cfa99a0bde0f2e772a09d8e77e3fe17af2595e07fc30519b2f"
+  },
+  "amendment": {
+    "reason": "The original fixed grid had no parameter-matched static control within one percent for the already-observed V12 architecture.",
+    "changed_field": "resource_matching.candidate_grid.static_width",
+    "added_values": [120],
+    "removed_values": [],
+    "selection_basis": "RESOURCE_COUNTS_ONLY_NO_PERFORMANCE",
+    "minimum_change": true,
+    "must_freeze_before_static_runner": true
+  },
+  "target_v12": {
+    "revision": "CAUSALLY_ISOLATED_CONSERVATIVE_CORRECTION_V12",
+    "condition": "SOL_FULL_T2",
+    "batch_size": 64,
+    "arena_input_features": 248,
+    "primitive_tokens": 16,
+    "dimension": 48,
+    "recycler_iterations": 2,
+    "memory_writes": false,
+    "memory_occupancy": 0,
+    "profiler_seed": 50991,
+    "architecture_sha256": "c9b659bfee2ac4ff9b9a3332d20fd539caa4e368d74ce775b849167823d4e0c6",
+    "model_source_sha256": "bbcc7cb6ce20d2c060031da6f64090fcbde6184d53e036d3a328d74035c3c2c6",
+    "pilot_source_sha256": "5a2233e3409f654860b97c1f64c1b2c1520f118d7f9fffdead4448661f2c68a9",
+    "explicit_functional_macs": {
+      "attention_forward_and_differentiable": 4718592,
+      "memory_correction_forward_and_differentiable": 6144
+    },
+    "profile": {
+      "allocated_parameters": 73789,
+      "trainable_parameters": 73789,
+      "batch_size": 64,
+      "forward_macs_per_step": 59822208,
+      "differentiable_forward_macs_per_step": 59822208,
+      "training_macs_per_step": 179466624,
+      "mac_breakdown": {
+        "hooked_linear_conv": 55097472,
+        "functional_attention": 4718592,
+        "functional_memory_correction": 6144
+      },
+      "method": "ANALYTIC_LEAF_HOOKS_PLUS_EXPLICIT_FUNCTIONAL_V1"
+    },
+    "profile_sha256": "54cdfb737c33a37d543c23761840be2a49b7307d5251a33e4af5572d7d269369"
+  },
+  "resource_matching": {
+    "may_use_performance": false,
+    "hard_parameter_cap": 2500000,
+    "parameter_tolerance_fraction": 0.01,
+    "compute_tolerance_fraction": 0.05,
+    "candidate_grid": {
+      "token_dimension": [32, 48, 64],
+      "phenotype_width": [128, 192, 256, 384],
+      "attention_heads": [2, 4, 8],
+      "residual_rank": [4, 8, 16],
+      "static_depth": [2, 3, 4],
+      "static_width": [120, 128, 192, 256, 384, 512]
+    },
+    "selection_rule": [
+      "discard candidates above hard parameter cap",
+      "minimize maximum resource mismatch across required controls",
+      "break ties by lower allocated parameters",
+      "break remaining ties lexicographically"
+    ]
+  },
+  "expected_selection": {
+    "parameter_matched": {
+      "depth": 4,
+      "width": 120,
+      "allocated_parameters": 73682,
+      "absolute_parameter_difference": 107,
+      "mismatch_numerator": 107,
+      "mismatch_denominator": 73789
+    },
+    "compute_matched": {
+      "depth": 4,
+      "width": 512,
+      "training_macs_per_step": 175570944,
+      "absolute_training_mac_difference": 3895680,
+      "mismatch_numerator": 3895680,
+      "mismatch_denominator": 179466624
+    }
+  },
+  "runner_contract": {
+    "status": "NOT_EXECUTED",
+    "conditions": [
+      "SOL_FULL_T2",
+      "STATIC_PARAM_MATCHED_D4_W120",
+      "STATIC_COMPUTE_MATCHED_D4_W512"
+    ],
+    "paired_seeds": [50901, 50902, 50903, 50904, 50905, 50906],
+    "steps": 240,
+    "batch_size": 64,
+    "same_dataset_manifests": true,
+    "same_ordered_batch_indices": true,
+    "descriptive_only": true
+  }
+}

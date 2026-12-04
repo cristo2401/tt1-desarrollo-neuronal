@@ -1,0 +1,65 @@
+{
+  "by_rule": {
+    "GRID_0": {
+      "BASE": 0.500244140625,
+      "CONTEXT": 0.562744140625
+    },
+    "GRID_1": {
+      "BASE": 0.5833333333333334,
+      "CONTEXT": 0.5802001953125
+    },
+    "SET_0": {
+      "BASE": 0.9166259765625,
+      "CONTEXT": 0.9582112630208334
+    },
+    "SET_1": {
+      "BASE": 0.794189453125,
+      "CONTEXT": 0.9354654947916666
+    }
+  },
+  "eligible_macros": {
+    "(0, 'GRID')": 21,
+    "(0, 'SET')": 20,
+    "(1, 'GRID')": 22,
+    "(1, 'SET')": 21,
+    "(2, 'GRID')": 22,
+    "(2, 'SET')": 22
+  },
+  "outer_readout_bank_oracle": {
+    "GRID": 0.553466796875,
+    "SET": 0.8640340169270834
+  },
+  "selection": {
+    "base_noop": 18,
+    "base_wins": 4,
+    "context_noop": 15,
+    "context_wins": 12,
+    "different_winner": 19,
+    "fallback": 0,
+    "ties": 32
+  },
+  "stages": {
+    "CAL": {
+      "contexts": 24,
+      "triples": 288,
+      "unique_physical_programs": 813
+    },
+    "EVAL": {
+      "contexts": 48,
+      "triples": 576,
+      "unique_physical_programs": 1634
+    },
+    "TRAIN": {
+      "contexts": 48,
+      "triples": 576,
+      "unique_physical_programs": 1631
+    }
+  },
+  "verified_files": {
+    "choices_seal": 297,
+    "decision_seal": 2796,
+    "delivery": 3626,
+    "original_R2_delivery": 10431,
+    "protocol_seal": 11
+  }
+}

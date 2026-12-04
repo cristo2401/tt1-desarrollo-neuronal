@@ -1,0 +1,57 @@
+% Paquetes y presentación. El contenido vive en secciones/.
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+\fi
+\usepackage{lmodern}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage[a4paper,top=2cm,bottom=2cm,left=2.1cm,right=2.1cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{placeins}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\definecolor{Tinta}{HTML}{19354A}
+\definecolor{Acento}{HTML}{286A78}
+\definecolor{Suave}{HTML}{EEF4F6}
+\definecolor{Pendiente}{HTML}{8A4C13}
+\hypersetup{colorlinks=true,linkcolor=Tinta,citecolor=Tinta,urlcolor=Acento,
+  pdflang={es-CL},pdfsubject={Entrega parcial de proyecto INF396}}
+\urlstyle{same}
+\graphicspath{{figuras/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\setlist{nosep,leftmargin=*,topsep=3pt}
+\titleformat{\section}{\large\bfseries\color{Tinta}}{\thesection.}{0.45em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Tinta}}{\thesubsection}{0.45em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt plus 2pt}{3pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{Tinta}\Curso\enspace /\enspace Entrega parcial}
+\fancyhead[R]{\small\color{Tinta}\TituloCorto}
+\fancyfoot[L]{\footnotesize\color{Tinta}\EstadoDocumento}
+\fancyfoot[R]{\small\thepage}
+\setlength{\headheight}{14pt}
+\renewcommand{\headrulewidth}{0.3pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom

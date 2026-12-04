@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurodev-development-engine"
+version = "0.1.0"
+description = "Phase 2: transformaciones estructurales manuales y seguras"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=2,<3",
+  "omegaconf>=2.3,<3",
+  "polars>=1.30,<2",
+  "pyarrow>=20,<30",
+  "torch>=2.8",
+]
+
+[project.optional-dependencies]
+dev = ["mypy>=1.17", "pytest>=9,<10", "ruff>=0.12"]
+
+[project.scripts]
+neurodev-phase2-validate = "neurodev_phase2.cli.validate_engine:main"
+neurodev-phase2-validate-configs = "neurodev_phase2.cli.validate_configs:main"
+neurodev-phase2-train = "neurodev_phase2.cli.train:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+markers = [
+  "training: actualiza pesos; excluido de la verificación CPU rápida",
+  "gpu: requiere GPU; excluido de la verificación CPU rápida",
+  "data: requiere Fashion-MNIST local",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+packages = ["neurodev_phase2"]
+mypy_path = "../phase1/src"
+strict = true
+warn_unused_ignores = true

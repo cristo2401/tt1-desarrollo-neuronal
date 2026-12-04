@@ -1,0 +1,12 @@
+schema_version: "1.0.0"
+experiment_id: P2_EXP_03_WIDEN_PRUNE_ROUNDTRIP
+source_model: widened_mlp_small_fmnist_v1
+action: PRUNE
+prune_kind: EXACT_MERGE
+target_module: hidden
+shadow_split: validation
+optimizer_state_policy: ZERO_NEW_MOMENTS
+max_parameters: 1500000
+training_enabled: false
+device: cpu
+

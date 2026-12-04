@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurodev-joint-genophenotype-rl"
+version = "0.1.0"
+description = "Phase 5.5: joint phenotype-genotype RL and three-pass memory evaluation"
+requires-python = ">=3.12"
+dependencies = ["numpy>=2,<3", "omegaconf>=2.3,<3", "torch>=2.8", "matplotlib>=3.10"]
+
+[project.scripts]
+phase55 = "neurodev_phase55.cli:main"
+
+[project.optional-dependencies]
+dev = ["mypy>=1.17", "pytest>=9,<10", "ruff>=0.12"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+packages = ["neurodev_phase55"]
+mypy_path = ["../phase1/src", "../phase2/src", "../phase3/src", "../phase4/src", "../phase5/src"]
+strict = true

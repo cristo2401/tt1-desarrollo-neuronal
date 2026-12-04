@@ -1,0 +1,52 @@
+phase: P3_INDIVIDUAL_ORGANISM
+input_gate: G1_APPROVED
+g2_status: APPROVED_EXPERIMENTAL_20260819
+genome: NullGenome
+primary_model: phase2.DynamicMLP
+secondary_model: phase2.SmallCNNWithoutBatchNorm
+lifetimes: [SyntheticCapacitySuite, FMNIST_SPLIT_5X2]
+lifecycle: [BIRTH, IMMATURE, MATURE, DORMANT, DEAD]
+development_actions: [NOOP, WIDEN, ADD_BLOCK, MARK_DORMANT, REACTIVATE, PRUNE_COMPACT]
+controller:
+  required: deterministic_homeostatic_heuristic
+  optional: small_mlp_imitation_baseline
+learning_regulator:
+  controls: [lr_multiplier, replay_ratio, group_sample_weighting]
+  lr_multiplier: [0.5, 2.0]
+  replay_ratio: [0.0, 0.5]
+  sample_weights: [0.25, 4.0]
+  normalize_sample_weight_mean: 1.0
+replay_capacity: 500
+development_interval: {minimum: 250, default: 500, maximum: 1000}
+diagnostic_interval: [50, 250]
+hard_parameter_cap: 1500000
+homeostasis:
+  minimum_maturity_age: 500
+  minimum_diagnostic_windows: 3
+  cooldown: 500
+  persistence_windows: 3
+  growth_hysteresis: {on: 0.65, off: 0.40}
+  maximum_width_fraction: 0.25
+  budget_target_fraction: 0.85
+execution:
+  framework: pytorch_eager
+  mutations: synchronous_safe_step
+  device: cpu
+  training_enabled: false
+trained_protocols:
+  device: cuda
+  vram_tiers_gib: {normal: 8, high_headroom: 16, stress: 22, emergency: 24}
+  minimum_free_reserve_gib: 8
+  evidence: artifacts/p3_pilot_20260819/aggregate.json
+seeds: {smoke: 1, pilot: 3, gate: 5}
+forbidden:
+  - genotype_conditioned_policies
+  - evolution
+  - crossover
+  - islands
+  - PPO
+  - meta_gradient_regulator_core
+  - routing
+  - heterogeneous_module_search
+  - regeneration
+  - self_play

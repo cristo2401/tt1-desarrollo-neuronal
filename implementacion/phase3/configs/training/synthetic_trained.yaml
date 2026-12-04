@@ -1,0 +1,61 @@
+experiment_id: P3-SYNTHETIC-TRAINED-01
+suite: SYNTHETIC_CAPACITY
+condition: DEV1_LEARN1
+runtime:
+  training_enabled: true
+  device: cuda
+  deterministic: true
+  seed: 3101
+model:
+  input_features: 2
+  initial_width: 4
+  classes: 2
+optimizer:
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  gradient_clip_norm: 5.0
+training:
+  batch_size: 256
+  steps_per_task: 500
+  diagnostic_interval: 50
+  development_interval: 250
+  probe_size: 256
+  replay_capacity: 500
+  replay_add_interval: 10
+  replay_add_per_interval: 32
+data:
+  synthetic_train_examples: 8192
+  synthetic_validation_examples: 1024
+  boundary_mode: aware_debug
+homeostasis:
+  hard_parameter_cap: 200
+  minimum_maturity_age: 500
+  minimum_diagnostic_windows: 3
+  structural_cooldown: 500
+  rollback_cooldown_multiplier: 2
+  persistence_windows: 3
+  grow_on_threshold: 0.65
+  grow_off_threshold: 0.40
+  growth_threshold: 0.60
+  prune_threshold: 0.65
+  controller_prune_threshold: 0.65
+  maximum_width_fraction: 0.25
+  maximum_actions_per_task: 4
+  dormant_observation_steps: 500
+  budget_target_fraction: 0.85
+  reactivation_importance: 0.05
+  dormant_safe_importance: 0.01
+  default_widen_units: 16
+  widen_before_add_block: 2
+  shadow_float32_tolerance: 0.00001
+  shadow_float32_relative_tolerance: 0.00001
+  max_loss_shock: 0.00000001
+vram_contract:
+  normal_soft_limit_gib: 8.0
+  high_headroom_limit_gib: 16.0
+  stress_limit_gib: 22.0
+  emergency_stop_gib: 24.0
+  minimum_free_reserve_gib: 8.0
+logging:
+  runs_dir: runs
+  trace_interval: 50

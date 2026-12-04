@@ -1,0 +1,239 @@
+{
+  "scenario": "cifar100",
+  "status": "REPLICA_INDEPENDIENTE",
+  "seeds": [
+    4101,
+    4102,
+    4103,
+    4104,
+    4105
+  ],
+  "test_identity_sha256": "4317d549b80f847afcd1da2f5508d497a61a73c8ef4e2dfd5e3b47f74043011d",
+  "rows": [
+    {
+      "run_id": "run_1796419127854_67986127cfe6",
+      "seed": 4101,
+      "condition": "ADAPTIVE",
+      "sealed_test_metric": 0.23440000000000003,
+      "sealed_test_accuracy": 0.2344,
+      "sealed_test_balanced_accuracy": 0.23440000000000003,
+      "sealed_test_macro_f1": 0.23196001005287445
+    },
+    {
+      "run_id": "run_1796419148133_f96992a57d20",
+      "seed": 4101,
+      "condition": "STATIC_SMALL",
+      "sealed_test_metric": 0.1282,
+      "sealed_test_accuracy": 0.1282,
+      "sealed_test_balanced_accuracy": 0.1282,
+      "sealed_test_macro_f1": 0.10576681719855036
+    },
+    {
+      "run_id": "run_1796419164673_eed38a3c5c83",
+      "seed": 4101,
+      "condition": "STATIC_FINAL",
+      "sealed_test_metric": 0.22799999999999998,
+      "sealed_test_accuracy": 0.228,
+      "sealed_test_balanced_accuracy": 0.22799999999999998,
+      "sealed_test_macro_f1": 0.22704481172131344
+    },
+    {
+      "run_id": "run_1796419181607_6e0dfa6f3b64",
+      "seed": 4101,
+      "condition": "STATIC_COMPUTE",
+      "sealed_test_metric": 0.19950000000000004,
+      "sealed_test_accuracy": 0.1995,
+      "sealed_test_balanced_accuracy": 0.19950000000000004,
+      "sealed_test_macro_f1": 0.19711994231274826
+    },
+    {
+      "run_id": "run_1796419198026_9568ed59ed2d",
+      "seed": 4101,
+      "condition": "YOKED_COMPUTE",
+      "sealed_test_metric": 0.2232,
+      "sealed_test_accuracy": 0.2232,
+      "sealed_test_balanced_accuracy": 0.2232,
+      "sealed_test_macro_f1": 0.21997603946869407
+    },
+    {
+      "run_id": "run_1796419214440_114571bbd49c",
+      "seed": 4102,
+      "condition": "ADAPTIVE",
+      "sealed_test_metric": 0.237,
+      "sealed_test_accuracy": 0.237,
+      "sealed_test_balanced_accuracy": 0.237,
+      "sealed_test_macro_f1": 0.23444279649642868
+    },
+    {
+      "run_id": "run_1796419231764_30dcd17ac86a",
+      "seed": 4102,
+      "condition": "STATIC_SMALL",
+      "sealed_test_metric": 0.1285,
+      "sealed_test_accuracy": 0.1285,
+      "sealed_test_balanced_accuracy": 0.1285,
+      "sealed_test_macro_f1": 0.10453550571658056
+    },
+    {
+      "run_id": "run_1796419247952_fec19b939a9c",
+      "seed": 4102,
+      "condition": "STATIC_FINAL",
+      "sealed_test_metric": 0.20850000000000002,
+      "sealed_test_accuracy": 0.2085,
+      "sealed_test_balanced_accuracy": 0.20850000000000002,
+      "sealed_test_macro_f1": 0.2063049611432332
+    },
+    {
+      "run_id": "run_1796419265107_4a75ebd99d2b",
+      "seed": 4102,
+      "condition": "STATIC_COMPUTE",
+      "sealed_test_metric": 0.1955,
+      "sealed_test_accuracy": 0.1955,
+      "sealed_test_balanced_accuracy": 0.1955,
+      "sealed_test_macro_f1": 0.1942008687385394
+    },
+    {
+      "run_id": "run_1796419281769_bca5405d3c60",
+      "seed": 4102,
+      "condition": "YOKED_COMPUTE",
+      "sealed_test_metric": 0.21689999999999998,
+      "sealed_test_accuracy": 0.2169,
+      "sealed_test_balanced_accuracy": 0.21689999999999998,
+      "sealed_test_macro_f1": 0.2136354011135147
+    },
+    {
+      "run_id": "run_1796419298654_349c8ac7ed3f",
+      "seed": 4103,
+      "condition": "ADAPTIVE",
+      "sealed_test_metric": 0.233,
+      "sealed_test_accuracy": 0.233,
+      "sealed_test_balanced_accuracy": 0.233,
+      "sealed_test_macro_f1": 0.22972852427373447
+    },
+    {
+      "run_id": "run_1796419316137_d469ff49d2d3",
+      "seed": 4103,
+      "condition": "STATIC_SMALL",
+      "sealed_test_metric": 0.13080000000000003,
+      "sealed_test_accuracy": 0.1308,
+      "sealed_test_balanced_accuracy": 0.13080000000000003,
+      "sealed_test_macro_f1": 0.10637079576167902
+    },
+    {
+      "run_id": "run_1796419332934_57ace95563f8",
+      "seed": 4103,
+      "condition": "STATIC_FINAL",
+      "sealed_test_metric": 0.2174,
+      "sealed_test_accuracy": 0.2174,
+      "sealed_test_balanced_accuracy": 0.2174,
+      "sealed_test_macro_f1": 0.21607175920541014
+    },
+    {
+      "run_id": "run_1796419350296_61c5cf0634eb",
+      "seed": 4103,
+      "condition": "STATIC_COMPUTE",
+      "sealed_test_metric": 0.2,
+      "sealed_test_accuracy": 0.2,
+      "sealed_test_balanced_accuracy": 0.2,
+      "sealed_test_macro_f1": 0.19668031911336112
+    },
+    {
+      "run_id": "run_1796419367055_0eb8c5f7cb65",
+      "seed": 4103,
+      "condition": "YOKED_COMPUTE",
+      "sealed_test_metric": 0.22010000000000002,
+      "sealed_test_accuracy": 0.2201,
+      "sealed_test_balanced_accuracy": 0.22010000000000002,
+      "sealed_test_macro_f1": 0.21671047231533172
+    },
+    {
+      "run_id": "run_1796419383733_f8c65caee9e8",
+      "seed": 4104,
+      "condition": "ADAPTIVE",
+      "sealed_test_metric": 0.24240000000000003,
+      "sealed_test_accuracy": 0.2424,
+      "sealed_test_balanced_accuracy": 0.24240000000000003,
+      "sealed_test_macro_f1": 0.23390174963856475
+    },
+    {
+      "run_id": "run_1796419401111_174709caef00",
+      "seed": 4104,
+      "condition": "STATIC_SMALL",
+      "sealed_test_metric": 0.1199,
+      "sealed_test_accuracy": 0.1199,
+      "sealed_test_balanced_accuracy": 0.1199,
+      "sealed_test_macro_f1": 0.0990779949815301
+    },
+    {
+      "run_id": "run_1796419417601_7c003b083cd0",
+      "seed": 4104,
+      "condition": "STATIC_FINAL",
+      "sealed_test_metric": 0.1979,
+      "sealed_test_accuracy": 0.1979,
+      "sealed_test_balanced_accuracy": 0.1979,
+      "sealed_test_macro_f1": 0.19879662182304428
+    },
+    {
+      "run_id": "run_1796419434279_3e35f744c6b4",
+      "seed": 4104,
+      "condition": "STATIC_COMPUTE",
+      "sealed_test_metric": 0.19440000000000002,
+      "sealed_test_accuracy": 0.1944,
+      "sealed_test_balanced_accuracy": 0.19440000000000002,
+      "sealed_test_macro_f1": 0.1860149297903156
+    },
+    {
+      "run_id": "run_1796419450783_c6f77b8f820b",
+      "seed": 4104,
+      "condition": "YOKED_COMPUTE",
+      "sealed_test_metric": 0.2275,
+      "sealed_test_accuracy": 0.2275,
+      "sealed_test_balanced_accuracy": 0.2275,
+      "sealed_test_macro_f1": 0.21894368056806918
+    },
+    {
+      "run_id": "run_1796419467627_ad1852f9879f",
+      "seed": 4105,
+      "condition": "ADAPTIVE",
+      "sealed_test_metric": 0.23920000000000002,
+      "sealed_test_accuracy": 0.2392,
+      "sealed_test_balanced_accuracy": 0.23920000000000002,
+      "sealed_test_macro_f1": 0.23545691631832405
+    },
+    {
+      "run_id": "run_1796419487060_a225aa52b2b3",
+      "seed": 4105,
+      "condition": "STATIC_SMALL",
+      "sealed_test_metric": 0.1229,
+      "sealed_test_accuracy": 0.1229,
+      "sealed_test_balanced_accuracy": 0.1229,
+      "sealed_test_macro_f1": 0.09889771815600953
+    },
+    {
+      "run_id": "run_1796419504912_359a6512ff0a",
+      "seed": 4105,
+      "condition": "STATIC_FINAL",
+      "sealed_test_metric": 0.2206,
+      "sealed_test_accuracy": 0.2206,
+      "sealed_test_balanced_accuracy": 0.2206,
+      "sealed_test_macro_f1": 0.21904841720965237
+    },
+    {
+      "run_id": "run_1796419522310_25a2cb36cb72",
+      "seed": 4105,
+      "condition": "STATIC_COMPUTE",
+      "sealed_test_metric": 0.19990000000000002,
+      "sealed_test_accuracy": 0.1999,
+      "sealed_test_balanced_accuracy": 0.19990000000000002,
+      "sealed_test_macro_f1": 0.19620417016640496
+    },
+    {
+      "run_id": "run_1796419539056_10336d17fae7",
+      "seed": 4105,
+      "condition": "YOKED_COMPUTE",
+      "sealed_test_metric": 0.215,
+      "sealed_test_accuracy": 0.215,
+      "sealed_test_balanced_accuracy": 0.215,
+      "sealed_test_macro_f1": 0.2109131622011583
+    }
+  ]
+}

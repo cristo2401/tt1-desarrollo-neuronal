@@ -1,0 +1,262 @@
+{
+  "diferencia_con_control": {
+    "compartida": {
+      "espejo": {
+        "individuos": [
+          30.98,
+          31.309999999999995,
+          30.380000000000003
+        ],
+        "inferior": 29.718761339367703,
+        "media": 30.889999999999997,
+        "superior": 32.06123866063229
+      },
+      "una_vista": {
+        "individuos": [
+          29.150000000000002,
+          28.94,
+          28.13
+        ],
+        "inferior": 27.402020275266384,
+        "media": 28.74,
+        "superior": 30.077979724733613
+      }
+    },
+    "local": {
+      "espejo": {
+        "individuos": [
+          27.99,
+          27.619999999999997,
+          27.369999999999997
+        ],
+        "inferior": 26.885124217243558,
+        "media": 27.659999999999997,
+        "superior": 28.434875782756436
+      },
+      "una_vista": {
+        "individuos": [
+          26.970000000000002,
+          26.139999999999997,
+          26.64
+        ],
+        "inferior": 25.545233216785142,
+        "media": 26.583333333333332,
+        "superior": 27.621433449881522
+      }
+    }
+  },
+  "efecto_del_estado": {
+    "compartida_principal": {
+      "individuos": [
+        43.93,
+        43.769999999999996,
+        41.09,
+        42.31999999999999,
+        43.199999999999996
+      ],
+      "inferior": 41.40428963649724,
+      "media": 42.861999999999995,
+      "superior": 44.31971036350275
+    }
+  },
+  "entregada": 601032,
+  "ganador": "compartida_principal",
+  "inferencia_individual_verificada": 12,
+  "n": 10000,
+  "predicciones_sha256": "8aa9f85ceace4a51c96b7d02beb0d608be9d0cf4903f8d8598754adae371fc6b",
+  "resultados": {
+    "compartida_control": [
+      {
+        "espejo": 17.87,
+        "seed": 601031,
+        "una_vista": 17.81
+      },
+      {
+        "espejo": 17.85,
+        "seed": 601032,
+        "una_vista": 17.76
+      },
+      {
+        "espejo": 17.79,
+        "seed": 601033,
+        "una_vista": 17.81
+      }
+    ],
+    "compartida_principal": [
+      {
+        "espejo": 48.85,
+        "espejo_estado_cero": 4.92,
+        "seed": 601031,
+        "una_vista": 46.96
+      },
+      {
+        "espejo": 49.16,
+        "espejo_estado_cero": 5.39,
+        "seed": 601032,
+        "una_vista": 46.7
+      },
+      {
+        "espejo": 48.17,
+        "espejo_estado_cero": 7.08,
+        "seed": 601033,
+        "una_vista": 45.94
+      },
+      {
+        "espejo": 48.98,
+        "espejo_estado_cero": 6.66,
+        "seed": 601034,
+        "una_vista": 46.96
+      },
+      {
+        "espejo": 49.05,
+        "espejo_estado_cero": 5.85,
+        "seed": 601035,
+        "una_vista": 46.92
+      }
+    ],
+    "local_control": [
+      {
+        "espejo": 17.87,
+        "seed": 601031,
+        "una_vista": 17.81
+      },
+      {
+        "espejo": 17.78,
+        "seed": 601032,
+        "una_vista": 17.84
+      },
+      {
+        "espejo": 17.78,
+        "seed": 601033,
+        "una_vista": 17.58
+      }
+    ],
+    "local_principal": [
+      {
+        "espejo": 45.86,
+        "seed": 601031,
+        "una_vista": 44.78
+      },
+      {
+        "espejo": 45.4,
+        "seed": 601032,
+        "una_vista": 43.98
+      },
+      {
+        "espejo": 45.15,
+        "seed": 601033,
+        "una_vista": 44.22
+      },
+      {
+        "espejo": 45.35,
+        "seed": 601034,
+        "una_vista": 44.18
+      },
+      {
+        "espejo": 45.22,
+        "seed": 601035,
+        "una_vista": 44.08
+      }
+    ]
+  },
+  "resumen": {
+    "compartida_control": {
+      "espejo": {
+        "individuos": [
+          17.87,
+          17.85,
+          17.79
+        ],
+        "inferior": 17.733243766409796,
+        "media": 17.836666666666666,
+        "superior": 17.940089566923536
+      },
+      "una_vista": {
+        "individuos": [
+          17.81,
+          17.76,
+          17.81
+        ],
+        "inferior": 17.721622454500004,
+        "media": 17.793333333333333,
+        "superior": 17.865044212166662
+      }
+    },
+    "compartida_principal": {
+      "espejo": {
+        "individuos": [
+          48.85,
+          49.16,
+          48.17,
+          48.98,
+          49.05
+        ],
+        "inferior": 48.355099862762685,
+        "media": 48.842,
+        "superior": 49.32890013723731
+      },
+      "una_vista": {
+        "individuos": [
+          46.96,
+          46.7,
+          45.94,
+          46.96,
+          46.92
+        ],
+        "inferior": 46.1543725567208,
+        "media": 46.696000000000005,
+        "superior": 47.23762744327921
+      }
+    },
+    "local_control": {
+      "espejo": {
+        "individuos": [
+          17.87,
+          17.78,
+          17.78
+        ],
+        "inferior": 17.6809204181,
+        "media": 17.810000000000002,
+        "superior": 17.939079581900003
+      },
+      "una_vista": {
+        "individuos": [
+          17.81,
+          17.84,
+          17.58
+        ],
+        "inferior": 17.38997984251538,
+        "media": 17.743333333333332,
+        "superior": 18.096686824151284
+      }
+    },
+    "local_principal": {
+      "espejo": {
+        "individuos": [
+          45.86,
+          45.4,
+          45.15,
+          45.35,
+          45.22
+        ],
+        "inferior": 45.05093802224118,
+        "media": 45.396,
+        "superior": 45.74106197775882
+      },
+      "una_vista": {
+        "individuos": [
+          44.78,
+          43.98,
+          44.22,
+          44.18,
+          44.08
+        ],
+        "inferior": 43.86104681414114,
+        "media": 44.248000000000005,
+        "superior": 44.63495318585887
+      }
+    }
+  },
+  "seal_sha256": "acd4bf101b8379a03be4fd17b57dd6046acb042f6d1eef165e9795545cac8f9f",
+  "test_sha256": "d8b1e6b7b3bee4020055f0699b111f60b1af1e262aeb93a0b659061746f8224a"
+}

@@ -1,0 +1,102 @@
+{
+  "schema": "phase5-galaxy2-gate-s-config-v2",
+  "revision": "GALAXY.2-R1.1",
+  "status": "PREREGISTERED_R1_1_STORAGE_AMENDMENT_NOT_RUN",
+  "amendment": "Compact equality audits preserve semantic/proof hashes and counters while omitting the full exponentially escaped extracted-expression string.",
+  "dependency_lock_sha256": "5a560f1f8d570e52fecaeab5d8933423254a313fedb6cbac6ae077b84485ded9",
+  "methods": [
+    "ENUMERATIVE_P0",
+    "UNIFORM_RANDOM_P0",
+    "RANDOM_MUTATION_WALK",
+    "AGING_EVOLUTION",
+    "MAP_ELITES",
+    "MAP_DESCRIPTOR_CONTROL"
+  ],
+  "mechanisms": [
+    {"name": "SET_COPY", "stratum": "STATELESS"},
+    {"name": "SET_BINDING", "stratum": "STATELESS"},
+    {"name": "SET_COMPOSITION", "stratum": "STATELESS"},
+    {"name": "SEQUENCE_LAG", "stratum": "STATELESS"},
+    {"name": "SEQUENCE_DELAYED", "stratum": "STATELESS"},
+    {"name": "SEQUENCE_ROUTING", "stratum": "STATELESS"},
+    {"name": "GRID_LOCAL", "stratum": "STATELESS"},
+    {"name": "GRID_DISTANT", "stratum": "STATELESS"},
+    {"name": "GRID_MULTISCALE", "stratum": "STATELESS"},
+    {"name": "SET_EPISODIC", "stratum": "CROSS_CALL_STATE"},
+    {"name": "SEQUENCE_EPISODIC", "stratum": "CROSS_CALL_STATE"},
+    {"name": "GRID_EPISODIC", "stratum": "CROSS_CALL_STATE"}
+  ],
+  "seeds": {
+    "smoke": [62020001, 62020002],
+    "discovery_plan": {
+      "namespace": 620201000,
+      "replicates_per_mechanism": 4,
+      "mechanism_stride": 100,
+      "replicate_origin": 1
+    },
+    "locked": [62020201, 62020202, 62020203, 62020204, 62020205, 62020206, 62020207, 62020208],
+    "sealed": [62020301, 62020302, 62020303, 62020304, 62020305, 62020306, 62020307, 62020308, 62020309, 62020310, 62020311, 62020312, 62020313, 62020314, 62020315, 62020316, 62020317, 62020318, 62020319, 62020320]
+  },
+  "program_budget": {
+    "maximum_nodes": 48,
+    "maximum_depth": 24,
+    "maximum_parameters": 250000,
+    "maximum_forward_macs_per_example": 2000000,
+    "maximum_activation_bytes_per_example": 4194304,
+    "maximum_state_bytes_per_example": 65536
+  },
+  "funnel": {
+    "maximum_proposals": 4096,
+    "short_unique": 512,
+    "short_updates": 32,
+    "medium_global_top": 32,
+    "medium_niche_top": 32,
+    "medium_audit": 32,
+    "medium_updates": 128,
+    "medium_seeds": 3,
+    "long_top": 8,
+    "long_audit": 8,
+    "long_updates": 512,
+    "long_seeds": 8,
+    "dataset_examples": 256,
+    "batch_size": 32
+  },
+  "map": {
+    "functional_bins": [8, 8],
+    "resource_map_is_passive": true,
+    "descriptor_edges_source": "FITNESS_BLIND_RANDOM_PILOT",
+    "descriptor_control": "SHA256_TO_BIN"
+  },
+  "promotion": {
+    "safe_rejected_candidates_are_audited": true,
+    "hard_invalid_candidates_are_never_executed": true,
+    "propensities_required": true,
+    "ipw_is_for_pipeline_yield_only": true
+  },
+  "sealed_human_programs_visible_to_search": false,
+  "common_random_panels": true,
+  "search_splits": ["SEARCH_TRAIN", "SEARCH_INNER"],
+  "locked_select_opened_after_search": true,
+  "frozen_opened_after_shortlist_freeze": true,
+  "frozen_outcomes_visible_to_search": false,
+  "static_controls": {
+    "parameter_matched": "TRAINED_ON_LOCKED_COMMON_PANEL",
+    "training_compute_matched": "TRAINED_ON_LOCKED_COMMON_PANEL",
+    "opened_after_shortlist_freeze": true,
+    "both_required_for_internal_utility_pass": true,
+    "no_feasible_match_is_failure_not_imputation": true
+  },
+  "analysis": {
+    "unit": "PAIRED_SEARCH_LINEAGE",
+    "hierarchy": ["MECHANISM", "REPLICATE"],
+    "minimum_lineages_per_method": 20,
+    "minimum_normalized_qd_effect": 0.005,
+    "minimum_program_effect": 0.01,
+    "catastrophic_family_floor": -0.02
+  },
+  "neural_generator_used": false,
+  "learned_compatibility_model_used": false,
+  "official_validation_or_test_allowed": false,
+  "results_observed": false,
+  "confirmatory_claims_allowed": false
+}

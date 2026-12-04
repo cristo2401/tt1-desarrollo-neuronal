@@ -1,0 +1,15 @@
+experiment: P4-EXP-06
+dataset: fashion-mnist
+schedule: 5x2
+selection_partition: T_EVO
+meta_partition: T_META
+test_partition: T_TEST
+test_partition_sealed: true
+population: 16
+islands: 4
+generations: 20
+hard_parameter_cap: 1500000
+execution:
+  training_enabled: false
+  device: cpu
+  status: SPECIFIED_NOT_EXECUTED

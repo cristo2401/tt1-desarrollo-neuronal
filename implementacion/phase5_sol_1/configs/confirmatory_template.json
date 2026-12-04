@@ -1,0 +1,20 @@
+{
+  "schema_version": "phase5-sol1-confirmatory-template-v1",
+  "status": "NOT_PREREGISTERED",
+  "results_observed": false,
+  "external_suite_status": "SEALED_NOT_ACCESSED",
+  "download_authorized": false,
+  "controller_frozen": false,
+  "code_frozen": false,
+  "resource_grid_frozen": false,
+  "seeds_frozen": false,
+  "primary_contrasts": [
+    "FULL_INHERITED_MINUS_BEST_RESOURCE_MATCHED_BASELINE",
+    "FULL_INHERITED_MINUS_FULL_RESET",
+    "LEARNED_CONTROLLER_MINUS_FIXED_CONTROLLER"
+  ],
+  "minimum_paired_donors": 10,
+  "technical_breach_invalidates_run": true,
+  "note": "Template only. It must not be completed after opening the external suite."
+}
+

@@ -1,0 +1,9 @@
+max_parameters: 600000
+max_vram_bytes: 2147483648
+max_gpu_seconds: 14400.0
+max_wall_seconds: 21600.0
+max_steps: 100000
+allowed_structural_actions: [NOOP]
+allowed_training_splits: [train]
+termination_reasons: [COMPLETED, BUDGET_EXHAUSTED, USER_STOP, FAILURE]
+

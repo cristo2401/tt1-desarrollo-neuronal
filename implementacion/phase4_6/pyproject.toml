@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurodev-safe-structural-controller"
+version = "0.1.0"
+description = "Phase 4.6: frozen learned policy for safe structural plasticity"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=2,<3",
+  "omegaconf>=2.3,<3",
+  "torch>=2.8",
+  "matplotlib>=3.10,<4",
+  "scikit-learn>=1.7,<2",
+]
+
+[project.optional-dependencies]
+dev = ["mypy>=1.17", "pytest>=9,<10", "ruff>=0.12"]
+
+[project.scripts]
+neurodev-p46 = "neurodev_phase46.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+pythonpath = [
+  "src",
+  "../phase1/src",
+  "../phase2/src",
+  "../phase3/src",
+  "../phase3_5/src",
+  "../phase4/src",
+  "../phase4_5/src",
+]
+markers = [
+  "training: actualiza pesos",
+  "gpu: requiere CUDA",
+  "data: requiere datasets locales",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+exclude = ["build"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+packages = ["neurodev_phase46"]
+mypy_path = [
+  "../phase1/src",
+  "../phase2/src",
+  "../phase3/src",
+  "../phase3_5/src",
+  "../phase4/src",
+  "../phase4_5/src",
+  "src",
+]
+strict = true
+warn_unused_ignores = true

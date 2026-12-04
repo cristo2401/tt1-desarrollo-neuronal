@@ -1,0 +1,12 @@
+device: cpu
+training_enabled: false
+deterministic: true
+num_workers: 0
+pin_memory: false
+amp: false
+seed_python: 20260819
+seed_numpy: 20260820
+seed_torch_cpu: 20260821
+seed_torch_cuda: 20260822
+seed_dataloader: 20260823
+

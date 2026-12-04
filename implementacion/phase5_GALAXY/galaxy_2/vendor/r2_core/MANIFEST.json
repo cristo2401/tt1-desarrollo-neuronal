@@ -1,0 +1,25 @@
+{
+  "files": [
+    "neurodev_galaxy1_core-0.2.0.dist-info/METADATA",
+    "neurodev_galaxy1_core-0.2.0.dist-info/RECORD",
+    "neurodev_galaxy1_core-0.2.0.dist-info/WHEEL",
+    "neurodev_galaxy1_core-0.2.0.dist-info/top_level.txt",
+    "neurodev_galaxy1_core/__init__.py",
+    "neurodev_galaxy1_core/backend.py",
+    "neurodev_galaxy1_core/canonical.py",
+    "neurodev_galaxy1_core/checkpoint.py",
+    "neurodev_galaxy1_core/eqsat.py",
+    "neurodev_galaxy1_core/integrity.py",
+    "neurodev_galaxy1_core/ir.py",
+    "neurodev_galaxy1_core/macros.py",
+    "neurodev_galaxy1_core/morphism.py",
+    "neurodev_galaxy1_core/runtime.py",
+    "neurodev_galaxy1_core/transaction.py",
+    "neurodev_galaxy1_core/verify.py"
+  ],
+  "legacy_modules_included": false,
+  "schema": "phase5-galaxy1-r2-core-wheel-v1",
+  "sealed_programs_included": false,
+  "wheel": "neurodev_galaxy1_core-0.2.0-py3-none-any.whl",
+  "wheel_sha256": "15d96cbfb09337cc7ee8f07f683c90f055bcf6b3b807851d07a525753e848e47"
+}

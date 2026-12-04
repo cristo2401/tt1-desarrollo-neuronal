@@ -1,0 +1,46 @@
+{
+  "schema": "phase5.7-temporal-option-preregistration-v1",
+  "parents": {
+    "phase5_5": "P55_MIXED_JOINT_CONTROL_EVIDENCE",
+    "phase5_6": "P56_TINY_RETENTION_GAIN_NONINFERIORITY_NOT_MET_NO_GENOME_RECOVERY"
+  },
+  "frozen_diagnosis": {
+    "v1": "retention benefit with acquisition damage and saturated gene writes",
+    "v2": "tiny safe retention benefit, noninferiority not met, no genome recovery",
+    "required_change": "temporal credit and explicit option semantics"
+  },
+  "controller": {
+    "fast_actor": "frozen phenotype-only controller seed 6101",
+    "slow_actor": "GRU option actor",
+    "options": ["KEEP", "COMMIT_SELECTED", "DECAY_DOMINANT", "ERASE", "CONSOLIDATE_SELECTED"],
+    "reward_source": "actual organism acquisition, retention, forgetting, structural cost and gene-write cost",
+    "task_id_given": false,
+    "training_partition": "T_EVO_P5",
+    "seeds": [8101, 8102, 8103],
+    "selection_rule": "median mean actual-lifetime reward",
+    "updates": 72,
+    "episodes_per_update": 4,
+    "tasks_per_episode": 8,
+    "organism_steps_per_task": 10
+  },
+  "canonical": {
+    "training_partition": "T_META_P5",
+    "evaluation_partition": "T_TEST_P5",
+    "seeds": [7501, 7502, 7503, 7504, 7505, 7506, 7507, 7508, 7509, 7510, 7511, 7512],
+    "history_assignment": ["local", "temporal", "relational", "local", "temporal", "relational", "local", "temporal", "relational", "local", "temporal", "relational"],
+    "conditions": ["OPTION_JOINT_RL", "OPTION_GENOME_FROZEN_RL", "OPTION_MEMORY_RESET_RL", "SAFE_JOINT_RL", "LEGACY_JOINT_RL", "PHENOTYPE_ONLY_RL", "RANDOM_SAFE", "STATIC_MLP"],
+    "tasks_per_lifetime": 12,
+    "steps_per_task": 56,
+    "recovery_steps": 48,
+    "controller_updates": 0,
+    "official_test_partitions": "SEALED"
+  },
+  "primary_hypotheses": {
+    "acquisition_noninferiority": "OPTION_JOINT_RL - PHENOTYPE_ONLY_RL lower CI > -0.01",
+    "genome_retention": "OPTION_JOINT_RL - OPTION_GENOME_FROZEN_RL lower CI > 0",
+    "recurrent_memory_retention": "OPTION_JOINT_RL - OPTION_MEMORY_RESET_RL lower CI > 0",
+    "over_legacy_retention": "OPTION_JOINT_RL - LEGACY_JOINT_RL lower CI > 0",
+    "genome_recovery": "inherited genome - genome reset lower CI > 0"
+  }
+}
+

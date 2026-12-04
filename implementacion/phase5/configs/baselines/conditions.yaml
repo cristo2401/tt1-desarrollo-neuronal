@@ -1,0 +1,14 @@
+conditions:
+  - {id: STATIC_SMALL, family: static}
+  - {id: STATIC_LARGE, family: static}
+  - {id: STATIC_REPLAY, family: replay}
+  - {id: EWC_STATIC, family: continual-regularization}
+  - {id: PROGRESSIVE_TASK_AWARE, family: continual-expansion, task_id_required: true}
+  - {id: DEN_ADAPTED, family: continual-expansion, exact_reproduction: false}
+  - {id: P4_HOMOGENEOUS, family: prior-phase}
+  - {id: HETERO_ALL_ACTIVE, family: heterogeneity-control}
+  - {id: HETERO_RANDOM_ROUTE, family: routing-control}
+  - {id: HETERO_TASK_ORACLE, family: routing-upper-bound, task_id_required: true}
+  - {id: HETERO_CONTEXT_ROUTE, family: routing-primary, task_id_required: false}
+  - {id: P5_FULL_EVOLVED, family: full-system}
+execution: {training_enabled: false, device: cpu}

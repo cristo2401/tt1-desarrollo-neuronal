@@ -1,0 +1,17 @@
+/salidas/
+/implementacion/phase1/data/
+/implementacion/phase3_5/data_multidomain/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+.ipynb_checkpoints/
+.env
+.env.*
+*.log
+*.lock
+.DS_Store
+/entorno/.mamba/
+/informe/build/

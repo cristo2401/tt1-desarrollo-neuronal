@@ -1,0 +1,7 @@
+# Intervención secundaria sobre la escritura
+
+Este análisis se especificó durante el ajuste, antes de abrir el test. Usa pesos finales y escenas independientes con rol `mechanism`, doble novedad, demora 2, ruido 0,30 y 256 escenas en cada uno de los 36 organismos. Se evalúa sólo la compatibilidad aprendida. No añade un criterio de adopción.
+
+Se computan las cuatro ponderaciones de cada sensor. En una intervención se intercambian, exclusivamente al escribir, los vectores de los dos sensores portadores. En el control se intercambian los de dos sensores que sólo contienen ruido (36 y 37). Se mantienen idénticos la instrucción, los valores de todos los sensores, la entrada en pasos posteriores, los pesos de la red y el resto del procesamiento. Los índices verdaderos los usa el auditor exclusivamente para intervenir. Se compara cada intervención con la inferencia nativa en el mismo episodio. Si la ruta de ponderación determina qué signo queda disponible, al intercambiar los portadores deberían aumentar las respuestas que siguen a la otra señal en conflictos. El intercambio de dos canales de ruido debería producir un efecto menor.
+
+Además se repiten los desenlaces primarios desde checkpoints individuales y se cambia explícitamente sólo el canal de instrucción para cotejarlo con el intercambio de estados de la evaluación principal. Los intervalos de esta intervención son descriptivos y usan el organismo como unidad.

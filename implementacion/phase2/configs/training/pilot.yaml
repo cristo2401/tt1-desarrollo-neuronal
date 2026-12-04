@@ -1,0 +1,130 @@
+schema_version: "1.0.0"
+phase: P2_STRUCTURAL_ENGINE
+experiment_id: P2_PILOT
+condition: STATIC_SMALL
+decision_source: EXTERNAL_FIXED_SCHEDULE
+data:
+  data_dir: ../phase1/data/fashion-mnist
+  split_manifest: ../phase1/data/fashion-mnist/splits/seed_20260819.json
+  train_split: train
+  validation_split: validation
+  sealed_test: sealed_test
+training:
+  epochs: 20
+  batch_size: 128
+  evaluate_every_steps: 500
+  checkpoint_every_steps: 500
+  recovery_window: 50
+  recovery_loss_delta: 0.02
+  accuracy_threshold: 0.88
+optimizer:
+  name: AdamW
+  learning_rate: 0.0003
+  weight_decay: 0.01
+structural:
+  hard_parameter_cap: 1500000
+  shadow_batch_size: 64
+  cpu_float64_tolerance: 1.0e-8
+  gpu_float32_tolerance: 5.0e-4
+  gpu_float32_relative_tolerance: 5.0e-5
+  max_loss_shock: 1.0e-5
+budget:
+  max_vram_bytes: 4294967296
+  max_gpu_seconds: 14400.0
+  max_wall_seconds: 21600.0
+  max_steps: 100000
+logging:
+  runs_dir: runs
+  metric_flush_every: 100
+  event_fsync: true
+runtime:
+  device: cpu
+  training_enabled: false
+  deterministic: true
+  num_workers: 0
+  pin_memory: false
+  amp: false
+  seed_profile: seed_a
+  seed_python: 20260819
+  seed_numpy: 20260820
+  seed_torch_cpu: 20260821
+  seed_torch_cuda: 20260822
+  seed_dataloader: 20260823
+phase1_evidence:
+  registry: ../phase1/artifacts/p1_pilot_20260819/registry.json
+conditions:
+  STATIC_SMALL:
+    model: {kind: mlp, hidden_width: 128, second_hidden_width: 64}
+    schedule: []
+  STATIC_LARGE:
+    model: {kind: mlp, hidden_width: 512, second_hidden_width: 256}
+    schedule: []
+  STATIC_MATCHED_160:
+    model: {kind: mlp, hidden_width: 160, second_hidden_width: 64}
+    schedule: []
+  STATIC_MATCHED_ADD_167:
+    # 142,497 params: nearest integer-width static control to ADD_BLOCK_ZERO (142,410).
+    model: {kind: mlp, hidden_width: 167, second_hidden_width: 64}
+    schedule: []
+  WIDEN_RESET_OPT:
+    model: {kind: mlp, hidden_width: 128, second_hidden_width: 64}
+    schedule:
+      - {step: 1000, mutation_id: widen_128_160, action: WIDEN, target: hidden,
+         new_size: 160, optimizer_policy: RESET_ALL}
+  WIDEN_ZERO_NEW_MOMENTS:
+    model: {kind: mlp, hidden_width: 128, second_hidden_width: 64}
+    schedule:
+      - {step: 1000, mutation_id: widen_128_160, action: WIDEN, target: hidden,
+         new_size: 160, optimizer_policy: ZERO_NEW_MOMENTS}
+  WIDEN_COPY_PARENT_MOMENTS:
+    model: {kind: mlp, hidden_width: 128, second_hidden_width: 64}
+    schedule:
+      - {step: 1000, mutation_id: widen_128_160, action: WIDEN, target: hidden,
+         new_size: 160, optimizer_policy: COPY_PARENT_MOMENTS}
+  WIDEN_SPLIT_PARENT_MOMENTS:
+    model: {kind: mlp, hidden_width: 128, second_hidden_width: 64}
+    schedule:
+      - {step: 1000, mutation_id: widen_128_160, action: WIDEN, target: hidden,
+         new_size: 160, optimizer_policy: SPLIT_PARENT_MOMENTS}
+  WIDEN_RANDOM_SHADOW_CONTROL:
+    model: {kind: mlp, hidden_width: 128, second_hidden_width: 64}
+    schedule:
+      - {step: 1000, mutation_id: widen_random_128_160, action: WIDEN, target: hidden,
+         new_size: 160, initialization: RANDOM_NEW_UNITS,
+         optimizer_policy: ZERO_NEW_MOMENTS}
+  ADD_BLOCK_ZERO:
+    model: {kind: mlp, hidden_width: 128, second_hidden_width: 64}
+    schedule:
+      - {step: 1000, mutation_id: add_zero_residual, action: ADD_BLOCK,
+         optimizer_policy: ZERO_NEW_MOMENTS}
+  WIDEN_PRUNE_ROUNDTRIP:
+    model: {kind: mlp, hidden_width: 128, second_hidden_width: 64}
+    schedule:
+      - {step: 1000, mutation_id: widen_128_160, action: WIDEN, target: hidden,
+         new_size: 160, optimizer_policy: ZERO_NEW_MOMENTS}
+      - {step: 1000, mutation_id: prune_merge_160_128, action: PRUNE, target: hidden,
+         prune_kind: EXACT_MERGE, optimizer_policy: ZERO_NEW_MOMENTS}
+  DAMAGING_PRUNE_ROLLBACK:
+    model: {kind: mlp, hidden_width: 128, second_hidden_width: 64}
+    schedule:
+      - {step: 1000, mutation_id: damaging_prune_96, action: PRUNE, target: hidden,
+         prune_kind: APPROXIMATE, prune_first_k: 96,
+         optimizer_policy: ZERO_NEW_MOMENTS}
+  STRUCTURAL_STRESS:
+    model: {kind: mlp, hidden_width: 128, second_hidden_width: 64}
+    schedule:
+      - {step: 500, mutation_id: stress_widen_1, action: WIDEN, target: hidden,
+         new_size: 160, optimizer_policy: ZERO_NEW_MOMENTS}
+      - {step: 500, mutation_id: stress_prune_1, action: PRUNE, target: hidden,
+         prune_kind: EXACT_MERGE, optimizer_policy: ZERO_NEW_MOMENTS}
+      - {step: 1500, mutation_id: stress_widen_2, action: WIDEN, target: hidden,
+         new_size: 176, optimizer_policy: SPLIT_PARENT_MOMENTS}
+      - {step: 1500, mutation_id: stress_prune_2, action: PRUNE, target: hidden,
+         prune_kind: EXACT_MERGE, optimizer_policy: ZERO_NEW_MOMENTS}
+      - {step: 2500, mutation_id: stress_add_block, action: ADD_BLOCK,
+         optimizer_policy: ZERO_NEW_MOMENTS}
+  CNN_WIDEN:
+    model: {kind: cnn, conv1_channels: 32, conv2_channels: 64}
+    schedule:
+      - {step: 1000, mutation_id: widen_conv1_32_40, action: WIDEN, target: conv1,
+         new_size: 40, optimizer_policy: ZERO_NEW_MOMENTS}

@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurodev-safe-curricular-rl-controller"
+version = "4.85.0"
+description = "Phase 4.85: genome-conditioned residual fitted-Q controller"
+requires-python = ">=3.12"
+dependencies = ["joblib", "matplotlib", "numpy", "omegaconf", "scikit-learn", "torch"]
+
+[project.scripts]
+neurodev-phase485 = "neurodev_phase485.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+packages = ["neurodev_phase485"]
+mypy_path = [
+  "../phase1/src", "../phase2/src", "../phase3/src", "../phase3_5/src",
+  "../phase4/src", "../phase4_5/src", "../phase4_6/src", "../phase4_7/src",
+  "../phase4_75/src", "../phase4_8/src", "src",
+]
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [
+  "src", "../phase1/src", "../phase2/src", "../phase3/src", "../phase3_5/src",
+  "../phase4/src", "../phase4_5/src", "../phase4_6/src", "../phase4_7/src",
+  "../phase4_75/src", "../phase4_8/src",
+]

@@ -1,0 +1,10 @@
+protocols:
+  pilot: {dataset: cifar10, tasks: 5, classes_per_task: 2}
+  primary: {dataset: cifar100, tasks: 10, classes_per_task: 10}
+  class_incremental: {shared_head: true, task_id_at_inference: false}
+  task_incremental: {separate_heads: true, task_id_at_inference: true}
+test_partition_sealed: true
+execution:
+  training_enabled: false
+  device: cpu
+  status: DATA_READY_TRAINING_NOT_EXECUTED

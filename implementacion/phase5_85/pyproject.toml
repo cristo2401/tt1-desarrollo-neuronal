@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurodev-phase585"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["numpy>=1.26", "torch>=2.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+neurodev_phase585 = ["py.typed"]
+
+[tool.ruff]
+line-length = 92
+target-version = "py312"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+

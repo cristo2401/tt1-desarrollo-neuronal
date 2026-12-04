@@ -1,0 +1,8 @@
+id: SUP_STATIC_SMALL
+family: mlp
+variant: small
+input_features: 784
+hidden_features: [128, 64]
+num_classes: 10
+activation: relu
+

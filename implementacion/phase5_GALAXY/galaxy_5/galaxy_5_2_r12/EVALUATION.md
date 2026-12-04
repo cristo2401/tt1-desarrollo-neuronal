@@ -1,0 +1,5 @@
+# Comparación emparejada adicional
+
+Antes de iniciar la calibración o de abrir resultados externos se fija un noveno brazo para los recorridos y las bifurcaciones. Usará el objetivo corto con la misma arquitectura y el mismo margen que el largo elegido en CAL. Ambos modelos ya se entrenaron en TRAIN bajo el protocolo común. El brazo corto principal mantiene su calibración propia. El adicional permite comprobar si la diferencia se sostiene al igualar estas dos elecciones. Se conserva el criterio principal fijado en el protocolo.
+
+La prueba autónoma complementaria usará ambos paneles prospectivos, los dos órdenes y las dos capacidades. Se compararán R11 y el candidato largo cuando cada uno elija sus ocho observaciones a partir de su propio organismo. En el análisis de oportunidades, se considerará que una clase gana con claridad cuando su mejor acción supera en al menos un punto de utilidad a la mejor de cualquier clase rival disponible. Se contarán aparte las decisiones con una única clase legal.

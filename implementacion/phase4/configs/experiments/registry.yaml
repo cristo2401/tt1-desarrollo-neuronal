@@ -1,0 +1,12 @@
+experiments:
+  - {id: P4-EXP-01, name: neutral-equivalence, status: read-only-ready}
+  - {id: P4-EXP-02, name: block-causality, status: read-only-ready}
+  - {id: P4-EXP-03, name: darwinian-birth, status: read-only-ready}
+  - {id: P4-EXP-04, name: synthetic-evolution-engine, status: analytic-ready}
+  - {id: P4-EXP-05, name: synthetic-capacity-evolution, status: training-pending}
+  - {id: P4-EXP-06, name: fashion-mnist-5x2-evolution, status: training-pending}
+  - {id: P4-EXP-07, name: genetic-factorial, status: training-pending}
+  - {id: P4-EXP-08, name: single-population-versus-islands, status: training-pending}
+  - {id: P4-EXP-09, name: generational-meta-evaluation, status: training-pending}
+  - {id: P4-EXP-10, name: local-evolvability, status: training-pending}
+execution: {training_enabled: false, device: cpu}

@@ -1,0 +1,231 @@
+schema_version: 4.86.0
+experiment: P4.86-COST-AWARE-CONTROLLER-GENOME
+status: PREREGISTERED_NOT_RUN
+
+provenance:
+  phase4_root: ../phase4
+  phase4_campaigns: ../phase4/artifacts/neural_campaigns/canonical
+  phase4_config: ../phase4/configs/experiments/neural_evolution.yaml
+  phase45_freeze: ../phase4_5/artifacts/canonical/analysis/final_freeze.json
+  phase46_root: ../phase4_6
+  phase46_preregistration: ../phase4_6/artifacts/preregistration_freeze.json
+  phase46_controller: ../phase4_6/artifacts/discovery/controller.json
+  phase46_controller_freeze: ../phase4_6/artifacts/discovery/controller_freeze.json
+  phase46_final_freeze: ../phase4_6/artifacts/canonical/analysis/final_freeze.json
+  phase47_root: ../phase4_7
+  phase47_preregistration: ../phase4_7/artifacts/preregistration_freeze.json
+  phase47_controller: ../phase4_7/artifacts/discovery/controller.joblib
+  phase47_controller_freeze: ../phase4_7/artifacts/discovery/controller_freeze.json
+  phase47_transitions: ../phase4_7/artifacts/discovery/transitions.jsonl
+  phase47_final_freeze: ../phase4_7/artifacts/canonical/analysis/final_freeze.json
+  phase475_root: ../phase4_75
+  phase475_preregistration: ../phase4_75/artifacts/preregistration_freeze.json
+  phase475_controller: ../phase4_75/artifacts/discovery/controller.joblib
+  phase475_controller_freeze: ../phase4_75/artifacts/discovery/controller_freeze.json
+  phase475_transitions: ../phase4_75/artifacts/discovery/transitions.jsonl
+  phase475_final_freeze: ../phase4_75/artifacts/canonical/analysis/final_freeze.json
+  phase475_amendment_freeze: ../phase4_75/artifacts/amendments/AMENDMENT_FREEZE.json
+  phase48_root: ../phase4_8
+  phase48_preregistration: ../phase4_8/artifacts/preregistration_freeze.json
+  phase48_controller: ../phase4_8/artifacts/curriculum/controller.joblib
+  phase48_controller_freeze: ../phase4_8/artifacts/curriculum/controller_freeze.json
+  phase48_transitions: ../phase4_8/artifacts/curriculum/transitions.jsonl
+  phase48_final_freeze: ../phase4_8/artifacts/canonical/analysis/final_freeze.json
+  phase485_root: ../phase4_85
+  phase485_preregistration: ../phase4_85/artifacts/preregistration_freeze.json
+  phase485_controller: ../phase4_85/artifacts/curriculum/controller.joblib
+  phase485_offline_controller: ../phase4_85/artifacts/curriculum/offline_controller.joblib
+  phase485_controller_freeze: ../phase4_85/artifacts/curriculum/controller_freeze.json
+  phase485_transitions: ../phase4_85/artifacts/curriculum/transitions.jsonl
+  phase485_evaluation: ../phase4_85/artifacts/canonical/lives.jsonl
+  phase485_final_freeze: ../phase4_85/artifacts/canonical/analysis/final_freeze.json
+  multidomain_root: ../phase3_5/data_multidomain
+  fashion_split_manifest: ../phase1/data/fashion-mnist/splits/seed_20260819.json
+  kmnist_train_images: ../phase1/data/kmnist/kmnist-train-imgs.npz
+  kmnist_train_labels: ../phase1/data/kmnist/kmnist-train-labels.npz
+  mnist_train_images: ../phase1/data/mnist/raw/train-images-idx3-ubyte.gz
+  mnist_train_labels: ../phase1/data/mnist/raw/train-labels-idx1-ubyte.gz
+
+source_seeds: [4601, 4602, 4603]
+pilot_seed: 48600
+
+data_policy:
+  official_test_allowed: false
+  validation_allowed: false
+  controller_selection_source: phase485_frozen_evaluation_as_development
+  evaluation_splits: [train, development, T_META, TRAIN_RESERVED]
+  fresh_zero_shot_family: mnist_holdout
+
+families:
+  fashion_evo: {source: fashion, partition: EVO, input_features: 784, classes: 10, task_groups: 5}
+  fashion_meta: {source: fashion, partition: META, input_features: 784, classes: 10, task_groups: 5}
+  text20: {source: multidomain, partition: DEVELOPMENT, input_features: 4096, classes: 20, task_groups: 4}
+  har: {source: multidomain, partition: DEVELOPMENT, input_features: 1152, classes: 6, task_groups: 3}
+  k49lt: {source: multidomain, partition: DEVELOPMENT, input_features: 784, classes: 49, task_groups: 7}
+  cifar100: {source: multidomain, partition: DEVELOPMENT, input_features: 3072, classes: 100, task_groups: 5}
+  kmnist_holdout: {source: kmnist_train_reserved, partition: HELDOUT, input_features: 784, classes: 10, task_groups: 5}
+  mnist_holdout: {source: mnist_train_reserved, partition: HELDOUT, input_features: 784, classes: 10, task_groups: 5}
+
+model:
+  architecture: DynamicMLP
+  initial_width: 128
+
+training:
+  steps_per_task: 120
+  batch_size: 256
+  diagnostic_interval: 30
+  probe_size: 384
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  gradient_clip_norm: 5.0
+  replay_capacity: 500
+  replay_add_interval: 5
+  replay_add_count: 24
+  time_scale: 0.25
+
+structure:
+  actions: [NOOP, WIDEN, ADD_BLOCK, PRUNE]
+  hard_parameter_cap: 1500000
+  maximum_prune_damage: 0.01
+  function_tolerance: 0.00001
+  maximum_actions_per_life: 3
+  structural_cooldown: 60
+  widen_units: 64
+  widen_before_add_block: 1
+  minimum_prune_age: 60
+
+reward:
+  estimator: sequential_one_step_constrained_return
+  opportunity_weight: 1.0
+  retention_weight: 0.55
+  adaptation_weight: 0.20
+  retention_downside_weight: 1.25
+  structural_burden_weight: 2.25
+  damage_weight: 3.00
+  invalid_penalty: 1.0
+
+rl:
+  algorithm: selective_replay_genome_conditioned_fqi
+  seed: 48601
+  discount: 0.90
+  iterations: 8
+  n_estimators: 160
+  fit_jobs: 8
+  max_depth: 10
+  min_samples_leaf: 5
+  max_features: 0.85
+  bootstrap: true
+  maximum_importance_weight: 10.0
+  target_uncertainty_beta: 0.10
+  target_clip: 3.0
+  selection_uncertainty_beta: 0.12
+  margin: 0.12
+  teacher_override_tolerance: 0.10
+  teacher_uncertainty_beta: 0.20
+  teacher_margin: 0.001
+  teacher_minimum_samples_per_action: 60
+  teacher_support_tolerance_fraction: 0.10
+  family_balance_power: 0.50
+  online_weight: 1.25
+  reward_scale_quantile: 0.90
+  reward_scale_floor: 0.05
+  support_quantile_low: 0.005
+  support_quantile_high: 0.995
+  minimum_prune_safe_probability_lcb: 0.80
+  maximum_growth_actions_by_family:
+    fashion_evo: 2
+    fashion_meta: 2
+    text20: 1
+    har: 1
+    k49lt: 0
+    cifar100: 0
+    kmnist_holdout: 2
+    mnist_holdout: 2
+  maximum_compute_pressure_by_family:
+    fashion_evo: 0.24
+    fashion_meta: 0.24
+    text20: 0.34
+    har: 0.22
+    k49lt: 0.20
+    cifar100: 0.32
+    kmnist_holdout: 0.24
+    mnist_holdout: 0.24
+
+selective_replay:
+  source: ../phase4_85/artifacts/curriculum/transitions.jsonl
+  inherited_origin: P48_FROZEN_INHERITED
+  accepted_online_families: [fashion_evo]
+  rejected_online_families: [text20, har, k49lt, cifar100]
+  minimum_total_transitions: 1800
+  minimum_action_counts: {NOOP: 500, WIDEN: 80, ADD_BLOCK: 40, PRUNE: 300}
+
+controller_genome:
+  development_source: ../phase4_85/artifacts/canonical/lives.jsonl
+  baseline_candidate: P475
+  candidates_g20:
+    P485_FINAL: RESIDUAL85_G20
+    P485_OFFLINE: RESIDUAL85_OFFLINE_G20
+    P48: RL48_G20
+    P475: LEARNED475_G20
+  candidates_neutral:
+    P485_FINAL: RESIDUAL85_NEUTRAL
+    P475: LEARNED475_NEUTRAL
+  dual_parameter_steps_weight: 0.020
+  uncertainty_beta: 0.25
+  minimum_risk_adjusted_gain: 0.00010
+  descriptor_temperature: 0.35
+  minimum_transfer_effective_families: 1.5
+  unknown_family_fallback: P475
+
+evaluation:
+  families: [fashion_meta, text20, har, k49lt, cifar100, kmnist_holdout, mnist_holdout]
+  phase475_budget_aliases: {kmnist_holdout: fashion_meta, mnist_holdout: fashion_meta}
+  seeds: [486101, 486102, 486103, 486104, 486105, 486106, 486107, 486108, 486109, 486110, 486111, 486112]
+  conditions:
+    - PORTFOLIO86_G20
+    - PORTFOLIO86_NEUTRAL
+    - SELECTIVE86_G20
+    - P485_FINAL_G20
+    - P485_OFFLINE_G20
+    - RL48_G20
+    - P475_G20
+    - P475_NEUTRAL
+    - HEURISTIC_G20_DEV
+    - NO_GROWTH_G20_LEARN
+    - STATIC86_MATCHED
+  controller_updates: false
+  common_random_numbers: true
+  bootstrap_resamples: 10000
+
+pruning_probe:
+  seeds: [486201, 486202, 486203, 486204, 486205, 486206, 486207, 486208, 486209, 486210, 486211, 486212]
+  widths: [128, 512]
+
+fitness_budget:
+  vram_bytes: 25769803776
+  gpu_seconds_per_life: 45.0
+  flops_reference: 180000000000
+
+runtime:
+  requested_device: cuda
+  deterministic: true
+  workers: 8
+  cpu_threads_per_worker: 1
+  minimum_free_vram_bytes: 12884901888
+
+gate:
+  require_integrity: true
+  minimum_macro_vs_p475_g20: 0.0
+  minimum_domains_vs_p475_g20: 4
+  minimum_macro_vs_p485_final_g20: 0.0
+  minimum_fashion_vs_p475_g20: -0.002
+  minimum_text_vs_p475_g20: -0.002
+  minimum_domains_genome_synergy: 4
+  maximum_parameter_steps_ratio_vs_heuristic: 1.00
+  kmnist_no_growth_noninferiority: -0.01
+  mnist_no_growth_noninferiority: -0.01
+  minimum_selective_domains_vs_p485: 3
+  minimum_dormant_prune_rate: 0.70
+  maximum_active_false_positive_rate: 0.10
+  maximum_accepted_prune_damage: 0.01
+  maximum_policy_ood_rate: 0.05

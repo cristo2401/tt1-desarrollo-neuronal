@@ -1,0 +1,9 @@
+# Intervenciones retrospectivas sobre la decisión estructural
+
+Para interpretar los conteos de crecimiento y poda se cambian decisiones individuales en los checkpoints externos de la política dinámica aprendida. Este análisis secundario se formuló después del desenlace principal y del diagnóstico de transferencia. Se utiliza el panel independiente `diag_test` para puntuar. Los datos de puntuación nunca intervienen en la elección alternativa ni en las decisiones siguientes.
+
+- Para cada construcción elegida que ya tenía alguna rama disponible, se obliga a escoger entre las acciones legales de reutilización o reactivación. Se toma la de mayor valoración del controlador congelado sobre el menú original, con su soporte público habitual. Se excluye la primera construcción obligada.
+- Para cada poda directa se cambia únicamente el destino de la misma víctima a archivo. Se conservan la activación y el límite. Aparcar puede desplazar una rama previa del archivo. La jubilación irreversible del segmento anterior se incluye en ese caso.
+- Para cada retirada voluntaria al reutilizar una rama, se sigue utilizando la misma rama y se deja residente la otra.
+
+Una bifurcación cambia una sola orden y continúa con la misma política congelada sobre todos los encuentros restantes, los mismos ejemplos y el mismo replay. Se mide el resultado de la acción original menos el de la alternativa para transferencia inmediata al encuentro, adquisición, conservación de lo anterior tras ese encuentro y retención final de los cinco contextos anteriores al último. Se registran por separado los costes de residencia y almacenamiento desde la decisión hasta el final. Los promedios y los intervalos descriptivos se agrupan por linaje que efectivamente eligió esa acción. Una trayectoria puede contribuir a varias bifurcaciones. La suma de sus efectos locales no estima el rendimiento de una política global.

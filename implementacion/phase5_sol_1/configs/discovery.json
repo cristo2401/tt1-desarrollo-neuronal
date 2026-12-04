@@ -1,0 +1,168 @@
+{
+  "schema_version": "phase5-sol1-research-program-v2",
+  "status": "LOCKED_COMPONENT_PROTOCOLS_BEFORE_MULTI_SEED_EXECUTION",
+  "results_observed": true,
+  "observed_results_scope": "ONE_EXCLUDED_TECHNICAL_MEMORY_SEED_AND_HISTORICAL_PHASES_ONLY",
+  "evidence_class": "RETROSPECTIVE_CONTAMINATED_DISCOVERY",
+  "phase": "5-SOL.1",
+  "objective": "Learn which typed skills, regulatory programs and slow policies a genome should express in a fresh phenotype while preserving retention and bounded resources",
+  "canonical_abi": {
+    "tokens": 8,
+    "dimension": 48,
+    "set_coordinates": "ALL_ZERO",
+    "sequence_attention": "CAUSAL",
+    "grid_shape": [2, 4],
+    "shape_preserving": true
+  },
+  "resident_skills": [
+    "IDENTITY",
+    "BOTTLENECK_RESIDUAL",
+    "CAUSAL_CONV1D",
+    "GRID_CONV2D",
+    "GLOBAL_ATTENTION",
+    "CAUSAL_ATTENTION",
+    "GATED_MEMORY"
+  ],
+  "lineage": {
+    "schema": "phase5-sol1-lineage-v3",
+    "historical_donors": [9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008],
+    "historical_unit_of_analysis": "DONOR",
+    "heritable_treatments": [
+      "SENSOR_PACKAGE",
+      "STRUCTURAL_DNA",
+      "REGULATORY_DNA",
+      "SKILL_WEIGHTS",
+      "GENES_AND_REGULATION",
+      "SLOW_PROTOTYPES",
+      "BANDIT_OR_CQL_POLICY_WHEN_ASSIGNED",
+      "PPO_POLICY_SUPPORT_OOD_DUALS_AND_HYPERPARAMETERS_WHEN_ASSIGNED"
+    ],
+    "never_heritable": [
+      "PHENOTYPE_ADAPTERS",
+      "PHENOTYPE_HEADS",
+      "PHENOTYPE_OPTIMIZER",
+      "PPO_OPTIMIZER",
+      "REPLAY_UNLESS_EXPLICIT_FACTORIAL_TREATMENT",
+      "EPISODIC_MEMORY",
+      "RECURRENT_HIDDEN_STATE",
+      "TASK_FAMILY_DATASET_PROGRAM_SAMPLE_OR_TARGET_IDS"
+    ]
+  },
+  "developmental_control": {
+    "short_horizon": "PAIRED_CAUSAL_CONTEXTUAL_BANDIT",
+    "offline_lifecycle": "DISCRETE_CONSERVATIVE_Q_LEARNING_ON_FACTUAL_TRANSITIONS",
+    "multi_life": "MASKED_RECURRENT_PPO_WITH_SEPARATE_LAGRANGIAN_CONSTRAINTS",
+    "environment_control": "FRESH_DQN_SELECTS_ENVIRONMENT_ACTIONS_PPO_ONLY_EDITS_STRUCTURE",
+    "noop_always_valid": true,
+    "ood_or_low_support_fallback": "NOOP",
+    "observation_contains_task_identity": false,
+    "calendar_feature": "CONSTANT_ZERO_DISABLED",
+    "lifecycle_actions": [
+      "NOOP",
+      "REUSE",
+      "EXPRESS",
+      "MATURE",
+      "PROTECT",
+      "DORMANT",
+      "PRUNE",
+      "ROLLBACK"
+    ]
+  },
+  "regulatory_evolution": {
+    "supernet_shape_changes_during_run": false,
+    "mutation_language": [
+      "ENABLE_SKILL",
+      "DISABLE_SKILL",
+      "REORDER_COMPATIBLE_SKILLS",
+      "CHANGE_ACTIVE_CAPACITY"
+    ],
+    "evaluation": "PAIRED_PARENT_VS_CANDIDATE_FROM_IDENTICAL_CHECKPOINT_RNG_STREAM_AND_FRESH_BODY",
+    "commit": "TRANSACTIONAL_WITH_CONSTRAINTS_AND_EXACT_ROLLBACK",
+    "archive": "CONTEXT_STRATIFIED_PARETO"
+  },
+  "experimental_blocks": {
+    "capability_pilot": {
+      "config": "configs/capability_expected_design_v1.json",
+      "status": "NOT_RUN",
+      "purpose": "typed capability and inheritance decomposition"
+    },
+    "cross_call_memory_replication": {
+      "config": "configs/memory_replication_v1.json",
+      "status": "LOCKED_NOT_RUN",
+      "excluded_technical_seed": 59203
+    },
+    "regulatory_evolution_replication": {
+      "config": "configs/evolution_replication_v1.json",
+      "status": "LOCKED_NOT_RUN"
+    },
+    "six_family_lifetimes": {
+      "config": "configs/ecology_lifetimes_replication_v1.json",
+      "status": "LOCKED_NOT_RUN"
+    },
+    "real_online_rl": {
+      "config": "configs/rl_ecology_replication_v1.json",
+      "status": "LOCKED_NOT_RUN"
+    },
+    "resource_matched_primitive_test": {
+      "config": "configs/resource_capability_replication_v1.json",
+      "status": "LOCKED_NOT_RUN",
+      "conditions": [
+        "TARGET",
+        "NO_PRIMITIVES_RESOURCE_SHAM",
+        "STATIC_PARAMETER_MATCHED",
+        "STATIC_TRAIN_MAC_MATCHED"
+      ]
+    }
+  },
+  "ecology": {
+    "families": ["TEXT20", "HAR", "K49LT", "CIFAR100", "CARTPOLE", "ACROBOT"],
+    "family_order": "WILLIAMS_COUNTERBALANCED_WITH_CALENDAR_FEATURE_DISABLED",
+    "passes": ["ACQUISITION", "FROZEN_INFERENCE", "FRESH_BODY_RECOVERY"],
+    "fresh_each_life": ["INTERFACE", "HEAD", "BODY", "PHENOTYPE_OPTIMIZER", "EPISODIC_MEMORY"],
+    "real_rl_environments": ["CARTPOLE", "ACROBOT"]
+  },
+  "mechanistic_capabilities": [
+    "VALUE_CONSERVATION",
+    "LOCAL_CAUSAL_1D",
+    "LOCAL_GRID_2D",
+    "DISTANT_BINDING",
+    "CROSS_CALL_EPISODIC_MEMORY",
+    "DEEP_RESIDUAL_COMPOSITION",
+    "SCALE_SHIFT",
+    "MIXED_ROUTING"
+  ],
+  "resource_policy": {
+    "campaign_device": "cuda",
+    "maximum_parallel_jobs_after_profile": 12,
+    "report_resident_and_active_parameters": true,
+    "report_training_mac_proxy_and_environment_interactions": true,
+    "charge_search_probes_and_controller_updates": true,
+    "no_primitives_sham_available": true,
+    "static_parameter_match_tolerance": 0.01,
+    "static_training_mac_match_tolerance": 0.05,
+    "unmatched_runs_support_equal_compute_claims": false
+  },
+  "historical_comparators": {
+    "catalog": "configs/historical_evidence_manifest.json",
+    "phase5_and_phase585_and_phase586": "STRUCTURED_CONTEXT_ONLY_UNLESS_RERUN",
+    "phase589_original": "EXTERNAL_PROCESS_BASELINE_NOT_EQUIVALENT_TO_SENSOR_BRIDGE",
+    "sol_v12": "DIRECT_HISTORICAL_DISCOVERY_ENDPOINTS_ONLY"
+  },
+  "data_policy": {
+    "legacy_train_and_internal_development_only": true,
+    "legacy_validation_allowed": false,
+    "legacy_test_allowed": false,
+    "external_suite_status": "SEALED_NOT_ACCESSED",
+    "download_authorized": false
+  },
+  "analysis_policy": {
+    "missing_values_imputed": false,
+    "minimum_pairs_for_non_underpowered_label": 6,
+    "paired_or_hierarchical_bootstrap": true,
+    "individual_seed_values_reported": true,
+    "families_macro_weighted_equally": true,
+    "technical_seed_reused_for_replication_inference": false
+  },
+  "confirmatory_claims_allowed": false,
+  "superiority_claims_allowed_before_external_freeze": false
+}

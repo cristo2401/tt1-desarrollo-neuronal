@@ -1,0 +1,22 @@
+% Transcripción de phase3_5/docs/TRAINING_REPORT.md, sección "Confirmación única en test".
+% Valores porcentuales; IC95% de la media por condición sobre cinco semillas.
+% Los intervalos de diferencias pareadas se reportan en el texto, no se deducen de estas filas.
+\begin{table}[htbp]
+  \centering
+  \caption{Precisión en el test oficial de CIFAR-10; media de cinco semillas.}
+  \label{tab:cifar10}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Yrr@{}}
+    \toprule
+    \textbf{Condición} & \textbf{Precisión (\%)} & \textbf{IC 95\,\% (\%)} \\
+    \midrule
+    Adaptativo & 49,62 & [49,14; 50,10] \\
+    Estático pequeño & 43,42 & [42,64; 44,20] \\
+    Estático con tamaño final & 52,06 & [51,83; 52,29] \\
+    Estático con cómputo comparable & 49,21 & [48,17; 50,25] \\
+    Misma trayectoria, otro calendario & 48,31 & [47,80; 48,81] \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Informe de Phase 3.5~\citep{tt1phase35}; intervalos t de Student.
+  Las condiciones difieren en recursos según el control que representan.}
+\end{table}

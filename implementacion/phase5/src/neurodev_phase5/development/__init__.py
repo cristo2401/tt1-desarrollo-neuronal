@@ -1,0 +1,1 @@
+"""Desarrollo estructural heterogéneo lento."""

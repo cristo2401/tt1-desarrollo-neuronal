@@ -1,0 +1,13 @@
+execution: {device: cpu, training_enabled: false}
+factorial:
+  - {id: DEV0_LEARN0, adaptive_development: false, adaptive_learning: false}
+  - {id: DEV0_LEARN1, adaptive_development: false, adaptive_learning: true}
+  - {id: DEV1_LEARN0, adaptive_development: true, adaptive_learning: false}
+  - {id: DEV1_LEARN1, adaptive_development: true, adaptive_learning: true}
+conditions:
+  - {id: STATIC_IDENTITY, development: static, regulator: identity}
+  - {id: DYNAMIC_SCHEDULED, development: phase2_schedule, regulator: identity}
+  - {id: DYNAMIC_REACTIVE_RAW, development: reactive_without_homeostasis, regulator: identity}
+  - {id: HOMEOSTATIC_DEV, development: homeostatic, regulator: identity}
+  - {id: STATIC_REGULATED, development: static, regulator: adaptive_rules}
+  - {id: FULL_ORGANISM_P3, development: homeostatic, regulator: adaptive_rules}

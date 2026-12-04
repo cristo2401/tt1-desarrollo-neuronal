@@ -1,0 +1,26 @@
+{
+  "schema": "phase5.85-consolidation-preregistration-v1",
+  "status": "PREREGISTERED_NOT_RUN",
+  "parent": "P58_VALIDATED_NEURAL_GENOME",
+  "question": "can a consolidation mechanism outperform dual genetic training under high interference and limited replay?",
+  "source_checkpoints": "Phase 5.8 SELECTED_CONSOLIDATED seeds 8501-8512",
+  "conditions": ["DUAL", "DIAGONAL_FISHER", "SLOT_FISHER", "SYNAPTIC_INTELLIGENCE", "EMA_SLOW", "HOMEOSTATIC_SLOT"],
+  "stress": {
+    "seeds": [8601, 8602, 8603, 8604, 8605, 8606, 8607, 8608, 8609, 8610, 8611, 8612],
+    "tasks": 18,
+    "steps_per_task": 32,
+    "replay_batch_size": 16,
+    "training_partition": "T_META_P5",
+    "evaluation_partition": "T_TEST_P5",
+    "official_external_tests": "SEALED"
+  },
+  "primary": {
+    "acquisition_noninferiority_margin": -0.01,
+    "superiority": "winner - DUAL frozen retention lower paired 95% CI > 0",
+    "causal_memory": "winner body-fixed inherited genome - reset genome lower paired 95% CI > 0",
+    "selection": "highest median retention + 0.25 causal gap - 0.20 forgetting among acquisition-eligible conditions"
+  },
+  "fallback": "if no strategy is superior, freeze DUAL as sufficient and do not add consolidation complexity",
+  "controller_updates": 0
+}
+

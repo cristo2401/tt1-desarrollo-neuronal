@@ -1,0 +1,5 @@
+# Comprobación secundaria del peso asignado a cada sensor
+
+Se registra esta prueba durante el ajuste, antes de consultar el desenlace principal. Se ejecutará después del sello principal sobre los 24 receptores nuevos, con 512 pares independientes por receptor en la doble novedad, demora 2. Se mantiene el organismo de entrada compartida y cabeza nativa.
+
+Se contrasta su predicción intacta con imponer peso uniforme sólo en la primera llamada (escritura). Se repite con una segunda señal en un sensor distinto y también reservado. El distractor ocupa las ocho posiciones con un valor constante de signo aleatorio, independiente de la etiqueta y compartido por ambos gemelos. Tiene la misma energía L2 añadida que la señal espacial equilibrada, que sólo ocupa seis posiciones. Las llamadas de distracción y consulta permanecen idénticas a las del panel de referencia. La geometría permite distinguir las dos fuentes. Se informa qué peso reciben el sensor objetivo y el distractor, la exactitud, y la diferencia pareada. Es una intervención externa limitada a esta familia sintética.

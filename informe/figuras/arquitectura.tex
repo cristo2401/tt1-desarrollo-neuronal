@@ -1,0 +1,27 @@
+% Núcleo de fases 3--4. La biblioteca y el organismo multirred se describen aparte.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    box/.style={draw=Acento,fill=Suave,rounded corners=2pt,align=center,
+      text width=4.2cm,minimum height=0.72cm,font=\footnotesize,inner sep=4pt},
+    flow/.style={-{Stealth[length=2mm]},thick,draw=Acento}]
+    \node[box] (genotipo) at (0,0) {Genotipo $g$\\Reglas heredables};
+    \node[box] (regulador) at (4.9,0.65) {Regulador de aprendizaje\\Tasa, replay y ponderación};
+    \node[box] (desarrollo) at (4.9,-0.65) {Controlador de desarrollo\\Crecer, activar y podar};
+    \node[box] (organismo) at (9.8,0) {Organismo $W_t,A_t,M_t$\\Pesos, estructura y memoria};
+    \node[box] (historial) at (9.8,-2.0) {Memoria e historial\\Métricas y recursos};
+    \node[box] (fitness) at (4.9,-2.0) {Fitness de vida\\Adaptación y retención\\Desempeño y costo};
+    \node[box] (evolucion) at (0,-2.0) {Evolución poblacional\\Selección y mutación\\Migración entre islas};
+    \draw[flow] (genotipo.east) -- (2.45,0) |- (regulador.west);
+    \draw[flow] (genotipo.east) -- (2.45,0) |- (desarrollo.west);
+    \draw[flow] (regulador.east) -- (7.35,0.65) |- (organismo.west);
+    \draw[flow] (desarrollo.east) -- (7.35,-0.65) |- (organismo.west);
+    \draw[flow] (organismo.south) -- (historial.north);
+    \draw[flow] (historial.west) -- (fitness.east);
+    \draw[flow] (fitness.west) -- (evolucion.east);
+    \draw[flow] (evolucion.north) -- (genotipo.south);
+  \end{tikzpicture}
+  \caption{Ciclo del núcleo individual. El retorno evolutivo transmite genotipo
+  y linaje; los pesos y la memoria de cada vida se reinicializan al nacer.}
+  \label{fig:arquitectura}
+\end{figure}

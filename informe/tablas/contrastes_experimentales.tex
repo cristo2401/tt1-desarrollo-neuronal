@@ -1,0 +1,27 @@
+% Contrastes dentro de cada campaña. Fuentes y claves JSON en EVIDENCIA.md.
+% pp = 100*(diferencia en precisión); AUC conserva la escala original [0,1].
+\begin{table}[htbp]
+  \centering
+  \caption{Contrastes seleccionados: efecto, incertidumbre y alcance de evaluación.}
+  \label{tab:contrastes}
+  \small
+  \renewcommand{\arraystretch}{1.08}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{5.8cm}>{\raggedright\arraybackslash}p{4.7cm}Y@{}}
+    \toprule
+    \textbf{Ensayo: tratamiento menos control} & \textbf{Diferencia [IC 95\,\%]} & \textbf{Réplicas y evaluación} \\
+    \midrule
+    F3: activar regulación/replay & $+58{,}97\pp\ [57{,}92;60{,}01]$ & 5 semillas; validación Fashion-MNIST \\
+    F3.5: adaptativo menos estático de cómputo comparable, CIFAR-10 & $+0{,}41\pp\ [-0{,}71;1{,}54]$ & 5 semillas; test oficial \\
+    F3.5: mismo contraste, CIFAR-100 & $+3{,}93\pp\ [3{,}20;4{,}67]$ & 5 semillas; test oficial \\
+    F3.5: mismo contraste, K49-LT & $+4{,}67\pp\ [3{,}57;5{,}77]$ & 5 semillas; test oficial \\
+    F5.8: heredar menos reiniciar genoma en cuerpo nuevo & $+0{,}1774\ [0{,}1668;0{,}1884]$ AUC & 12 vidas pareadas; tareas sintéticas \\
+    F5.89: heredar menos reiniciar sensores & $+0{,}0220\ [0{,}0086;0{,}0366]$ AUC & 8 pares; seis familias, sin test oficial \\
+    SOL.1: heredar menos reiniciar genoma; tarea episódica & $+0{,}1517\ [0{,}0968;0{,}2090]$ AUC & 12 semillas; exploratorio \\
+    ADN: RL menos supervisado con iguales experiencias & $-0{,}418\pp\ [-0{,}849;0{,}015]$ & 24 padres finales; seis tareas procedurales \\
+    GALAXY.4.5: refinar menos dos propuestas independientes & $+0{,}155\pp\ [-0{,}329;0{,}643]$ & 48 padres finales; seis tareas procedurales \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Informes y análisis cerrados~\citep{tt1fases123,tt1phase35,tt1multidominio,tt1extensiones,tt1phase589,tt1sol1,tt1adnpiloto,tt1galaxy45}.
+  pp: puntos porcentuales. IC t pareados en F3/F3.5; bootstrap en las demás filas.
+  Un IC que incluye cero no acredita equivalencia.}
+\end{table}

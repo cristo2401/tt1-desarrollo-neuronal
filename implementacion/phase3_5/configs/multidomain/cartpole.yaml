@@ -1,0 +1,59 @@
+schema_version: 3.5.1
+experiment_id: P35-MD-CARTPOLE
+suite: RL_CAPACITY
+scenario: cartpole
+condition: ADAPTIVE
+runtime: {training_enabled: true, device: cuda, deterministic: true, seed: 4001}
+environment: {id: CartPole-v1}
+model:
+  input_features: 4
+  classes: 2
+  initial_width: 4
+  width_ladder: [4, 8, 16, 32, 64, 128, 256]
+  maximum_residual_blocks: 1
+  hard_parameter_cap: 1000000
+  shadow_absolute_tolerance: 0.0002
+  shadow_relative_tolerance: 0.00002
+  shadow_max_loss_shock: 0.000001
+optimizer: {learning_rate: 0.001, weight_decay: 0.00001, gradient_clip_norm: 10.0}
+training:
+  batch_size: 128
+  steps: 40000
+  replay_capacity: 50000
+  replay_warmup: 1000
+  gamma: 0.99
+  target_sync_interval: 500
+  diagnostic_interval: 500
+  report_interval: 4000
+  console_interval: 4000
+exploration: {initial_epsilon: 1.0, final_epsilon: 0.05, decay_steps: 30000}
+evaluation:
+  development_seed_base: 510000
+  development_episodes: 5
+  validation_seed_base: 520000
+  validation_episodes: 10
+  sealed_test_seed_base: 530000
+  sealed_test_episodes: 100
+  representation_probe_size: 256
+  score_min_return: 0.0
+  score_max_return: 500.0
+  success_return: 475.0
+controller:
+  warmup_steps: 1000
+  cooldown_steps: 1000
+  persistence_windows: 2
+  plateau_window: 3
+  plateau_relative_improvement: 0.01
+  underfit_target_accuracy: 0.90
+  maximum_generalization_gap: 0.40
+  minimum_rank_fraction: 0.10
+  growth_pressure_threshold: 0.56
+  minimum_post_growth_relative_gain: 0.005
+matching: {yoked_minimum_gap_steps: 1000, compute_relative_tolerance: 0.005, yoked_search_samples: 100000}
+resources:
+  normal_soft_limit_gib: 8.0
+  high_headroom_limit_gib: 16.0
+  stress_limit_gib: 22.0
+  emergency_stop_gib: 24.0
+  minimum_free_reserve_gib: 8.0
+logging: {runs_dir: runs_multidomain, artifacts_dir: artifacts/multidomain}

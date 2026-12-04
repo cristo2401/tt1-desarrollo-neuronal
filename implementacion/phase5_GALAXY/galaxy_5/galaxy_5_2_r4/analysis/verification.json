@@ -1,0 +1,21 @@
+{
+  "files": {
+    "artifacts": 195,
+    "write_artifacts": 99
+  },
+  "grid_panel_hashes": 288,
+  "retention": {
+    "installed": 10,
+    "all_twins_distinct_at_write": 10,
+    "all_twins_equal_after_distractor": 5,
+    "all_twins_distinct_after_distractor": 5
+  },
+  "bank_admissions": {
+    "aligned/mean": 19,
+    "aligned/spatial": 19,
+    "natural/mean": 9,
+    "natural/spatial": 10,
+    "orthogonal/mean": 7,
+    "orthogonal/spatial": 8
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "phase5.88-modal-sensory-preregistration-v1",
+  "status": "PREREGISTERED_NOT_RUN",
+  "parent": "P587_INTERFACE_OR_COMPARTMENT_ITERATION_REQUIRED",
+  "diagnosis": "fixed random coordinates were stable but discarded modality structure; compartments were not superior",
+  "intervention": {
+    "text": "heritable linear sensory projection to 8x16 tokens",
+    "temporal": "heritable Conv1d HAR organ",
+    "vision": "shared heritable Conv2d organ for K49 then CIFAR-100",
+    "rl": "shared heritable padded MLP organ for CartPole then Acrobot",
+    "central_substrate": "frozen inherited attention-residual encoder",
+    "output_heads": "phenotypic and always reset in causal recovery"
+  },
+  "seeds": [8901, 8902, 8903, 8904, 8905, 8906, 8907, 8908],
+  "conditions": [
+    "MODULAR_SENSORY_STABLE",
+    "MODULAR_SENSORY_COMPARTMENTAL",
+    "MODULAR_SENSORY_RESET_CORE",
+    "GENERIC_LINEAR_STABLE",
+    "MODULAR_SENSORY_FROZEN",
+    "CAPACITY_MATCHED_PHENOTYPE"
+  ],
+  "schedule": "identical datasets, partitions, steps, batches, RL seeds and metrics to Phase 5.86",
+  "primary_hypotheses": {
+    "H1_modal_adaptation": "MODULAR_SENSORY_STABLE - GENERIC_LINEAR_STABLE held-out AUC lower paired 95% CI > 0 and positive in >=3/4 target families",
+    "H2_source_retention": "MODULAR_SENSORY_STABLE - GENERIC_LINEAR_STABLE source frozen retention lower paired 95% CI > -0.02",
+    "H3_sensory_recovery": "fresh-body inherited - reset sensory organs, stable core matched, mean recovery AUC lower paired 95% CI > 0 and positive in >=4/6 families",
+    "H4_inherited_core": "MODULAR_SENSORY_STABLE - MODULAR_SENSORY_RESET_CORE held-out AUC lower paired 95% CI > 0",
+    "H5_capacity": "MODULAR_SENSORY_STABLE - CAPACITY_MATCHED_PHENOTYPE held-out AUC reported with paired CI",
+    "H6_compartments": "compartmental - stable sensory genome reported; compartments selected only if retention-noninferior and adaptation lower CI > 0"
+  },
+  "decision": {
+    "complete_phase5": "H1, H2 and H3 pass; H4-H6 characterize mechanism without overriding causal cross-family evidence",
+    "otherwise": "one final 5.89 calibration may adjust genetic plasticity or inheritance boundary, never outcomes or datasets"
+  },
+  "official_external_tests": "SEALED",
+  "controller_updates": 0
+}
+

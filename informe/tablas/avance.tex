@@ -1,0 +1,34 @@
+% Resumen auxiliar para una versión ampliada. El parcial usa las nueve etapas
+% de secciones/implementacion/02_hoja_ruta.tex en lugar de duplicar esta tabla.
+\begin{table}[htbp]
+  \centering
+  \caption{Componentes implementados y límites de la evidencia al 23 de octubre.}
+  \label{tab:avance}
+  \small
+  \renewcommand{\arraystretch}{1.08}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.7cm}YY@{}}
+    \toprule
+    \textbf{Componente} & \textbf{Avance disponible} & \textbf{Pendiente o límite} \\
+    \midrule
+    Fase 1: fundación & Datos, estáticos, semillas, métricas y checkpoints. Aprobada.
+      & Control secuencial sin memoria: olvido severo. \\
+    Fase 2: motor & Ensanchamiento, bloques, poda y rollback. G1 aprobado.
+      & Seguridad técnica no acredita ventaja frente al estático. \\
+    Fases 3 y 3.x & Regulación, replay y desarrollo; G2 aprobado. Campañas de crecimiento y transferencia.
+      & Efectos dependientes de tarea y control; no ventaja universal. \\
+    Fase 4 y 4.x: evolución & Genotipo tipado, mutación, islas, linajes y control aprendido; campañas ejecutadas.
+      & G3 no aprobado; ventaja sobre búsqueda aleatoria no robusta. \\
+    \textbf{Fase 5 ampliada} & Anatomías heterogéneas, routing, memoria, transferencia y construcción estructural.
+      & Integración y validación conjunta todavía abiertas. \\
+    \quad Subfases 5.x & Campañas de genoma neural y memoria sensorial.
+      & Cierres locales; no equivalen a cerrar la fase 5 ampliada. \\
+    \quad SOL / SOL.1 & Descubrimiento, atención, memoria y campañas exploratorias ejecutadas.
+      & SOL y SOL.1 no confirmatorios; regulador general no superior. \\
+    \quad GALAXY & Fábrica y selección evaluadas hasta 4.6-R3; desarrollo continuo 5.0 y control de plasticidad 5.1.
+      & Ventaja sobre aislamiento no robusta; memoria y generalización abiertas. \\
+    Continuación del programa & Mentores, regeneración, multicerebro, coevolución y organización social planificados.
+      & Equipos, clanes, crédito multinivel, integración y validación final. \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Estados de las fases y programa general~\citep{tt1fases123,tt1phase35,tt1phase4,tt1extensiones,tt1galaxyarquitectura,tt1galaxy4r1,tt1adnpiloto,tt1programaintegral}. SOL y GALAXY son subfases de la fase 5 ampliada.}
+\end{table}

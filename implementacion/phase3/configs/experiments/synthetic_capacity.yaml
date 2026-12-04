@@ -1,0 +1,6 @@
+experiment_id: P3-EXP-03
+suite: SyntheticCapacitySuite
+sequence: [SIMPLE_LINEAR, XOR, SPIRAL, NOISY_SHIFT, RETURN_TO_SIMPLE]
+systems: [DYNAMIC_REACTIVE_RAW, HOMEOSTATIC_DEV, DYNAMIC_SCHEDULED]
+execution: {device: cpu, training_enabled: false}
+status: CONFIGURED_NOT_EXECUTED

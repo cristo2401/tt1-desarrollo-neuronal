@@ -1,0 +1,29 @@
+{
+  "schema_version": "3.65.0",
+  "sequence": ["text20", "har", "k49lt", "cifar100"],
+  "manifests": {
+    "text20": "../phase3_5/data_multidomain/text20/manifest.json",
+    "har": "../phase3_5/data_multidomain/har/manifest.json",
+    "k49lt": "../phase3_5/data_multidomain/k49lt/manifest.json",
+    "cifar100": "../phase3_5/data_multidomain/cifar100/manifest.json"
+  },
+  "latent_width": 64,
+  "branch_widths": [32, 64, 128, 256],
+  "hard_parameter_cap": 1500000,
+  "steps": {"text20": 1000, "har": 700, "k49lt": 700, "cifar100": 800},
+  "targets": {"text20": 0.84, "har": 0.95, "k49lt": 0.35, "cifar100": 0.25},
+  "batch_size": 256,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "diagnostic_interval": 100,
+  "report_interval": 200,
+  "warmup_steps": 200,
+  "cooldown_steps": 200,
+  "persistence_windows": 2,
+  "plateau_window": 3,
+  "plateau_relative_improvement": 0.006,
+  "retention_loss_trigger": 0.10,
+  "maximum_prune_damage": 0.01,
+  "relearning_max_steps": 600,
+  "relearning_interval": 50
+}

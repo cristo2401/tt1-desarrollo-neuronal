@@ -1,0 +1,12 @@
+experiments:
+  - {id: P5-EXP-01, name: typed-dag, status: read-only-ready}
+  - {id: P5-EXP-02, name: safe-branch-insertion, status: read-only-ready}
+  - {id: P5-EXP-03, name: synthetic-routing, status: training-pending}
+  - {id: P5-EXP-04, name: real-conditional-compute, status: read-only-mechanics-ready}
+  - {id: P5-EXP-05, name: history-and-anatomy, status: proxy-ready-scientific-pending}
+  - {id: P5-EXP-06, name: reinitialized-anatomy, status: training-pending}
+  - {id: P5-EXP-07, name: causal-specialization, status: intervention-ready}
+  - {id: P5-EXP-08, name: continual-cifar, status: training-pending}
+  - {id: P5-EXP-09, name: modular-gene-evolution, status: training-pending}
+  - {id: P5-EXP-10, name: routing-generalization, status: training-pending}
+execution: {training_enabled: false, device: cpu}

@@ -1,0 +1,28 @@
+\Needspace{6\baselineskip}
+\section{Riesgos y ajustes al plan}
+\label{sec:riesgos}
+
+Algunos mecanismos pueden fallar o funcionar sólo en ciertos escenarios.
+Se documentarán resultados positivos, negativos e inconclusos.
+
+\textbf{Beneficio y generalización.} Si evolución, atención o RL no superan
+controles comparables, se mantendrá la alternativa sencilla. Las mejoras locales
+se limitarán a los dominios probados. Agotado el presupuesto prefijado, se cerrará
+la variante; nuevas hipótesis requerirán evaluación independiente,
+sin reajustar criterios ni interpretar incertidumbre como equivalencia.
+
+\textbf{Olvido y transferencia.} Mejorar B puede deteriorar A; congelar todo puede
+impedir aprender. Se medirán ambas tareas y contrastarán replay, aislamiento y
+congelación selectiva. La herencia perjudicial exigirá probar transferencia parcial
+o reinicio local~\citep{tt1multidominio,tt1phase589}.
+
+\textbf{Diversidad, estabilidad y recursos.} Si colapsan los linajes o no hay poda
+útil, se revisará la selección y limitará el crecimiento. Ante fallos numéricos,
+se diagnosticará y restaurará el estado. El costo incluirá búsqueda y
+metaentrenamiento; si excede lo disponible, se reducirán candidatos o
+complejidad~\citep{tt1phase4,tt1galaxy45}.
+
+\textbf{Integración y alcance.} Los módulos se probarán por separado antes de
+conectarlos. Si falla la integración, la entrega documentará el núcleo reproducible
+y sus límites. Cooperación, regeneración y demás extensiones permanecerán en el
+roadmap; su éxito no se dará por supuesto~\citep{tt1galaxyarquitectura,tt1programaintegral}.

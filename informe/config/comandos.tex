@@ -1,0 +1,13 @@
+% Las pendientes permanecen visibles incluso si se desactiva el modo borrador.
+% Así, cambiar una bandera no oculta información que aún no se ha completado.
+\newif\ifBorrador
+\Borradortrue
+\newcommand{\pendiente}[1]{\textcolor{Pendiente}{\textbf{[Pendiente:} #1\textbf{]}}}
+\newcommand{\notaeditorial}[1]{%
+  \ifBorrador
+    \par\begingroup\small\color{Pendiente}
+    \textbf{Nota de trabajo.} #1\par\endgroup
+  \fi}
+\newcommand{\metrica}[1]{\ensuremath{\mathrm{#1}}}
+\newcommand{\pp}{\,\text{pp}}
+\newcommand{\fuente}[1]{\par\vspace{2pt}{\footnotesize\textit{Fuente:} #1\par}}

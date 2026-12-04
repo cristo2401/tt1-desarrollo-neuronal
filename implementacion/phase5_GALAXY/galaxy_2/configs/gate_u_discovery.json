@@ -1,0 +1,61 @@
+{
+  "schema": "phase5-galaxy2-gate-u-config-v2",
+  "revision": "GALAXY.2-R1.1",
+  "status": "PREREGISTERED_R1_BLOCKED_PENDING_GATE_S_AND_UPDATE_IR_CERTIFICATION",
+  "physics_id": "optimizer-update-ir-v1",
+  "inputs": ["parameter", "gradient", "slot1", "slot2", "bounded_step", "hypergene"],
+  "outputs": ["delta", "slot1_next", "slot2_next"],
+  "maximum_nodes": 32,
+  "maximum_slots": 2,
+  "maximum_relative_step": 0.05,
+  "maximum_macs_ratio_to_adamw": 1.5,
+  "forbidden_inputs": ["examples", "targets", "activations", "task_id", "family_id", "parameter_name", "frozen_outcomes"],
+  "seeds": {
+    "smoke": [62021001, 62021002],
+    "discovery": [
+      62021101, 62021102, 62021103, 62021104, 62021105, 62021106,
+      62021107, 62021108, 62021109, 62021110, 62021111, 62021112,
+      62021113, 62021114, 62021115, 62021116, 62021117, 62021118,
+      62021119, 62021120, 62021121, 62021122, 62021123, 62021124
+    ],
+    "locked": [62021201, 62021202, 62021203, 62021204, 62021205, 62021206, 62021207, 62021208],
+    "sealed": [62021301, 62021302, 62021303, 62021304, 62021305, 62021306, 62021307, 62021308, 62021309, 62021310, 62021311, 62021312, 62021313, 62021314, 62021315, 62021316, 62021317, 62021318, 62021319, 62021320]
+  },
+  "methods": [
+    "ENUMERATIVE_P0",
+    "UNIFORM_RANDOM_P0",
+    "RANDOM_MUTATION_WALK",
+    "AGING_EVOLUTION",
+    "MAP_ELITES",
+    "MAP_DESCRIPTOR_CONTROL"
+  ],
+  "funnel": {
+    "maximum_proposals": 4096,
+    "short_unique": 512,
+    "short_steps": 64,
+    "medium_top": 64,
+    "medium_audit": 32,
+    "medium_steps": 256,
+    "medium_seeds": 3,
+    "long_top": 8,
+    "long_audit": 8,
+    "long_steps": 1024,
+    "long_seeds": 5
+  },
+  "baselines": ["SEARCH_MATCHED_TUNED_ADAMW", "SGD", "RANDOM_UPDATE", "SHUFFLED_UPDATE", "ZERO_UPDATE", "RESET_SLOTS"],
+  "common_random_panels": true,
+  "family_order_rotates_by_lineage_seed": true,
+  "frozen_opened_after_shortlist_freeze": true,
+  "frozen_outcomes_visible_to_search": false,
+  "analysis": {
+    "minimum_lineages_per_method": 20,
+    "planned_lineages_per_method": 24,
+    "minimum_normalized_qd_effect": 0.005,
+    "minimum_program_effect": 0.01,
+    "shield_fraction_maximum": 0.05,
+    "maximum_compute_ratio_to_adamw": 1.5
+  },
+  "gate_u_scientific_run_executed": false,
+  "results_observed": false,
+  "advance_allowed": false
+}

@@ -1,0 +1,8 @@
+experiment_id: P3-EXP-07
+suite: FMNIST_SPLIT_5X2
+conditions: [balanced, imbalance_5_to_1, imbalance_20_to_1, visual_shift]
+boundary_modes: [aware_debug, blind_primary]
+probe_split: validation
+sealed_test_policy: final_evaluation_only_after_authorization
+execution: {device: cpu, training_enabled: false}
+status: CONFIGURED_NOT_EXECUTED

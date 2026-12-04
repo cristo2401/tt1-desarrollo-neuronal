@@ -1,0 +1,21 @@
+\textbf{Aprendizaje por refuerzo.} CartPole y Acrobot generan transiciones mediante
+interacción con Gymnasium. La campaña usa Double DQN, replay y red objetivo:
+40\,000 y 80\,000 pasos por vida, respectivamente. Las observaciones se convierten
+a flotantes; la evaluación final emplea 100 episodios nuevos por modelo y retorno
+normalizado~\citep{tt1multidominio}.
+
+\textbf{Atención, memoria y composición.} La fase 5 utiliza tareas sintéticas con
+patrones locales, señales diferidas, relaciones distantes y combinaciones globales
+para evaluar módulos convolucionales, recurrentes y atencionales. SOL añade
+programas algebraicos y datos modales: grillas $2\times12\times12$, secuencias
+$32\times3$ y conjuntos $16\times6$. Sus etiquetas proceden de reglas conocidas
+y sus evaluaciones de desarrollo se mantienen como exploratorias~\citep{tt1tareas}.
+
+GALAXY usa tokens $8\times48$ con disposiciones \texttt{SET}, \texttt{SEQUENCE}
+y \texttt{GRID}, etiquetas binarias balanceadas y episodios contexto--consulta.
+El piloto ADN distribuye 60 organismos entre entrenamiento/diagnóstico/evaluación
+(24/12/24); utiliza 512 ejemplos para adaptar B y 1\,024 por panel de evaluación,
+con semillas separadas. Aquí RL aprende decisiones de
+edición~\citep{tt1adnpiloto,tt1tareas}.
+GALAXY.5.1 usa 32/16/32 contextos de entrenamiento/calibración/evaluación SET/GRID,
+con semillas y grupos estructurales de candidatos separados~\citep{tt1galaxy5}.

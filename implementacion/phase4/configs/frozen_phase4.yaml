@@ -1,0 +1,69 @@
+phase: P4_GENOTYPE_ISLAND_EVOLUTION
+input_gate: G2_IMPLEMENTATION_READY_EXPERIMENTAL_PENDING
+output_gate: G3_NOT_EVALUATED_REQUIRES_TRAINING
+primary_domain: fashion-mnist-split-5x2
+secondary_optional_domain: morpho-arena-individual
+genome:
+  dimensions: 64
+  schema_version: 1.0.0
+  block_dimensions: {development: 24, learn: 20, mutation: 8, resource: 12}
+  active_blocks: [development, learn]
+  staged_blocks: [mutation, resource]
+  neutral_raw_value: 0.0
+  bounds: [-3.0, 3.0]
+population:
+  size: 16
+  islands: 4
+  organisms_per_island: 4
+  initial_per_island: {neutral: 1, perturbed: 3}
+  generations: 20
+inheritance:
+  mode: darwinian-computational
+  inherited: [genome, lineage_metadata]
+  reset: [weights, optimizer, replay, adult_architecture, diagnostics, history]
+mutation:
+  distribution: gaussian
+  initial_sigma: 0.10
+  block_aware: true
+  clip_raw_genes: true
+crossover: {enabled: false}
+selection:
+  feasibility_first: true
+  method: pareto-rank-phenotype-novelty
+  elite_per_island: 1
+migration:
+  topology: ring
+  interval_generations: 5
+  genomes_per_island: 1
+  replace_local_elite: false
+  payload: [genome, genome_schema_version, lineage_id, parent_ids, origin_island]
+evaluation:
+  partitions: [T_EVO, T_META, T_TEST]
+  test_partition_sealed: true
+  common_random_numbers: true
+  serialized_lifetimes: true
+  primary_schedule: 5x2
+  meta_probe_generations: [0, 5, 10, 20]
+  evolvability_cloud_size: 8
+  replicas_central_comparisons: [2, 3]
+fitness:
+  objectives: [performance, adaptation, retention, negative_cost, negative_instability]
+  scalar_control_weights: [0.30, 0.25, 0.20, 0.15, 0.10]
+resources:
+  hard_parameter_cap: 1500000
+qd_archive: {observational_only: true, dimensions: 2, bins: [3, 3]}
+execution:
+  training_enabled: false
+  device: cpu
+  gpu_visible: false
+forbidden:
+  - PPO
+  - self-play
+  - opponents
+  - crossover
+  - Lamarckian inheritance
+  - selective weight inheritance
+  - mentors
+  - teams
+  - communication
+  - clans

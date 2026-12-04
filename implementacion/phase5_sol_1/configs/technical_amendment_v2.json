@@ -1,0 +1,57 @@
+{
+  "schema_version": "phase5-sol1-technical-amendment-v2",
+  "status": "LOCKED_BEFORE_REMAINING_CAMPAIGNS",
+  "date": "2026-08-21",
+  "parent_snapshot": {
+    "path": "configs/project_snapshot_prerun_v1.json",
+    "tree_sha256": "b4a4926e0600aad58bec607f0380286f0df49224d4c3ee966ae81245c1196c5b"
+  },
+  "results_observed_before_amendment": [
+    "RESOURCE_CAPABILITY_REPLICATION_V1",
+    "MEMORY_REPLICATION_V1"
+  ],
+  "failed_preflight": {
+    "campaign": "EVOLUTION_REPLICATION_V1",
+    "artifacts_created": 0,
+    "reason": "MANIFEST_PIN_USED_SINGLE_FILE_SHA_INSTEAD_OF_COMPOSITE_RUNTIME_SOURCE_SHA"
+  },
+  "changes": [
+    {
+      "path": "configs/evolution_replication_v1.json",
+      "field": "pilot_source_sha256",
+      "old_value": "b58b02b059752afe33e3b878c88ed7668b1142ea947e97fc7017e100f291ff42",
+      "new_value": "8aac78702e7c3057f5455e1a433c75a84774ef4d0ef63cda9f2af2d86c12c2a1",
+      "derivation": "neurodev_phase5sol1.evolution_pilot._source_sha256(absolute_phase_root)"
+    },
+    {
+      "paths": [
+        "scripts/run_evolution_pilots.sh",
+        "scripts/run_ecology_lifetimes.sh",
+        "scripts/run_rl_ecology_pilots.sh",
+        "scripts/run_capability_pilots.sh",
+        "scripts/verify_phase5_sol1.sh"
+      ],
+      "change": "USE_PROJECT_SNAPSHOT_PRERUN_V2_FOR_UNEXECUTED_CAMPAIGNS"
+    }
+  ],
+  "scientific_changes": [],
+  "architecture_changed": false,
+  "data_changed": false,
+  "seeds_changed": false,
+  "hyperparameters_changed": false,
+  "metrics_changed": false,
+  "analysis_changed": false,
+  "performance_used_to_select_change": false,
+  "remaining_campaigns": [
+    "EVOLUTION_REPLICATION_V1",
+    "ECOLOGY_LIFETIMES_REPLICATION_V1",
+    "RL_ECOLOGY_REPLICATION_V1",
+    "CAPABILITY_DISCOVERY_V1"
+  ],
+  "claims": {
+    "confirmatory_allowed": false,
+    "causal_superiority_allowed": false,
+    "technical_amendment_only": true
+  },
+  "amendment_payload_sha256": "0b18714920b35ee6796a18e379b658a911e13cf4300c62f3b6c93fff6c1c210e"
+}

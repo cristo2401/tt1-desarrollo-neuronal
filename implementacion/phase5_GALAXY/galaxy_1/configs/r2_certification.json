@@ -1,0 +1,19 @@
+{
+  "checkpoint_cases": 1000,
+  "cuda_cases": 512,
+  "differential_cases": 10000,
+  "differential_programs": 2000,
+  "equivalent_pairs": 50000,
+  "invalid_programs": 100000,
+  "macro_equivalence_cases": 10000,
+  "morphism_cases": 5000,
+  "rollback_cases": 10000,
+  "schema": "phase5-galaxy1-r2-certification-config-v1",
+  "sealed_tree_sha256": "c661d791e0c8b55a8f0616e565fa0716727ad44bd9beff003f63fe7d321b2454",
+  "search_authorized": false,
+  "seed": 61021001,
+  "source_tree_sha256": "6f5e964e7c2140ab9a21b7885df5a6905e2b575f04368132199ff38d0307b996",
+  "status": "PREREGISTERED_NOT_RUN",
+  "training_authorized": false,
+  "valid_programs": 100000
+}

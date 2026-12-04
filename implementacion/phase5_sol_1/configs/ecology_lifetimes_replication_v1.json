@@ -1,0 +1,110 @@
+{
+  "schema_version": "phase5-sol1-ecology-lifetimes-locked-replication-v1",
+  "phase": "5-SOL.1-ECOLOGY-LIFETIMES",
+  "status": "LOCKED_BEFORE_CAMPAIGN",
+  "evidence_class": "RETROSPECTIVE_INTERNAL_DEVELOPMENT_DISCOVERY",
+  "confirmatory_claims_allowed": false,
+  "causal_claims_allowed": false,
+  "external_suite_accessed": false,
+  "locked_replication_seeds": [59501, 59502, 59503, 59504, 59505, 59506],
+  "families": ["text20", "har", "k49lt", "cifar100", "cartpole", "acrobot"],
+  "williams_rows": 6,
+  "controllers": [
+    "NOOP_SAFE",
+    "FIXED_DNA",
+    "CAUSAL_BANDIT",
+    "DISCRETE_CQL",
+    "MASKED_RECURRENT_PPO"
+  ],
+  "lineage_conditions": ["RESET", "FULL", "CONTROLLER_ONLY", "GENOME_ONLY"],
+  "expected_runs": 120,
+  "runner_config": {
+    "acquisition_steps": 24,
+    "recovery_steps": 12,
+    "learning_rate": 0.001,
+    "controller_learning_rate": 0.0003,
+    "ppo_epochs": 2,
+    "ppo_minibatch_lives": 1,
+    "maximum_gradient_norm": 2.0,
+    "controller_minimum_support": 4,
+    "device": "cuda"
+  },
+  "data": {
+    "data_root_relative": "../phase3_5/data_multidomain",
+    "rl_config_root_relative": "../phase3_5/configs/multidomain",
+    "verify_prepared": true,
+    "batch_size": 64,
+    "train_episodes": 6,
+    "development_episodes": 3,
+    "maximum_batches_per_exposure": 4
+  },
+  "primary_contrasts": [
+    {
+      "id": "PPO_FULL_MINUS_NOOP_RESET",
+      "left": {"controller": "MASKED_RECURRENT_PPO", "lineage_condition": "FULL"},
+      "right": {"controller": "NOOP_SAFE", "lineage_condition": "RESET"}
+    },
+    {
+      "id": "PPO_FULL_MINUS_FIXED_FULL",
+      "left": {"controller": "MASKED_RECURRENT_PPO", "lineage_condition": "FULL"},
+      "right": {"controller": "FIXED_DNA", "lineage_condition": "FULL"}
+    },
+    {
+      "id": "PPO_FULL_MINUS_PPO_RESET",
+      "left": {"controller": "MASKED_RECURRENT_PPO", "lineage_condition": "FULL"},
+      "right": {"controller": "MASKED_RECURRENT_PPO", "lineage_condition": "RESET"}
+    },
+    {
+      "id": "PPO_FULL_MINUS_PPO_CONTROLLER_ONLY",
+      "left": {"controller": "MASKED_RECURRENT_PPO", "lineage_condition": "FULL"},
+      "right": {"controller": "MASKED_RECURRENT_PPO", "lineage_condition": "CONTROLLER_ONLY"}
+    },
+    {
+      "id": "PPO_FULL_MINUS_PPO_GENOME_ONLY",
+      "left": {"controller": "MASKED_RECURRENT_PPO", "lineage_condition": "FULL"},
+      "right": {"controller": "MASKED_RECURRENT_PPO", "lineage_condition": "GENOME_ONLY"}
+    },
+    {
+      "id": "CQL_FULL_MINUS_CQL_RESET",
+      "left": {"controller": "DISCRETE_CQL", "lineage_condition": "FULL"},
+      "right": {"controller": "DISCRETE_CQL", "lineage_condition": "RESET"}
+    },
+    {
+      "id": "BANDIT_FULL_MINUS_BANDIT_RESET",
+      "left": {"controller": "CAUSAL_BANDIT", "lineage_condition": "FULL"},
+      "right": {"controller": "CAUSAL_BANDIT", "lineage_condition": "RESET"}
+    },
+    {
+      "id": "FIXED_FULL_MINUS_FIXED_RESET",
+      "left": {"controller": "FIXED_DNA", "lineage_condition": "FULL"},
+      "right": {"controller": "FIXED_DNA", "lineage_condition": "RESET"}
+    }
+  ],
+  "analysis": {
+    "statistical_unit": "SEED",
+    "pairing": "WITHIN_SEED_FAMILY_CONTROLLER_AND_LINEAGE_CELL",
+    "bootstrap": "PAIRED_HIERARCHICAL_SEED_THEN_FAMILY_PERCENTILE",
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 5950107,
+    "minimum_seeds_for_non_underpowered_label": 6,
+    "null_imputation": false
+  },
+  "execution": {
+    "mamba_environment": "ml-repro-pytorch",
+    "parallel_seed_workers_default": 2,
+    "parallel_seed_workers_maximum": 6,
+    "source_must_remain_unchanged_during_campaign": true,
+    "overwrite_allowed": false
+  },
+  "prohibited_changes_after_lock": [
+    "FAMILIES",
+    "WILLIAMS_SCHEDULE",
+    "CONTROLLERS",
+    "LINEAGE_CONDITIONS",
+    "SEEDS",
+    "DATA_SUBSETS",
+    "OPTIMIZATION",
+    "PRIMARY_CONTRASTS",
+    "ANALYSIS"
+  ]
+}

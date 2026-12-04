@@ -1,0 +1,227 @@
+{
+  "schema": "phase5-sol-discovery-v1",
+  "phase_name": "Phase 5-SOL — Sustrato Organísmico Latente",
+  "subtitle": "primitivas, compatibilidad y reciclaje",
+  "status": "TECHNICAL_DISCOVERY_EXECUTED_NOT_CONFIRMATORY",
+  "results_observed": true,
+  "scientific_claims_allowed": false,
+  "purpose": "technical discovery, mechanism diagnosis and resource calibration on contaminated development arenas",
+  "current_revision": {
+    "name": "CAUSALLY_ISOLATED_CONSERVATIVE_CORRECTION_V12",
+    "status": "DISCOVERY_CANDIDATE_NOT_FROZEN",
+    "inherits_v10_coordinates_and_causal_mask": true,
+    "first_recycler_iteration_always_active": true,
+    "maximum_recycler_iterations": 2,
+    "adaptive_continuation_after_first_iteration": true,
+    "continuation_is_soft_mixing_not_early_exit": true,
+    "saves_forward_compute": false,
+    "bank_branch_values_detached_from_P_and_C": true,
+    "pre_recycler_base_excludes_A_and_memory": true,
+    "recycler_output": "GATED_RESIDUAL_LOGIT_CORRECTION",
+    "recycler_correction_head_bias": false,
+    "recycler_auxiliary_weight": 0.25,
+    "deployed_correction_l2_weight": 0.01
+  },
+  "revision_ledger": [
+    {
+      "revision": "TRI_AUX_POSITIONAL_RECYCLER_V8",
+      "status": "OBSERVED_TECHNICAL_DISCOVERY_SINGLE_SEED",
+      "artifact_root": "artifacts/tri_aux_recycler_v8"
+    },
+    {
+      "revision": "ADAPTIVE_BOUNDED_RECYCLER_V9",
+      "status": "OBSERVED_TECHNICAL_DISCOVERY_SINGLE_SEED",
+      "change": "bounded adaptive continuation after the first iteration",
+      "artifact_root": "artifacts/v9_gate_pilot"
+    },
+    {
+      "revision": "COORDINATE_CAUSAL_RECYCLER_V10",
+      "status": "OBSERVED_TECHNICAL_DISCOVERY_SINGLE_SEED",
+      "change": "explicit token coordinates and no-future temporal attention mask",
+      "artifact_root": "artifacts/v10_gate_pilot"
+    },
+    {
+      "revision": "RESIDUAL_CORRECTION_RECYCLER_V11",
+      "status": "OBSERVED_INTERMEDIATE_TECHNICAL_DISCOVERY_SINGLE_SEED",
+      "change": "residual logit correction; causal isolation incomplete",
+      "artifact_root": "artifacts/v11_gate_pilot"
+    },
+    {
+      "revision": "CAUSALLY_ISOLATED_CONSERVATIVE_CORRECTION_V12",
+      "status": "OBSERVED_CANONICAL_TECHNICAL_DISCOVERY_SIX_SEEDS",
+      "change": "detached P/C bank values, clean P+C base, bias-free conservative correction",
+      "artifact_root": "artifacts/canonical_v12"
+    }
+  ],
+  "seeds": {
+    "single_seed_probes": [50999],
+    "canonical_v12": [50901, 50902, 50903, 50904, 50905, 50906],
+    "resource_profiler_legacy_plan": [50991, 50992, 50993, 50994]
+  },
+  "evidence_status": {
+    "legacy_six_family_tests": "PREVIOUSLY_OPENED_CONTAMINATED_FOR_SOL",
+    "algebra_train_discovery": "OPEN_DEVELOPMENT",
+    "algebra_held_out_composition": "OPENED_CONTAMINATED_DEVELOPMENT",
+    "algebra_held_out_depth": "OPENED_CONTAMINATED_DEVELOPMENT",
+    "modal_train_discovery": "OPEN_DEVELOPMENT",
+    "modal_held_out_composition": "OPENED_CONTAMINATED_DEVELOPMENT",
+    "modal_held_out_depth": "OPENED_CONTAMINATED_DEVELOPMENT",
+    "future_confirmatory_arena": "NOT_CREATED_NEW_SUITE_REQUIRED",
+    "new_external_suite": "NEW_EXTERNAL_SUITE_REQUIRED",
+    "new_external_test": "SEALED_NOT_ACCESSED"
+  },
+  "data_access": {
+    "allowed_for_discovery": [
+      "algebra_train_discovery",
+      "algebra_held_out_composition",
+      "algebra_held_out_depth",
+      "modal_train_discovery",
+      "modal_held_out_composition",
+      "modal_held_out_depth"
+    ],
+    "allowed_only_as_ecological_replication": [
+      "legacy_six_family_train_and_previously_opened_tests"
+    ],
+    "forbidden": [
+      "future_confirmatory_arena_generation_or_access_before_freeze",
+      "new_external_download_before_protocol_freeze",
+      "new_external_test"
+    ],
+    "fit_preprocessors_on": "train_only"
+  },
+  "arenas": {
+    "algebraic": {
+      "class": "PrimitiveArena",
+      "procedural": true,
+      "default_examples": 640,
+      "split_unit": "COMPLETE_PROGRAM_GRAPH",
+      "splits": {
+        "train_discovery_programs": 10,
+        "held_out_composition_programs": 6,
+        "held_out_depth_programs": 4
+      },
+      "operations": ["ADD", "MULTIPLY", "SIGMOID", "TANH"],
+      "opaque_program_id_input": false,
+      "held_out_status": "CONTAMINATED_DEVELOPMENT"
+    },
+    "modal": {
+      "class": "ModalPrimitiveArena",
+      "procedural": true,
+      "default_examples": 864,
+      "families": ["grid_relation", "temporal_order", "distant_binding"],
+      "layouts": ["GRID", "SEQUENCE", "SET"],
+      "templates_per_family": {
+        "train_discovery": 4,
+        "held_out_composition": 3,
+        "held_out_depth": 2
+      },
+      "schedule": ["A_initial", "B_interference", "C_interference", "A_return"],
+      "balanced_counterfactual_pairs": true,
+      "held_out_status": "CONTAMINATED_DEVELOPMENT"
+    }
+  },
+  "macroarchitecture": {
+    "P": "fast phenotype and task heads; fresh and non-heritable",
+    "C": "geometry-aware typed pattern path",
+    "A": "coordinate-aware, causally masked compatibility recycler with conservative logit correction",
+    "attention_iterations_maximum": 2,
+    "K_residual_memory_slots": 8,
+    "residual_memory_status": "INTEGRATED_ZERO_WRITES_ZERO_OCCUPANCY_IN_RECORDED_PILOTS",
+    "transactional_slot_bank": "IMPLEMENTED_TESTED_ISOLATED_NOT_CONNECTED_TO_ORGANISM",
+    "hard_parameter_cap": 2500000
+  },
+  "conditions_observed": [
+    {
+      "name": "SOL_FULL_T2",
+      "semantics": "first iteration active plus bounded adaptive second correction",
+      "resource_validity": "REFERENCE_DISCOVERY_CONDITION"
+    },
+    {
+      "name": "SOL_T1",
+      "semantics": "one useful recycler iteration",
+      "resource_validity": "NOT_EQUAL_MAC"
+    },
+    {
+      "name": "SOL_NO_PATTERN_SHAM",
+      "semantics": "pattern forward under no_grad, output discarded and tokens zeroed",
+      "resource_validity": "FORWARD_EXECUTED_BACKWARD_NOT_EQUALIZED"
+    }
+  ],
+  "canonical_v12": {
+    "status": "DESCRIPTIVE_INTERNAL_DIAGNOSTIC_ONLY",
+    "n_paired_seeds": 6,
+    "algebra_steps": 240,
+    "modal_steps_per_stage": 80,
+    "analysis_artifact": "artifacts/canonical_v12/analysis/paired_analysis.json",
+    "observations": {
+      "pattern_algebra_composition_auc_delta_mean": 0.014431423611111086,
+      "pattern_algebra_composition_auc_ci95": [0.005967881944444475, 0.02463107638888884],
+      "pattern_algebra_composition_endpoint_delta_mean": 0.026041666666666668,
+      "pattern_algebra_composition_endpoint_ci95": [0.00347222222222221, 0.052951388888888916],
+      "pattern_algebra_depth": "INCONCLUSIVE",
+      "t2_vs_t1_algebra_composition_auc_delta_mean": -0.0008680555555555247,
+      "t2_vs_t1_algebra_composition_auc_ci95": [-0.0017361111111110494, -0.00021701388888887654],
+      "retention_and_recovery_train_split": "SATURATED_AT_1_NOT_INFORMATIVE"
+    },
+    "interpretation": "positive pattern-path discovery signals in selected composition/modal contrasts; no consistent advantage for adaptive T2; no claim for residual memory or structural plasticity"
+  },
+  "resource_matching": {
+    "may_use_performance": false,
+    "parameter_tolerance_fraction": 0.01,
+    "compute_tolerance_fraction": 0.05,
+    "candidate_grid": {
+      "token_dimension": [32, 48, 64],
+      "phenotype_width": [128, 192, 256, 384],
+      "attention_heads": [2, 4, 8],
+      "residual_rank": [4, 8, 16],
+      "static_depth": [2, 3, 4],
+      "static_width": [128, 192, 256, 384, 512]
+    },
+    "selection_rule": [
+      "discard candidates above hard parameter cap",
+      "minimize maximum resource mismatch across required controls",
+      "break ties by lower allocated parameters",
+      "break remaining ties lexicographically"
+    ],
+    "last_report": {
+      "path": "artifacts/discovery/resource_match.json",
+      "status": "NO_FEASIBLE_MATCH_IN_FIXED_GRID",
+      "applies_to_current_v12": false,
+      "reason": "target profile predates V12 and must be regenerated"
+    },
+    "required_output": "new revision-specific resource_match.json with symbolic and profiler counts"
+  },
+  "integrity_observed": {
+    "all_frozen_evaluations_unchanged": true,
+    "evaluation_memory_writes": 0,
+    "training_memory_writes": 0,
+    "residual_memory_occupied": 0,
+    "legacy_data_loaded": false,
+    "new_external_data_loaded": false,
+    "confirmatory_arena_created": false
+  },
+  "next_requirements_before_preregistration": [
+    "resolve or invalidate T1 training-compute matching",
+    "resolve or invalidate pattern backward matching",
+    "regenerate V12 static resource profile and matching report",
+    "test residual memory in a separate write-enabled controlled protocol",
+    "keep FixedSlotBank outside claims until integrated and causally tested",
+    "freeze candidate, generator, new confirmatory templates, seeds and analysis before access",
+    "define external suite and license before download"
+  ],
+  "forbidden_changes_or_claims": [
+    "treat current arena held-outs as confirmatory",
+    "claim adaptive T2 superiority",
+    "claim memory efficacy from zero-write pilots",
+    "claim structural growth or pruning from isolated bank tests",
+    "claim equal-MAC for SOL_T1",
+    "claim backward matching for SOL_NO_PATTERN_SHAM",
+    "issue VALIDATED or SOL_GO from discovery"
+  ],
+  "runtime": {
+    "environment": "ml-repro-pytorch",
+    "canonical_v12_device": "cuda",
+    "deterministic": true,
+    "ordered_seed_merge": true
+  }
+}

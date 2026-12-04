@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Corpus supervisados y preparación en las campañas de referencia.}
+  \label{tab:datos}
+  \small
+  \renewcommand{\arraystretch}{1.10}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}Y>{\raggedright\arraybackslash}p{3.7cm}@{}}
+    \toprule
+    \textbf{Fuente} & \textbf{Representación y preprocesamiento} & \textbf{Ajuste / desarrollo / validación} \\
+    \midrule
+    Fashion-MNIST & Imágenes $28\times28$, 10 clases; píxeles en $[0,1]$. Secuencia de cinco tareas de dos clases.
+      & 42\,000 / 9\,000 / 9\,000 \\
+    CIFAR-10 / 100 & RGB $32\times32$, 10/100 clases; división por 255 y estandarización por canal; 3\,072 entradas en los MLP.
+      & 40\,000 / 5\,000 / 5\,000 en cada corpus \\
+    Kuzushiji-49 LT & 49 clases, $28\times28$; submuestreo 100:1 y estandarización global. Ponderación inversa a raíz de frecuencia; desarrollo/validación balanceados.
+      & 43\,326 / 4\,900 / 4\,900 \\
+    20 Newsgroups & 20 temas; retiro de encabezados, pies y citas. TF-IDF de 4\,096 rasgos, unigramas y bigramas, normalización L2.
+      & 9\,050 / 1\,130 / 1\,134 \\
+    UCI HAR & Seis actividades; nueve canales inerciales de 128 pasos (1\,152 entradas); estandarización y separación por sujeto.
+      & 5\,352 / 1\,036 / 964 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Datos base~\citep{xiao2017fashion,krizhevsky2009cifar} e informes/cargadores~\citep{tt1fases123,tt1phase35,tt1multidominio}. TF-IDF y estadísticas se ajustan sólo con entrenamiento. Las particiones de fases posteriores son propias.}
+\end{table}

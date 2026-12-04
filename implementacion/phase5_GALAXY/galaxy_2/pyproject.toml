@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurodev-galaxy2"
+version = "0.1.0"
+description = "Phase 5-GALAXY.2: causal program factory and evidence atlas"
+requires-python = ">=3.12"
+dependencies = ["numpy", "torch"]
+
+[project.scripts]
+neurodev-galaxy2 = "neurodev_galaxy2.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "../galaxy_1/src"]
+markers = [
+  "cuda: requires CUDA",
+  "campaign: bounded scientific campaign, never run by the default suite",
+]

@@ -1,0 +1,27 @@
+% !TeX root = main.tex
+% !TeX program = pdflatex
+% Compilar desde report/. Compatible con pdfLaTeX y Tectonic.
+\documentclass[10pt,a4paper]{article}
+
+\input{config/formato}
+\input{config/comandos}
+\input{config/metadatos}
+
+\begin{document}
+\input{componentes/encabezado}
+
+\input{secciones/01_problema_objetivos}
+\input{secciones/02_solucion}
+\input{secciones/03_implementacion}
+\input{secciones/04_datos}
+\input{secciones/05_experimentos}
+\input{secciones/06_riesgos_plan}
+
+\begingroup
+\small
+\setlength{\baselineskip}{10pt}
+\setlength{\bibsep}{0pt}
+\bibliographystyle{unsrtnat}
+\bibliography{bibliografia/referencias}
+\endgroup
+\end{document}

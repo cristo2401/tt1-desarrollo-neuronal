@@ -1,0 +1,72 @@
+schema_version: 3.5.0
+experiment_id: P35-CIFAR10-CAPACITY-01
+suite: CIFAR10_CAPACITY
+condition: ADAPTIVE
+
+runtime:
+  training_enabled: true
+  device: cuda
+  deterministic: true
+  seed: 3801
+
+data:
+  data_root: ../phase1/data
+  split_manifest: artifacts/cifar10_split_seed_20260820.json
+  split_seed: 20260820
+  train_fraction: 0.80
+  development_fraction: 0.10
+  validation_fraction: 0.10
+  diagnostic_probe_size: 256
+  evaluation_batch_size: 1024
+
+model:
+  input_features: 3072
+  classes: 10
+  initial_width: 16
+  width_ladder: [16, 32, 64, 128, 256, 512, 1024]
+  maximum_residual_blocks: 2
+  hard_parameter_cap: 8000000
+  shadow_absolute_tolerance: 0.0002
+  shadow_relative_tolerance: 0.00002
+  shadow_max_loss_shock: 0.000001
+
+optimizer:
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  gradient_clip_norm: 5.0
+
+training:
+  batch_size: 512
+  steps: 12000
+  diagnostic_interval: 100
+  report_interval: 500
+  checkpoint_interval: 1000
+  console_interval: 1000
+
+controller:
+  warmup_steps: 500
+  cooldown_steps: 500
+  persistence_windows: 2
+  plateau_window: 4
+  plateau_relative_improvement: 0.004
+  underfit_target_accuracy: 0.70
+  maximum_generalization_gap: 0.20
+  minimum_rank_fraction: 0.12
+  growth_pressure_threshold: 0.58
+  minimum_post_growth_relative_gain: 0.002
+
+matching:
+  yoked_minimum_gap_steps: 500
+  compute_relative_tolerance: 0.005
+  yoked_search_samples: 100000
+
+resources:
+  normal_soft_limit_gib: 8.0
+  high_headroom_limit_gib: 16.0
+  stress_limit_gib: 22.0
+  emergency_stop_gib: 24.0
+  minimum_free_reserve_gib: 8.0
+
+logging:
+  runs_dir: runs
+  artifacts_dir: artifacts

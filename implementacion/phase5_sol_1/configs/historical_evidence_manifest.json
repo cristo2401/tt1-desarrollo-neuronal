@@ -1,0 +1,722 @@
+{
+  "schema": "phase5-sol1-historical-evidence-manifest-v1",
+  "policy": {
+    "sealed_evaluation_access": "FORBIDDEN",
+    "checkpoint_deserialization": "FORBIDDEN",
+    "readme_metric_policy": "EXCLUDED_WHEN_STRUCTURED_ARTIFACT_EXISTS",
+    "narrative_only_evidence": []
+  },
+  "comparators": [
+    {
+      "id": "PHASE5_CANONICAL",
+      "phase": "5",
+      "comparison": {
+        "class": "CONTEXTUAL_DIFFERENT_PROTOCOL",
+        "directly_comparable": false,
+        "scope": "Class-incremental CIFAR protocol with a historical Phase 5 architecture; not the SOL.1 primitive arena.",
+        "execution_requirement": "READ_ONLY_HISTORICAL_CONTEXT",
+        "bridge_equivalent": false
+      },
+      "claim_status": "P5_ANATOMICAL_DIVERGENCE_PASSED_CONTEXT_ONLY",
+      "documents": [
+        {
+          "id": "summary",
+          "role": "STRUCTURED_SUMMARY",
+          "path": "phase5/artifacts/learned_campaign/canonical/analysis/aggregate.json",
+          "sha256": "f4478843999087b3d9ac141c3adde25f1b64ecd7b80e3eaaac45c3569c421232",
+          "assertions": [
+            {"pointer": "/schema_version", "equals": "5.0.0"},
+            {"pointer": "/status", "equals": "P5_ANATOMICAL_DIVERGENCE_PASSED"},
+            {"pointer": "/integrity", "equals": "VALID"},
+            {"pointer": "/official_test_used", "equals": false},
+            {"pointer": "/records/total", "equals": 114}
+          ]
+        },
+        {
+          "id": "freeze",
+          "role": "FINAL_FREEZE",
+          "path": "phase5/artifacts/learned_campaign/canonical/analysis/final_freeze.json",
+          "sha256": "93351ad2b221b60738b314fd69c97b8bb5d74ce859dc5f0ebd228a3a128ff863",
+          "assertions": [
+            {"pointer": "/schema_version", "equals": "5.0.0"},
+            {"pointer": "/status", "equals": "P5_ANATOMICAL_DIVERGENCE_PASSED"},
+            {"pointer": "/official_test_used", "equals": false},
+            {"pointer": "/allow_updates_after_freeze", "equals": false}
+          ]
+        }
+      ],
+      "links": [
+        {
+          "document": "freeze",
+          "pointer": "/files/artifacts~1learned_campaign~1canonical~1analysis~1aggregate.json",
+          "equals_document_sha256": "summary"
+        }
+      ],
+      "analysis_source": {
+        "path": "phase5/src/neurodev_phase5/experiments/analysis.py",
+        "sha256": "1742beabf18c17d89d94aded3cd0736b5c8e06d2085d763e1c513ed5019af063"
+      },
+      "source_set": {
+        "patterns": ["phase5/artifacts/learned_campaign/canonical/*/lives.jsonl"],
+        "exclude_patterns": [],
+        "expected_file_count": 4,
+        "expected_aggregate_sha256": "81d796588f62eaa8f5e9f254bc8000b53342be3cc0b6e571a06b8d42377516b8"
+      },
+      "metrics": [
+        {
+          "id": "cifar10_final_accuracy",
+          "document": "summary",
+          "condition": "P5_FULL_EVOLVED",
+          "semantic": "Mean final class-incremental shared-head CIFAR-10 accuracy after the historical task sequence.",
+          "unit": "FRACTION_ACCURACY",
+          "estimate_pointer": "/continual/cifar10/conditions/P5_FULL_EVOLVED/final_accuracy_mean",
+          "n_pointer": "/continual/cifar10/conditions/P5_FULL_EVOLVED/n",
+          "seeds": [52001, 52002, 52003],
+          "aggregation_unit": "SEED",
+          "higher_is_better": true,
+          "analysis_status": "HISTORICAL_PHASE_PASS_CONTEXT_ONLY",
+          "interval": {
+            "status": "REPORTED_95_PERCENT_BOOTSTRAP",
+            "array_pointer": "/continual/cifar10/conditions/P5_FULL_EVOLVED/final_accuracy_ci95",
+            "method": "DETERMINISTIC_PERCENTILE_BOOTSTRAP",
+            "resamples": 10000
+          }
+        },
+        {
+          "id": "cifar10_delta_vs_static_replay",
+          "document": "summary",
+          "condition": "P5_FULL_EVOLVED_MINUS_STATIC_REPLAY",
+          "semantic": "Paired seed-level difference in final CIFAR-10 accuracy, P5 full evolved minus static replay.",
+          "unit": "FRACTION_ACCURACY_DELTA",
+          "estimate_pointer": "/continual/cifar10/p5_minus_static_replay/mean",
+          "n_from_seeds": true,
+          "seeds": [52001, 52002, 52003],
+          "aggregation_unit": "PAIRED_SEED",
+          "higher_is_better": true,
+          "analysis_status": "HISTORICAL_PHASE_PASS_CONTEXT_ONLY",
+          "interval": {
+            "status": "REPORTED_95_PERCENT_BOOTSTRAP",
+            "array_pointer": "/continual/cifar10/p5_minus_static_replay/ci95",
+            "method": "DETERMINISTIC_PERCENTILE_BOOTSTRAP",
+            "resamples": 10000
+          }
+        },
+        {
+          "id": "cifar100_final_accuracy",
+          "document": "summary",
+          "condition": "P5_FULL_EVOLVED",
+          "semantic": "Mean final class-incremental shared-head CIFAR-100 accuracy after the historical task sequence.",
+          "unit": "FRACTION_ACCURACY",
+          "estimate_pointer": "/continual/cifar100/conditions/P5_FULL_EVOLVED/final_accuracy_mean",
+          "n_pointer": "/continual/cifar100/conditions/P5_FULL_EVOLVED/n",
+          "seeds": [53001, 53002, 53003],
+          "aggregation_unit": "SEED",
+          "higher_is_better": true,
+          "analysis_status": "HISTORICAL_PHASE_PASS_CONTEXT_ONLY",
+          "interval": {
+            "status": "REPORTED_95_PERCENT_BOOTSTRAP",
+            "array_pointer": "/continual/cifar100/conditions/P5_FULL_EVOLVED/final_accuracy_ci95",
+            "method": "DETERMINISTIC_PERCENTILE_BOOTSTRAP",
+            "resamples": 10000
+          }
+        },
+        {
+          "id": "cifar100_delta_vs_static_replay",
+          "document": "summary",
+          "condition": "P5_FULL_EVOLVED_MINUS_STATIC_REPLAY",
+          "semantic": "Paired seed-level difference in final CIFAR-100 accuracy, P5 full evolved minus static replay.",
+          "unit": "FRACTION_ACCURACY_DELTA",
+          "estimate_pointer": "/continual/cifar100/p5_minus_static_replay/mean",
+          "n_from_seeds": true,
+          "seeds": [53001, 53002, 53003],
+          "aggregation_unit": "PAIRED_SEED",
+          "higher_is_better": true,
+          "analysis_status": "HISTORICAL_PHASE_PASS_CONTEXT_ONLY",
+          "interval": {
+            "status": "REPORTED_95_PERCENT_BOOTSTRAP",
+            "array_pointer": "/continual/cifar100/p5_minus_static_replay/ci95",
+            "method": "DETERMINISTIC_PERCENTILE_BOOTSTRAP",
+            "resamples": 10000
+          }
+        }
+      ]
+    },
+    {
+      "id": "PHASE5_85_DUAL",
+      "phase": "5.85",
+      "comparison": {
+        "class": "CONTEXTUAL_DIFFERENT_PROTOCOL",
+        "directly_comparable": false,
+        "scope": "Historical six-family consolidation and recovery protocol; different organism and intervention surface from SOL.1.",
+        "execution_requirement": "READ_ONLY_HISTORICAL_CONTEXT",
+        "bridge_equivalent": false
+      },
+      "claim_status": "DUAL_SELECTED_FOR_SUCCESSOR_BUT_SUPERIORITY_NOT_ESTABLISHED",
+      "documents": [
+        {
+          "id": "summary",
+          "role": "STRUCTURED_SUMMARY",
+          "path": "phase5_85/artifacts/canonical/analysis/summary.json",
+          "sha256": "29472f77ff307b4a097d2d02e01663390af9c3fc4c2957f27505c3c331c6d504",
+          "assertions": [
+            {"pointer": "/schema", "equals": "phase5.85-analysis-v1"},
+            {"pointer": "/status", "equals": "P585_DUAL_SUFFICIENT"},
+            {"pointer": "/official_test_loaded", "equals": false},
+            {"pointer": "/selected_for_phase5_86", "equals": "DUAL"},
+            {"pointer": "/superiority_passed", "equals": false}
+          ]
+        },
+        {
+          "id": "freeze",
+          "role": "FINAL_FREEZE",
+          "path": "phase5_85/artifacts/canonical/analysis/final_freeze.json",
+          "sha256": "7c7d2e90092d55c9016a2387fb24093a61d28875e54837d30a680c87ad80dd30",
+          "assertions": [
+            {"pointer": "/schema", "equals": "phase5.85-final-freeze-v1"},
+            {"pointer": "/status", "equals": "P585_DUAL_SUFFICIENT"},
+            {"pointer": "/official_test_loaded", "equals": false},
+            {"pointer": "/selected_for_phase5_86", "equals": "DUAL"},
+            {"pointer": "/controller_updates", "equals": 0},
+            {"pointer": "/lifetimes", "equals": 72},
+            {"pointer": "/recovery_files", "equals": 288}
+          ]
+        }
+      ],
+      "links": [
+        {"document": "freeze", "pointer": "/summary_sha256", "equals_document_sha256": "summary"}
+      ],
+      "analysis_source": {
+        "path": "phase5_85/src/neurodev_phase585/analysis.py",
+        "sha256": "1c4b7100f6b1ed9363f7295b7894ae46362e8d13c13e378d928659c14996a7a4"
+      },
+      "source_set": {
+        "patterns": [
+          "phase5_85/artifacts/canonical/lifetimes/*.json",
+          "phase5_85/artifacts/canonical/recovery/*.json"
+        ],
+        "exclude_patterns": [],
+        "expected_file_count": 360,
+        "expected_aggregate_sha256": "d831459b9ebfd55e8a92eef38947ef69936a7a7e428174070ae0d4711df9d7d3"
+      },
+      "metrics": [
+        {
+          "id": "dual_acquisition",
+          "document": "summary",
+          "condition": "DUAL",
+          "semantic": "Mean acquisition score across the preregistered Phase 5.85 family schedule.",
+          "unit": "NORMALIZED_SCORE",
+          "estimate_pointer": "/summaries/DUAL/acquisition/mean",
+          "n_from_seeds": true,
+          "seeds": [8601, 8602, 8603, 8604, 8605, 8606, 8607, 8608, 8609, 8610, 8611, 8612],
+          "aggregation_unit": "SEED",
+          "higher_is_better": true,
+          "analysis_status": "SELECTED_NOT_SUPERIOR",
+          "interval": {
+            "status": "REPORTED_95_PERCENT_BOOTSTRAP",
+            "lower_pointer": "/summaries/DUAL/acquisition/ci95_low",
+            "upper_pointer": "/summaries/DUAL/acquisition/ci95_high",
+            "method": "DETERMINISTIC_PERCENTILE_BOOTSTRAP",
+            "resamples": 20000
+          }
+        },
+        {
+          "id": "dual_frozen_retention",
+          "document": "summary",
+          "condition": "DUAL",
+          "semantic": "Mean frozen retention after the Phase 5.85 acquisition schedule.",
+          "unit": "FRACTION_RETENTION",
+          "estimate_pointer": "/summaries/DUAL/frozen_retention/mean",
+          "n_from_seeds": true,
+          "seeds": [8601, 8602, 8603, 8604, 8605, 8606, 8607, 8608, 8609, 8610, 8611, 8612],
+          "aggregation_unit": "SEED",
+          "higher_is_better": true,
+          "analysis_status": "SELECTED_NOT_SUPERIOR",
+          "interval": {
+            "status": "REPORTED_95_PERCENT_BOOTSTRAP",
+            "lower_pointer": "/summaries/DUAL/frozen_retention/ci95_low",
+            "upper_pointer": "/summaries/DUAL/frozen_retention/ci95_high",
+            "method": "DETERMINISTIC_PERCENTILE_BOOTSTRAP",
+            "resamples": 20000
+          }
+        },
+        {
+          "id": "dual_causal_genome_gap",
+          "document": "summary",
+          "condition": "DUAL",
+          "semantic": "Historical causal genome-gap score reported by the Phase 5.85 lifetime analysis.",
+          "unit": "NORMALIZED_SCORE_DELTA",
+          "estimate_pointer": "/summaries/DUAL/causal_genome_gap/mean",
+          "n_from_seeds": true,
+          "seeds": [8601, 8602, 8603, 8604, 8605, 8606, 8607, 8608, 8609, 8610, 8611, 8612],
+          "aggregation_unit": "SEED",
+          "higher_is_better": true,
+          "analysis_status": "SELECTED_NOT_SUPERIOR",
+          "interval": {
+            "status": "REPORTED_95_PERCENT_BOOTSTRAP",
+            "lower_pointer": "/summaries/DUAL/causal_genome_gap/ci95_low",
+            "upper_pointer": "/summaries/DUAL/causal_genome_gap/ci95_high",
+            "method": "DETERMINISTIC_PERCENTILE_BOOTSTRAP",
+            "resamples": 20000
+          }
+        },
+        {
+          "id": "dual_fresh_body_genome_effect",
+          "document": "summary",
+          "condition": "DUAL_INHERITED_MINUS_RESET_FRESH_BODY",
+          "semantic": "Paired recovery-AUC effect of the inherited genome versus reset genome in a fresh body.",
+          "unit": "NORMALIZED_AUC_DELTA",
+          "estimate_pointer": "/recovery_causal_contrasts/DUAL/fresh_body_genome_effect",
+          "n_from_seeds": true,
+          "seeds": [8601, 8602, 8603, 8604, 8605, 8606, 8607, 8608, 8609, 8610, 8611, 8612],
+          "aggregation_unit": "PAIRED_SEED",
+          "higher_is_better": true,
+          "analysis_status": "SELECTED_NOT_SUPERIOR",
+          "interval": {
+            "status": "REPORTED_95_PERCENT_BOOTSTRAP",
+            "lower_pointer": "/recovery_causal_contrasts/DUAL/fresh_body_ci95_low",
+            "upper_pointer": "/recovery_causal_contrasts/DUAL/fresh_body_ci95_high",
+            "method": "DETERMINISTIC_PERCENTILE_BOOTSTRAP",
+            "resamples": 20000
+          }
+        }
+      ]
+    },
+    {
+      "id": "PHASE5_86_FULL_INHERITED_DUAL",
+      "phase": "5.86",
+      "comparison": {
+        "class": "CONTEXTUAL_DIFFERENT_PROTOCOL",
+        "directly_comparable": false,
+        "scope": "Historical cross-family representation study; different body, heads, schedule, and resource envelope from SOL.1.",
+        "execution_requirement": "READ_ONLY_HISTORICAL_CONTEXT",
+        "bridge_equivalent": false
+      },
+      "claim_status": "REPRESENTATION_ITERATION_REQUIRED_CORE_CRITERIA_FAILED",
+      "documents": [
+        {
+          "id": "summary",
+          "role": "STRUCTURED_SUMMARY",
+          "path": "phase5_86/artifacts/canonical/analysis/summary.json",
+          "sha256": "c7aa45aac3462c5a07d35a1fde801ece96121e116379b214631ed1de615151d5",
+          "assertions": [
+            {"pointer": "/schema", "equals": "phase5.86-analysis-v1"},
+            {"pointer": "/status", "equals": "P586_REPRESENTATION_ITERATION_REQUIRED"},
+            {"pointer": "/official_test_loaded", "equals": false},
+            {"pointer": "/phase5_core_criteria_passed", "equals": false},
+            {"pointer": "/lifetimes", "equals": 48},
+            {"pointer": "/recoveries", "equals": 8}
+          ]
+        },
+        {
+          "id": "freeze",
+          "role": "FINAL_FREEZE",
+          "path": "phase5_86/artifacts/canonical/analysis/final_freeze.json",
+          "sha256": "be2d10c8be4732de4d246c8663964e7af94d487af5ecdb19d54fb0038713083a",
+          "assertions": [
+            {"pointer": "/schema", "equals": "phase5.86-final-freeze-v1"},
+            {"pointer": "/status", "equals": "P586_REPRESENTATION_ITERATION_REQUIRED"},
+            {"pointer": "/official_test_loaded", "equals": false},
+            {"pointer": "/phase5_core_criteria_passed", "equals": false},
+            {"pointer": "/controller_updates", "equals": 0},
+            {"pointer": "/lifetimes", "equals": 48},
+            {"pointer": "/recovery_pairs", "equals": 8}
+          ]
+        }
+      ],
+      "links": [
+        {"document": "freeze", "pointer": "/summary_sha256", "equals_document_sha256": "summary"}
+      ],
+      "analysis_source": {
+        "path": "phase5_86/src/neurodev_phase586/analysis.py",
+        "sha256": "dd7a203ddca486740748dfbe7090869070a431182774197c569af05ef496f92c"
+      },
+      "source_set": {
+        "patterns": [
+          "phase5_86/artifacts/canonical/lifetimes/*.json",
+          "phase5_86/artifacts/canonical/recovery/*.json"
+        ],
+        "exclude_patterns": [],
+        "expected_file_count": 56,
+        "expected_aggregate_sha256": "ced763e48297a138b49f0e341945fda8dcc9772815463c2aad22f0c3317494a4"
+      },
+      "metrics": [
+        {
+          "id": "held_out_adaptation_auc",
+          "document": "summary",
+          "condition": "FULL_INHERITED_DUAL",
+          "semantic": "Mean held-out family adaptation AUC in the Phase 5.86 protocol.",
+          "unit": "NORMALIZED_AUC",
+          "estimate_pointer": "/condition_summaries/FULL_INHERITED_DUAL/held_out_adaptation_auc/mean",
+          "n_from_seeds": true,
+          "seeds": [8701, 8702, 8703, 8704, 8705, 8706, 8707, 8708],
+          "aggregation_unit": "SEED",
+          "higher_is_better": true,
+          "analysis_status": "CORE_CRITERIA_FAILED",
+          "interval": {
+            "status": "REPORTED_95_PERCENT_BOOTSTRAP",
+            "lower_pointer": "/condition_summaries/FULL_INHERITED_DUAL/held_out_adaptation_auc/ci95_low",
+            "upper_pointer": "/condition_summaries/FULL_INHERITED_DUAL/held_out_adaptation_auc/ci95_high",
+            "method": "DETERMINISTIC_PERCENTILE_BOOTSTRAP",
+            "resamples": 20000
+          }
+        },
+        {
+          "id": "frozen_source_retention",
+          "document": "summary",
+          "condition": "FULL_INHERITED_DUAL",
+          "semantic": "Mean frozen source-family retention in the Phase 5.86 protocol.",
+          "unit": "FRACTION_RETENTION",
+          "estimate_pointer": "/condition_summaries/FULL_INHERITED_DUAL/frozen_source_retention/mean",
+          "n_from_seeds": true,
+          "seeds": [8701, 8702, 8703, 8704, 8705, 8706, 8707, 8708],
+          "aggregation_unit": "SEED",
+          "higher_is_better": true,
+          "analysis_status": "CORE_CRITERIA_FAILED",
+          "interval": {
+            "status": "REPORTED_95_PERCENT_BOOTSTRAP",
+            "lower_pointer": "/condition_summaries/FULL_INHERITED_DUAL/frozen_source_retention/ci95_low",
+            "upper_pointer": "/condition_summaries/FULL_INHERITED_DUAL/frozen_source_retention/ci95_high",
+            "method": "DETERMINISTIC_PERCENTILE_BOOTSTRAP",
+            "resamples": 20000
+          }
+        },
+        {
+          "id": "h1_cross_family",
+          "document": "summary",
+          "condition": "FULL_INHERITED_DUAL_MINUS_GENOME_RESET_DUAL",
+          "semantic": "Primary paired cross-family adaptation contrast H1 from Phase 5.86.",
+          "unit": "NORMALIZED_AUC_DELTA",
+          "estimate_pointer": "/primary_contrasts/H1_cross_family/mean",
+          "n_from_seeds": true,
+          "seeds": [8701, 8702, 8703, 8704, 8705, 8706, 8707, 8708],
+          "aggregation_unit": "PAIRED_SEED",
+          "higher_is_better": true,
+          "analysis_status": "HYPOTHESIS_FAILED",
+          "interval": {
+            "status": "REPORTED_95_PERCENT_BOOTSTRAP",
+            "lower_pointer": "/primary_contrasts/H1_cross_family/ci95_low",
+            "upper_pointer": "/primary_contrasts/H1_cross_family/ci95_high",
+            "method": "DETERMINISTIC_PERCENTILE_BOOTSTRAP",
+            "resamples": 20000
+          }
+        },
+        {
+          "id": "h3_causal_recovery",
+          "document": "summary",
+          "condition": "FRESH_BODY_INHERITED_MINUS_RESET_GENOME",
+          "semantic": "Primary paired causal recovery contrast H3 from Phase 5.86.",
+          "unit": "NORMALIZED_AUC_DELTA",
+          "estimate_pointer": "/primary_contrasts/H3_causal_recovery/mean",
+          "n_from_seeds": true,
+          "seeds": [8701, 8702, 8703, 8704, 8705, 8706, 8707, 8708],
+          "aggregation_unit": "PAIRED_SEED",
+          "higher_is_better": true,
+          "analysis_status": "HYPOTHESIS_FAILED",
+          "interval": {
+            "status": "REPORTED_95_PERCENT_BOOTSTRAP",
+            "lower_pointer": "/primary_contrasts/H3_causal_recovery/ci95_low",
+            "upper_pointer": "/primary_contrasts/H3_causal_recovery/ci95_high",
+            "method": "DETERMINISTIC_PERCENTILE_BOOTSTRAP",
+            "resamples": 20000
+          }
+        }
+      ]
+    },
+    {
+      "id": "PHASE5_89_GATED_MODAL_STAGED",
+      "phase": "5.89",
+      "comparison": {
+        "class": "EXTERNAL_PROCESS_BASELINE",
+        "directly_comparable": false,
+        "scope": "Original Phase 5.89 process and architecture only; the SOL.1 sensory bridge is not an equivalent rerun.",
+        "execution_requirement": "EXTERNAL_PROCESS",
+        "bridge_equivalent": false
+      },
+      "claim_status": "ORIGINAL_PROTOCOL_VALIDATED_EXTERNAL_PROCESS_ONLY",
+      "documents": [
+        {
+          "id": "summary",
+          "role": "STRUCTURED_SUMMARY",
+          "path": "phase5_89/artifacts/canonical/analysis/summary.json",
+          "sha256": "f9516917ebedb535332c062ceb311db015d09d41b5411ed3ec70130ee01e769f",
+          "assertions": [
+            {"pointer": "/schema", "equals": "phase5.89-analysis-v1"},
+            {"pointer": "/status", "equals": "P589_PHASE5_CROSS_MODAL_MEMORY_VALIDATED"},
+            {"pointer": "/official_test_loaded", "equals": false},
+            {"pointer": "/phase5_core_criteria_passed", "equals": true},
+            {"pointer": "/selected_genome", "equals": "GATED_MODAL_STAGED"},
+            {"pointer": "/lifetimes", "equals": 48},
+            {"pointer": "/recovery_pairs", "equals": 8}
+          ]
+        },
+        {
+          "id": "freeze",
+          "role": "FINAL_FREEZE",
+          "path": "phase5_89/artifacts/canonical/analysis/final_freeze.json",
+          "sha256": "b7aa007cf39308b85d9cfc7f51a93923b23e21898180b87b3aac41a192e12295",
+          "assertions": [
+            {"pointer": "/schema", "equals": "phase5.89-final-freeze-v1"},
+            {"pointer": "/status", "equals": "P589_PHASE5_CROSS_MODAL_MEMORY_VALIDATED"},
+            {"pointer": "/phase5_status", "equals": "COMPLETE"},
+            {"pointer": "/selected_genome", "equals": "GATED_MODAL_STAGED"},
+            {"pointer": "/official_test_loaded", "equals": false},
+            {"pointer": "/phase5_core_criteria_passed", "equals": true},
+            {"pointer": "/controller_updates", "equals": 0},
+            {"pointer": "/lifetimes", "equals": 48},
+            {"pointer": "/recovery_pairs", "equals": 8}
+          ]
+        }
+      ],
+      "links": [
+        {"document": "freeze", "pointer": "/summary_sha256", "equals_document_sha256": "summary"}
+      ],
+      "analysis_source": {
+        "path": "phase5_89/src/neurodev_phase589/analysis.py",
+        "sha256": "9518746fef00401976c6cecef3c3a30feb06a329ce1dce5e479d97833485e384"
+      },
+      "source_set": {
+        "patterns": [
+          "phase5_89/artifacts/canonical/lifetimes/*.json",
+          "phase5_89/artifacts/canonical/recovery/*.json"
+        ],
+        "exclude_patterns": [],
+        "expected_file_count": 56,
+        "expected_aggregate_sha256": "dae143cb5c3c484d0deaa27ad5135e9803f76189d5b557c8d759303ede8edb1f"
+      },
+      "metrics": [
+        {
+          "id": "held_out_adaptation_auc",
+          "document": "summary",
+          "condition": "GATED_MODAL_STAGED",
+          "semantic": "Mean held-out family adaptation AUC in the original Phase 5.89 process.",
+          "unit": "NORMALIZED_AUC",
+          "estimate_pointer": "/condition_summaries/GATED_MODAL_STAGED/held_out_adaptation_auc/mean",
+          "n_from_seeds": true,
+          "seeds": [9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008],
+          "aggregation_unit": "SEED",
+          "higher_is_better": true,
+          "analysis_status": "ORIGINAL_PROTOCOL_PASS_EXTERNAL_PROCESS",
+          "interval": {
+            "status": "REPORTED_95_PERCENT_BOOTSTRAP",
+            "lower_pointer": "/condition_summaries/GATED_MODAL_STAGED/held_out_adaptation_auc/ci95_low",
+            "upper_pointer": "/condition_summaries/GATED_MODAL_STAGED/held_out_adaptation_auc/ci95_high",
+            "method": "DETERMINISTIC_PERCENTILE_BOOTSTRAP",
+            "resamples": 20000
+          }
+        },
+        {
+          "id": "frozen_source_retention",
+          "document": "summary",
+          "condition": "GATED_MODAL_STAGED",
+          "semantic": "Mean frozen source-family retention in the original Phase 5.89 process.",
+          "unit": "FRACTION_RETENTION",
+          "estimate_pointer": "/condition_summaries/GATED_MODAL_STAGED/frozen_source_retention/mean",
+          "n_from_seeds": true,
+          "seeds": [9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008],
+          "aggregation_unit": "SEED",
+          "higher_is_better": true,
+          "analysis_status": "ORIGINAL_PROTOCOL_PASS_EXTERNAL_PROCESS",
+          "interval": {
+            "status": "REPORTED_95_PERCENT_BOOTSTRAP",
+            "lower_pointer": "/condition_summaries/GATED_MODAL_STAGED/frozen_source_retention/ci95_low",
+            "upper_pointer": "/condition_summaries/GATED_MODAL_STAGED/frozen_source_retention/ci95_high",
+            "method": "DETERMINISTIC_PERCENTILE_BOOTSTRAP",
+            "resamples": 20000
+          }
+        },
+        {
+          "id": "h3_heritable_memory",
+          "document": "summary",
+          "condition": "INHERITED_SENSORY_PACKAGE_MINUS_RESET",
+          "semantic": "Primary paired recovery-AUC contrast H3 for heritable sensory memory in the original Phase 5.89 process.",
+          "unit": "NORMALIZED_AUC_DELTA",
+          "estimate_pointer": "/primary_contrasts/H3_heritable_memory/mean",
+          "n_from_seeds": true,
+          "seeds": [9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008],
+          "aggregation_unit": "PAIRED_SEED",
+          "higher_is_better": true,
+          "analysis_status": "HYPOTHESIS_PASSED_ORIGINAL_PROTOCOL",
+          "interval": {
+            "status": "REPORTED_95_PERCENT_BOOTSTRAP",
+            "lower_pointer": "/primary_contrasts/H3_heritable_memory/ci95_low",
+            "upper_pointer": "/primary_contrasts/H3_heritable_memory/ci95_high",
+            "method": "DETERMINISTIC_PERCENTILE_BOOTSTRAP",
+            "resamples": 20000
+          }
+        },
+        {
+          "id": "h5_capacity",
+          "document": "summary",
+          "condition": "GATED_MODAL_STAGED_MINUS_CAPACITY_MATCHED_PHENOTYPE",
+          "semantic": "Primary paired capacity-control contrast H5 in the original Phase 5.89 process.",
+          "unit": "NORMALIZED_AUC_DELTA",
+          "estimate_pointer": "/primary_contrasts/H5_capacity/mean",
+          "n_from_seeds": true,
+          "seeds": [9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008],
+          "aggregation_unit": "PAIRED_SEED",
+          "higher_is_better": true,
+          "analysis_status": "HYPOTHESIS_PASSED_ORIGINAL_PROTOCOL",
+          "interval": {
+            "status": "REPORTED_95_PERCENT_BOOTSTRAP",
+            "lower_pointer": "/primary_contrasts/H5_capacity/ci95_low",
+            "upper_pointer": "/primary_contrasts/H5_capacity/ci95_high",
+            "method": "DETERMINISTIC_PERCENTILE_BOOTSTRAP",
+            "resamples": 20000
+          }
+        }
+      ]
+    },
+    {
+      "id": "PHASE5_SOL_V12_ALGEBRA",
+      "phase": "5-SOL-V12",
+      "comparison": {
+        "class": "DIRECT_PROTOCOL_MATCH",
+        "directly_comparable": true,
+        "scope": "Direct only for the historical SOL algebra discovery pilot endpoints and paired conditions; not a confirmatory ecological or memory comparison.",
+        "execution_requirement": "READ_ONLY_STRUCTURED_ARTIFACT",
+        "bridge_equivalent": false
+      },
+      "claim_status": "DISCOVERY_ONLY_NOT_CONFIRMATORY",
+      "documents": [
+        {
+          "id": "summary",
+          "role": "STRUCTURED_SUMMARY",
+          "path": "phase5_sol/artifacts/canonical_v12/analysis/algebra_summary.json",
+          "sha256": "029233c292d8ea6d908bbd06b8405c6d099c4a6ae647d8f4ae1702524c315649",
+          "assertions": [
+            {"pointer": "/schema", "equals": "phase5-sol-arena-pilot-summary-v1"},
+            {"pointer": "/status", "equals": "DISCOVERY_SUMMARY_NOT_CONFIRMATORY"},
+            {"pointer": "/scientific_claims_allowed", "equals": false},
+            {"pointer": "/runs", "equals": 18}
+          ]
+        },
+        {
+          "id": "paired",
+          "role": "STRUCTURED_PAIRED_ANALYSIS",
+          "path": "phase5_sol/artifacts/canonical_v12/analysis/paired_analysis.json",
+          "sha256": "f10583ad525125af407c914737dcca02bc290555f03d45c58d6508e79180a730",
+          "assertions": [
+            {"pointer": "/analysis_config/bootstrap_interval", "equals": "deterministic_percentile_95"},
+            {"pointer": "/analysis_config/bootstrap_resamples", "equals": 10000},
+            {"pointer": "/analysis_config/underpowered_threshold", "equals": 6},
+            {"pointer": "/arena/conditions/SOL_FULL_T2/runs", "equals": 6},
+            {"pointer": "/arena/conditions/SOL_NO_PATTERN_SHAM/runs", "equals": 6},
+            {"pointer": "/arena/conditions/SOL_T1/runs", "equals": 6}
+          ]
+        }
+      ],
+      "links": [
+        {
+          "left_document": "paired",
+          "left_pointer": "/arena/conditions/SOL_FULL_T2/runs",
+          "right_document": "summary",
+          "right_pointer": "/conditions/SOL_FULL_T2/runs"
+        },
+        {
+          "left_document": "paired",
+          "left_pointer": "/arena/conditions/SOL_NO_PATTERN_SHAM/runs",
+          "right_document": "summary",
+          "right_pointer": "/conditions/SOL_NO_PATTERN_SHAM/runs"
+        },
+        {
+          "left_document": "paired",
+          "left_pointer": "/arena/conditions/SOL_T1/runs",
+          "right_document": "summary",
+          "right_pointer": "/conditions/SOL_T1/runs"
+        }
+      ],
+      "analysis_source": {
+        "path": "phase5_sol/src/neurodev_phase5sol/analysis.py",
+        "sha256": "cf9b46108601be3c2c59380acd3083ddf9b521c01ca8a6faf228656c037d14b1"
+      },
+      "source_set": {
+        "patterns": ["phase5_sol/artifacts/canonical_v12/algebra/runs/*.json"],
+        "exclude_patterns": ["*.pt.sha256.json"],
+        "expected_file_count": 18,
+        "expected_aggregate_sha256": "d2501406219742ba10ad7d034421ed3f8f730641176d5fe15b5276fa969dd115"
+      },
+      "metrics": [
+        {
+          "id": "sol_full_t2_held_out_composition_auc",
+          "document": "summary",
+          "condition": "SOL_FULL_T2",
+          "semantic": "Mean held-out composition AUC for SOL_FULL_T2 in the V12 algebra discovery pilot.",
+          "unit": "NORMALIZED_AUC",
+          "estimate_pointer": "/conditions/SOL_FULL_T2/auc/held_out_composition/mean",
+          "n_pointer": "/conditions/SOL_FULL_T2/runs",
+          "seeds": [50901, 50902, 50903, 50904, 50905, 50906],
+          "aggregation_unit": "SEED",
+          "higher_is_better": true,
+          "analysis_status": "PILOT_DESCRIPTIVE_NOT_CONFIRMATORY",
+          "observed_range": {
+            "minimum_pointer": "/conditions/SOL_FULL_T2/auc/held_out_composition/minimum",
+            "maximum_pointer": "/conditions/SOL_FULL_T2/auc/held_out_composition/maximum"
+          }
+        },
+        {
+          "id": "sol_full_t2_minus_no_pattern_composition_auc",
+          "document": "paired",
+          "condition": "SOL_FULL_T2_MINUS_SOL_NO_PATTERN_SHAM",
+          "semantic": "Paired seed-level held-out composition AUC difference between SOL_FULL_T2 and the no-pattern resource sham.",
+          "unit": "NORMALIZED_AUC_DELTA",
+          "estimate_pointer": "/arena/paired_comparisons/SOL_FULL_T2_minus_SOL_NO_PATTERN_SHAM/auc/held_out_composition/mean",
+          "n_pointer": "/arena/paired_comparisons/SOL_FULL_T2_minus_SOL_NO_PATTERN_SHAM/auc/held_out_composition/n",
+          "seeds": [50901, 50902, 50903, 50904, 50905, 50906],
+          "aggregation_unit": "PAIRED_SEED",
+          "higher_is_better": true,
+          "analysis_status": "PILOT_DESCRIPTIVE_NOT_CONFIRMATORY",
+          "interval": {
+            "status": "REPORTED_95_PERCENT_BOOTSTRAP_PILOT_DESCRIPTIVE",
+            "lower_pointer": "/arena/paired_comparisons/SOL_FULL_T2_minus_SOL_NO_PATTERN_SHAM/auc/held_out_composition/bootstrap_mean_95_ci/lower",
+            "upper_pointer": "/arena/paired_comparisons/SOL_FULL_T2_minus_SOL_NO_PATTERN_SHAM/auc/held_out_composition/bootstrap_mean_95_ci/upper",
+            "method_pointer": "/arena/paired_comparisons/SOL_FULL_T2_minus_SOL_NO_PATTERN_SHAM/auc/held_out_composition/bootstrap_mean_95_ci/method",
+            "resamples_pointer": "/arena/paired_comparisons/SOL_FULL_T2_minus_SOL_NO_PATTERN_SHAM/auc/held_out_composition/bootstrap_mean_95_ci/resamples",
+            "bootstrap_seed_pointer": "/arena/paired_comparisons/SOL_FULL_T2_minus_SOL_NO_PATTERN_SHAM/auc/held_out_composition/bootstrap_mean_95_ci/seed"
+          }
+        },
+        {
+          "id": "sol_full_t2_minus_no_pattern_depth_auc",
+          "document": "paired",
+          "condition": "SOL_FULL_T2_MINUS_SOL_NO_PATTERN_SHAM",
+          "semantic": "Paired seed-level held-out depth AUC difference between SOL_FULL_T2 and the no-pattern resource sham.",
+          "unit": "NORMALIZED_AUC_DELTA",
+          "estimate_pointer": "/arena/paired_comparisons/SOL_FULL_T2_minus_SOL_NO_PATTERN_SHAM/auc/held_out_depth/mean",
+          "n_pointer": "/arena/paired_comparisons/SOL_FULL_T2_minus_SOL_NO_PATTERN_SHAM/auc/held_out_depth/n",
+          "seeds": [50901, 50902, 50903, 50904, 50905, 50906],
+          "aggregation_unit": "PAIRED_SEED",
+          "higher_is_better": true,
+          "analysis_status": "PILOT_DESCRIPTIVE_NOT_CONFIRMATORY",
+          "interval": {
+            "status": "REPORTED_95_PERCENT_BOOTSTRAP_PILOT_DESCRIPTIVE",
+            "lower_pointer": "/arena/paired_comparisons/SOL_FULL_T2_minus_SOL_NO_PATTERN_SHAM/auc/held_out_depth/bootstrap_mean_95_ci/lower",
+            "upper_pointer": "/arena/paired_comparisons/SOL_FULL_T2_minus_SOL_NO_PATTERN_SHAM/auc/held_out_depth/bootstrap_mean_95_ci/upper",
+            "method_pointer": "/arena/paired_comparisons/SOL_FULL_T2_minus_SOL_NO_PATTERN_SHAM/auc/held_out_depth/bootstrap_mean_95_ci/method",
+            "resamples_pointer": "/arena/paired_comparisons/SOL_FULL_T2_minus_SOL_NO_PATTERN_SHAM/auc/held_out_depth/bootstrap_mean_95_ci/resamples",
+            "bootstrap_seed_pointer": "/arena/paired_comparisons/SOL_FULL_T2_minus_SOL_NO_PATTERN_SHAM/auc/held_out_depth/bootstrap_mean_95_ci/seed"
+          }
+        },
+        {
+          "id": "sol_full_t2_minus_t1_composition_auc",
+          "document": "paired",
+          "condition": "SOL_FULL_T2_MINUS_SOL_T1",
+          "semantic": "Paired seed-level held-out composition AUC difference between SOL_FULL_T2 and SOL_T1.",
+          "unit": "NORMALIZED_AUC_DELTA",
+          "estimate_pointer": "/arena/paired_comparisons/SOL_FULL_T2_minus_SOL_T1/auc/held_out_composition/mean",
+          "n_pointer": "/arena/paired_comparisons/SOL_FULL_T2_minus_SOL_T1/auc/held_out_composition/n",
+          "seeds": [50901, 50902, 50903, 50904, 50905, 50906],
+          "aggregation_unit": "PAIRED_SEED",
+          "higher_is_better": true,
+          "analysis_status": "PILOT_DESCRIPTIVE_NOT_CONFIRMATORY",
+          "interval": {
+            "status": "REPORTED_95_PERCENT_BOOTSTRAP_PILOT_DESCRIPTIVE",
+            "lower_pointer": "/arena/paired_comparisons/SOL_FULL_T2_minus_SOL_T1/auc/held_out_composition/bootstrap_mean_95_ci/lower",
+            "upper_pointer": "/arena/paired_comparisons/SOL_FULL_T2_minus_SOL_T1/auc/held_out_composition/bootstrap_mean_95_ci/upper",
+            "method_pointer": "/arena/paired_comparisons/SOL_FULL_T2_minus_SOL_T1/auc/held_out_composition/bootstrap_mean_95_ci/method",
+            "resamples_pointer": "/arena/paired_comparisons/SOL_FULL_T2_minus_SOL_T1/auc/held_out_composition/bootstrap_mean_95_ci/resamples",
+            "bootstrap_seed_pointer": "/arena/paired_comparisons/SOL_FULL_T2_minus_SOL_T1/auc/held_out_composition/bootstrap_mean_95_ci/seed"
+          }
+        }
+      ]
+    }
+  ]
+}

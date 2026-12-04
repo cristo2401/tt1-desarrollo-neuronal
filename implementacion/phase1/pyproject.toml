@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurodev-foundation"
+version = "0.1.0"
+description = "Fundación reproducible de Phase 1 para organismos neuronales estáticos"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "hydra-core>=1.3,<2",
+  "numpy>=2,<3",
+  "omegaconf>=2.3,<3",
+  "polars>=1.30,<2",
+  "pyarrow>=20,<30",
+  "PyYAML>=6,<7",
+  "torch>=2.8",
+]
+
+[project.optional-dependencies]
+dev = [
+  "mypy>=1.17",
+  "pytest>=9,<10",
+  "ruff>=0.12",
+]
+
+[project.scripts]
+neurodev-train = "neurodev.cli.train:main"
+neurodev-evaluate = "neurodev.cli.evaluate:main"
+neurodev-inspect = "neurodev.cli.inspect_run:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+markers = [
+  "training: ejecuta actualizaciones de pesos (no se usa durante la construcción de Phase 1)",
+  "gpu: requiere una GPU (no se usa durante la construcción de Phase 1)",
+  "data: requiere los archivos locales de Fashion-MNIST",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+packages = ["neurodev"]
+strict = true
+warn_unused_ignores = true

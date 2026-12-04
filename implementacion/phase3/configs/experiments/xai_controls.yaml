@@ -1,0 +1,6 @@
+experiment_id: P3-EXP-02
+controls: [useful, duplicated, zero_output, harmful]
+probe_split: validation
+metrics: [ranking_accuracy, sign_accuracy, probe_variance, intervention_cost]
+execution: {device: cpu, training_enabled: false}
+status: READ_ONLY_CONTROLS_READY

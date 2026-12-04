@@ -1,0 +1,12 @@
+schema_version: "1.0.0"
+experiment_id: P2_EXP_05_ADD_ZERO_RESIDUAL
+source_model: mlp_small_fmnist_v1
+action: ADD_BLOCK
+block_type: ResidualMLPBlock
+initialization: ZERO_LAST_PROJECTION
+shadow_split: validation
+optimizer_state_policy: ZERO_NEW_MOMENTS
+max_parameters: 1500000
+training_enabled: false
+device: cpu
+

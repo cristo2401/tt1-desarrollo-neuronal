@@ -1,0 +1,44 @@
+schema_version: 3.5.1
+experiment_id: P35-MD-TEXT20
+suite: MULTIDOMAIN_CAPACITY
+condition: ADAPTIVE
+runtime: {training_enabled: true, device: cuda, deterministic: true, seed: 4001}
+data:
+  manifest: data_multidomain/text20/manifest.json
+  diagnostic_probe_size: 256
+model:
+  input_features: 4096
+  classes: 20
+  initial_width: 8
+  width_ladder: [8, 16, 32, 64, 128, 256, 512]
+  maximum_residual_blocks: 1
+  hard_parameter_cap: 8000000
+  shadow_absolute_tolerance: 0.0002
+  shadow_relative_tolerance: 0.00002
+  shadow_max_loss_shock: 0.000001
+optimizer: {learning_rate: 0.001, weight_decay: 0.0001, gradient_clip_norm: 5.0}
+training:
+  batch_size: 256
+  steps: 8000
+  diagnostic_interval: 100
+  report_interval: 400
+  console_interval: 1000
+controller:
+  warmup_steps: 400
+  cooldown_steps: 400
+  persistence_windows: 2
+  plateau_window: 4
+  plateau_relative_improvement: 0.004
+  underfit_target_accuracy: 0.75
+  maximum_generalization_gap: 0.20
+  minimum_rank_fraction: 0.12
+  growth_pressure_threshold: 0.58
+  minimum_post_growth_relative_gain: 0.002
+matching: {yoked_minimum_gap_steps: 400, compute_relative_tolerance: 0.005, yoked_search_samples: 100000}
+resources: &resources
+  normal_soft_limit_gib: 8.0
+  high_headroom_limit_gib: 16.0
+  stress_limit_gib: 22.0
+  emergency_stop_gib: 24.0
+  minimum_free_reserve_gib: 8.0
+logging: {runs_dir: runs_multidomain, artifacts_dir: artifacts/multidomain}

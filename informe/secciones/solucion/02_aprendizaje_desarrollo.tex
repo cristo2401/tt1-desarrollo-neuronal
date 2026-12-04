@@ -1,0 +1,13 @@
+\textbf{Aprendizaje y desarrollo.} Los pesos se actualizan con AdamW. El regulador
+de la fase 3 ajusta tasa de aprendizaje, proporción de \textit{replay} y ponderación
+de grupos según señales de estancamiento, olvido e interferencia. Sus reglas son
+heurísticas; la fase 4 evoluciona sus parámetros. El controlador estructural
+utiliza \texttt{NOOP}, \texttt{WIDEN}, \texttt{ADD\_BLOCK},
+\texttt{MARK\_DORMANT}, \texttt{REACTIVATE} y \texttt{PRUNE\_COMPACT}.
+
+La madurez, la persistencia del diagnóstico y una separación mínima entre acciones
+limitan el crecimiento y la poda. Antes de ejecutar un cambio se comprueban
+recursos y estabilidad. El ensanchamiento y la inserción neutral buscan preservar
+la función~\citep{chen2015net2net}; la validación en sombra decide aceptar o
+revertir. Los checkpoints conservan estructura, pesos, optimizador, memoria y
+estado aleatorio para restaurar la ejecución~\citep{tt1arquitectura}.

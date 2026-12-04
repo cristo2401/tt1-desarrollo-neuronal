@@ -1,0 +1,171 @@
+schema_version: 4.7.0
+experiment: P4.7-COST-AWARE-UNCERTAINTY-STRUCTURAL-CONTROL
+status: PREREGISTERED_NOT_RUN
+
+provenance:
+  phase4_root: ../phase4
+  phase4_campaigns: ../phase4/artifacts/neural_campaigns/canonical
+  phase4_config: ../phase4/configs/experiments/neural_evolution.yaml
+  phase45_freeze: ../phase4_5/artifacts/canonical/analysis/final_freeze.json
+  phase46_root: ../phase4_6
+  phase46_preregistration: ../phase4_6/artifacts/preregistration_freeze.json
+  phase46_controller: ../phase4_6/artifacts/discovery/controller.json
+  phase46_controller_freeze: ../phase4_6/artifacts/discovery/controller_freeze.json
+  phase46_final_freeze: ../phase4_6/artifacts/canonical/analysis/final_freeze.json
+  multidomain_root: ../phase3_5/data_multidomain
+  fashion_split_manifest: ../phase1/data/fashion-mnist/splits/seed_20260819.json
+
+source_seeds: [4601, 4602, 4603]
+pilot_seed: 47059
+
+data_policy:
+  official_test_allowed: false
+  validation_allowed: false
+  discovery_splits: [train, development, T_EVO]
+  evaluation_splits: [train, development, T_META]
+  zero_shot_families: [k49lt, cifar100]
+
+families:
+  fashion_evo: {source: fashion, partition: EVO, input_features: 784, classes: 10, task_groups: 5}
+  fashion_meta: {source: fashion, partition: META, input_features: 784, classes: 10, task_groups: 5}
+  text20: {source: multidomain, partition: DEVELOPMENT, input_features: 4096, classes: 20, task_groups: 4}
+  har: {source: multidomain, partition: DEVELOPMENT, input_features: 1152, classes: 6, task_groups: 3}
+  k49lt: {source: multidomain, partition: DEVELOPMENT, input_features: 784, classes: 49, task_groups: 7}
+  cifar100: {source: multidomain, partition: DEVELOPMENT, input_features: 3072, classes: 100, task_groups: 5}
+
+model:
+  architecture: DynamicMLP
+  initial_width: 128
+
+training:
+  steps_per_task: 120
+  batch_size: 256
+  diagnostic_interval: 30
+  probe_size: 384
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  gradient_clip_norm: 5.0
+  replay_capacity: 500
+  replay_add_interval: 5
+  replay_add_count: 24
+  time_scale: 0.25
+
+structure:
+  actions: [NOOP, WIDEN, ADD_BLOCK, PRUNE]
+  hard_parameter_cap: 1500000
+  maximum_prune_damage: 0.01
+  function_tolerance: 0.00001
+  maximum_actions_per_life: 4
+  structural_cooldown: 60
+  widen_units: 64
+  widen_before_add_block: 1
+  minimum_prune_age: 60
+
+reward:
+  estimator: factual_randomized_two_window
+  short_horizon_weight: 0.35
+  long_horizon_weight: 0.65
+  opportunity_weight: 1.0
+  retention_weight: 0.50
+  adaptation_weight: 0.20
+  retention_downside_weight: 1.00
+  structural_burden_weight: 1.50
+  damage_weight: 2.00
+  invalid_penalty: 1.0
+
+controller:
+  algorithm: per_action_extra_trees_lcb
+  seed: 47060
+  n_estimators: 128
+  max_depth: 7
+  min_samples_leaf: 8
+  max_features: 0.80
+  bootstrap: true
+  inverse_propensity_weighting: true
+  maximum_importance_weight: 10.0
+  uncertainty_beta: 0.25
+  margin: 0.002
+  minimum_samples_per_action: 40
+  ood_fallback: NOOP
+  random_weights: {NOOP: 0.30, WIDEN: 0.25, ADD_BLOCK: 0.20, PRUNE: 0.25}
+  base_features:
+    - plateau
+    - forgetting
+    - interference
+    - novelty
+    - age_fraction
+    - parameter_pressure
+    - compute_pressure
+    - redundancy
+    - recent_growth
+    - acquisition_slope
+    - retention_slope
+  static_features: [input_complexity, class_complexity, task_complexity]
+
+discovery:
+  families: [fashion_evo, text20, har]
+  primary_seeds: [47061, 47062, 47063, 47064, 47065, 47066, 47067, 47068,
+                  47069, 47070, 47071, 47072, 47073, 47074, 47075, 47076,
+                  47077, 47078, 47079, 47080, 47081, 47082, 47083, 47084]
+  reserve_seeds: [47085, 47086, 47087, 47088, 47089, 47090, 47091, 47092,
+                  47093, 47094, 47095, 47096, 47097, 47098, 47099, 47100]
+  alternating_recovery_noop: true
+  balanced_interventions: [ordinary, dormant, active_control]
+  stop_when_coverage_reached: true
+  minimum_transitions: 400
+  minimum_by_action: {NOOP: 80, WIDEN: 60, ADD_BLOCK: 40, PRUNE: 60}
+  minimum_domains_per_non_noop_action: 2
+  grouped_folds: 5
+
+freeze:
+  preregistration_path: artifacts/preregistration_freeze.json
+  controller_path: artifacts/discovery/controller.joblib
+  controller_audit_path: artifacts/discovery/controller_audit.json
+  transitions_path: artifacts/discovery/transitions.jsonl
+  controller_freeze_path: artifacts/discovery/controller_freeze.json
+  allow_updates_after_freeze: false
+
+evaluation:
+  families: [fashion_meta, text20, har, k49lt, cifar100]
+  seeds: [47101, 47102, 47103, 47104, 47105, 47106, 47107, 47108]
+  conditions:
+    - LEARNED47_SAFE
+    - LEARNED46_SAFE
+    - LEARNED47_G20_LEARN
+    - HEURISTIC_G20_DEV
+    - NO_GROWTH
+    - RANDOM47_SAFE
+    - STATIC47_MATCHED
+    - G20_LEARN_ONLY
+  controller_updates: false
+  common_random_numbers: true
+  bootstrap_resamples: 10000
+
+pruning_probe:
+  seeds: [47201, 47202, 47203, 47204, 47205, 47206, 47207, 47208]
+  widths: [128, 512]
+  dormant_and_active_pairs: true
+
+fitness_budget:
+  vram_bytes: 25769803776
+  gpu_seconds_per_life: 45.0
+  flops_reference: 180000000000
+
+runtime:
+  requested_device: cuda
+  deterministic: true
+  workers: 8
+  cpu_threads_per_worker: 1
+  minimum_free_vram_bytes: 12884901888
+
+gate:
+  require_integrity: true
+  minimum_fashion_vs_phase46: 0.0
+  minimum_fashion_vs_heuristic: 0.0
+  minimum_domains_over_random: 3
+  zero_shot_no_growth_noninferiority: -0.01
+  maximum_parameter_steps_ratio_vs_heuristic: 1.05
+  minimum_fashion_static_win_fraction: 0.50
+  minimum_dormant_prune_rate: 0.70
+  maximum_active_false_positive_rate: 0.10
+  maximum_accepted_prune_damage: 0.01

@@ -1,0 +1,52 @@
+{
+  "schema": "phase5.86-cross-family-preregistration-v1",
+  "status": "PREREGISTERED_NOT_RUN",
+  "parents": {
+    "genome": "P58_VALIDATED_NEURAL_GENOME",
+    "consolidation": "P585_DUAL_SUFFICIENT"
+  },
+  "question": "does a learned latent genome accelerate adaptation and survive incompatible text, temporal, vision and reinforcement-learning interfaces?",
+  "seeds": [8701, 8702, 8703, 8704, 8705, 8706, 8707, 8708],
+  "source_genomes": "Phase 5.85 DUAL seeds 8601-8608; encoder only, binary head excluded",
+  "conditions": [
+    "FULL_INHERITED_DUAL",
+    "ATTENTION_ONLY_DUAL",
+    "GENOME_RESET_DUAL",
+    "FROZEN_INHERITED",
+    "NO_GENOME",
+    "CAPACITY_MATCHED_BODY"
+  ],
+  "curriculum": {
+    "source_families": ["text20", "har"],
+    "held_out_adaptation_families": ["k49lt", "cifar100", "cartpole", "acrobot"],
+    "supervised_training_partition": "train",
+    "checkpoint_partition": "development",
+    "frozen_inference_partition": "validation",
+    "official_external_tests": "SEALED",
+    "task_identity": "only through the required peripheral adapter/head"
+  },
+  "three_passes": {
+    "pass_1": "sequential acquisition with continual genotype, phenotype and homeostasis",
+    "pass_2": "fixed validation and game episodes with no parameter updates",
+    "pass_3": "fresh matched phenotype, inherited versus reset genome relearning curves"
+  },
+  "homeostasis": {
+    "actions": ["NOOP", "GROW_SHARED_RESIDUAL", "PRUNE_REDUNDANT"],
+    "maximum_active_branches": 4,
+    "parameter_cap": 2500000,
+    "plateau_delta": 0.015,
+    "prune_output_rms": 0.0005
+  },
+  "primary_hypotheses": {
+    "H1_cross_family": "FULL_INHERITED_DUAL - GENOME_RESET_DUAL mean held-out adaptation AUC lower paired 95% CI > 0 and positive mean in at least 3/4 families",
+    "H2_retention": "source-family frozen revisit difference versus GENOME_RESET_DUAL lower paired 95% CI > -0.02",
+    "H3_causal_recovery": "fresh-body inherited - reset genome mean recovery AUC lower paired 95% CI > 0",
+    "H4_parameter_control": "FULL_INHERITED_DUAL held-out AUC exceeds CAPACITY_MATCHED_BODY with lower paired 95% CI > 0"
+  },
+  "decision": {
+    "complete_phase5": "H1, H2 and H3 pass; H4 reported separately",
+    "iterate_phase5_87": "if H1 or H3 fails, improve only the representation implicated by component and domain contrasts"
+  },
+  "controller_updates": 0
+}
+

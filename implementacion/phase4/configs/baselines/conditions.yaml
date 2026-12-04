@@ -1,0 +1,16 @@
+conditions:
+  - {id: P3_FIXED, family: genotype-phenotype}
+  - {id: GENOME_NEUTRAL, family: genotype-phenotype}
+  - {id: GENOME_PERTURBED, family: genotype-phenotype}
+  - {id: RANDOM_GENOME_SEARCH, family: genotype-phenotype}
+  - {id: EVOLVED_DEV, family: genotype-phenotype}
+  - {id: EVOLVED_LEARN, family: genotype-phenotype}
+  - {id: EVOLVED_JOINT, family: genotype-phenotype}
+  - {id: SINGLE_POP, family: population}
+  - {id: ISLANDS_NO_MIGRATION, family: population}
+  - {id: ISLANDS_MIGRATION, family: population}
+  - {id: ISLANDS_QD_ARCHIVE, family: population}
+  - {id: FIXED_SIGMA, family: variation}
+  - {id: BLOCK_SIGMA, family: variation}
+  - {id: SELF_ADAPTIVE_SIGMA, family: variation, staged: true}
+execution: {training_enabled: false, device: cpu}

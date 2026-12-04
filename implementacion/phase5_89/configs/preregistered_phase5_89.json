@@ -1,0 +1,38 @@
+{
+  "schema": "phase5.89-final-calibration-preregistration-v1",
+  "status": "PREREGISTERED_NOT_RUN",
+  "parent": "P588_FINAL_CALIBRATION_REQUIRED",
+  "fixed_intervention": {
+    "base": "heritable family-specific linear sensory path equal to generic control",
+    "modal_residual": "zero-output Conv1d/Conv2d/RL-MLP residual with family gate initialized at sigmoid(-2.5)",
+    "plasticity": "sensor learning rate 0.0002; phenotype learning rate unchanged at 0.0007",
+    "staging": "freeze shared vision residual after K49 and shared RL residual after CartPole",
+    "central_core": "inherited attention-residual encoder frozen",
+    "inheritance": "sensory paths and gates only; output heads never inherited"
+  },
+  "seeds": [9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008],
+  "conditions": [
+    "GATED_MODAL_STAGED",
+    "GATED_MODAL_UNSTAGED",
+    "GENERIC_SENSORY_STABLE",
+    "GATED_MODAL_RESET_CORE",
+    "GATED_MODAL_FROZEN_RESIDUAL",
+    "CAPACITY_MATCHED_PHENOTYPE"
+  ],
+  "schedule": "identical data, partitions, batch counts and environment seeds to 5.86-5.88",
+  "primary_hypotheses": {
+    "H1_safe_modal": "GATED_MODAL_STAGED - GENERIC_SENSORY_STABLE held-out AUC lower paired 95% CI > -0.01 and positive in >=2/4 target families",
+    "H2_retention": "source frozen retention difference versus generic lower paired 95% CI > -0.02",
+    "H3_heritable_memory": "fresh-body inherited - reset sensory package recovery AUC lower paired 95% CI > 0 and positive in >=4/6 families",
+    "H4_staging": "staged - unstaged frozen-all score paired effect reported; staged selected unless clearly inferior",
+    "H5_capacity": "staged - capacity-matched frozen-all score lower paired 95% CI > 0",
+    "H6_core": "staged - reset-core frozen-all score reported"
+  },
+  "decision": {
+    "complete_phase5": "H1, H2 and H3 pass; H4-H6 delimit mechanism and limitations",
+    "terminal_if_not_passed": "freeze best honest result and conclude which question remains unsupported; do not iterate further on the same evidence"
+  },
+  "official_external_tests": "SEALED",
+  "controller_updates": 0
+}
+

@@ -1,0 +1,1 @@
+"""Eventos vitales append-only."""

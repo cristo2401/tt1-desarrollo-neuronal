@@ -1,0 +1,10 @@
+{
+  "schema": "phase5-galaxy2-external-analysis-v1",
+  "gate": "REPLACE_WITH_S_U_OR_FACTORIAL",
+  "linked_artifact_sha256": [],
+  "preregistered_before_results": false,
+  "frozen_no_update": true,
+  "official_test_accessed": false,
+  "lineages": [],
+  "analysis_sha256": "COMPUTE_FROM_THE_UNSIGNED_COMPLETE_ARTIFACT"
+}

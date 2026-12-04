@@ -1,0 +1,257 @@
+schema_version: 4.87.0
+experiment: P4.87-STABLE-ROUTING-AND-MULTIEXPERT-DISTILLATION
+status: PREREGISTERED_NOT_RUN
+
+provenance:
+  phase4_root: ../phase4
+  phase4_campaigns: ../phase4/artifacts/neural_campaigns/canonical
+  phase4_config: ../phase4/configs/experiments/neural_evolution.yaml
+  phase45_freeze: ../phase4_5/artifacts/canonical/analysis/final_freeze.json
+  phase46_root: ../phase4_6
+  phase46_preregistration: ../phase4_6/artifacts/preregistration_freeze.json
+  phase46_controller: ../phase4_6/artifacts/discovery/controller.json
+  phase46_controller_freeze: ../phase4_6/artifacts/discovery/controller_freeze.json
+  phase46_final_freeze: ../phase4_6/artifacts/canonical/analysis/final_freeze.json
+  phase47_root: ../phase4_7
+  phase47_preregistration: ../phase4_7/artifacts/preregistration_freeze.json
+  phase47_controller: ../phase4_7/artifacts/discovery/controller.joblib
+  phase47_controller_freeze: ../phase4_7/artifacts/discovery/controller_freeze.json
+  phase47_transitions: ../phase4_7/artifacts/discovery/transitions.jsonl
+  phase47_final_freeze: ../phase4_7/artifacts/canonical/analysis/final_freeze.json
+  phase475_root: ../phase4_75
+  phase475_preregistration: ../phase4_75/artifacts/preregistration_freeze.json
+  phase475_controller: ../phase4_75/artifacts/discovery/controller.joblib
+  phase475_controller_freeze: ../phase4_75/artifacts/discovery/controller_freeze.json
+  phase475_transitions: ../phase4_75/artifacts/discovery/transitions.jsonl
+  phase475_final_freeze: ../phase4_75/artifacts/canonical/analysis/final_freeze.json
+  phase475_amendment_freeze: ../phase4_75/artifacts/amendments/AMENDMENT_FREEZE.json
+  phase48_root: ../phase4_8
+  phase48_preregistration: ../phase4_8/artifacts/preregistration_freeze.json
+  phase48_controller: ../phase4_8/artifacts/curriculum/controller.joblib
+  phase48_controller_freeze: ../phase4_8/artifacts/curriculum/controller_freeze.json
+  phase48_transitions: ../phase4_8/artifacts/curriculum/transitions.jsonl
+  phase48_final_freeze: ../phase4_8/artifacts/canonical/analysis/final_freeze.json
+  phase485_root: ../phase4_85
+  phase485_preregistration: ../phase4_85/artifacts/preregistration_freeze.json
+  phase485_controller: ../phase4_85/artifacts/curriculum/controller.joblib
+  phase485_offline_controller: ../phase4_85/artifacts/curriculum/offline_controller.joblib
+  phase485_controller_freeze: ../phase4_85/artifacts/curriculum/controller_freeze.json
+  phase485_transitions: ../phase4_85/artifacts/curriculum/transitions.jsonl
+  phase485_evaluation: ../phase4_85/artifacts/canonical/lives.jsonl
+  phase485_final_freeze: ../phase4_85/artifacts/canonical/analysis/final_freeze.json
+  phase486_root: ../phase4_86
+  phase486_preregistration: ../phase4_86/artifacts/preregistration_freeze.json
+  phase486_amendment: ../phase4_86/artifacts/amendments/AMENDMENT_FREEZE.json
+  phase486_controller_genome: ../phase4_86/artifacts/controller_genome/controller_genome.json
+  phase486_selective_controller: ../phase4_86/artifacts/controller_genome/selective_controller.joblib
+  phase486_selective_transitions: ../phase4_86/artifacts/controller_genome/selective_transitions.jsonl
+  phase486_controller_freeze: ../phase4_86/artifacts/controller_genome/controller_freeze.json
+  phase486_evaluation: ../phase4_86/artifacts/canonical/lives.jsonl
+  phase486_final_freeze: ../phase4_86/artifacts/canonical/analysis/final_freeze.json
+  multidomain_root: ../phase3_5/data_multidomain
+  fashion_split_manifest: ../phase1/data/fashion-mnist/splits/seed_20260819.json
+  kmnist_train_images: ../phase1/data/kmnist/kmnist-train-imgs.npz
+  kmnist_train_labels: ../phase1/data/kmnist/kmnist-train-labels.npz
+  mnist_train_images: ../phase1/data/mnist/raw/train-images-idx3-ubyte.gz
+  mnist_train_labels: ../phase1/data/mnist/raw/train-labels-idx1-ubyte.gz
+  cifar10_train_directory: ../phase1/data/cifar10/extracted/cifar-10-batches-bin
+
+source_seeds: [4601, 4602, 4603]
+pilot_seed: 48700
+
+data_policy:
+  official_test_allowed: false
+  validation_allowed: false
+  controller_selection_source: phase485_and_phase486_frozen_evaluations_as_development
+  evaluation_splits: [train, development, T_META, TRAIN_RESERVED]
+  fresh_zero_shot_family: cifar10_holdout
+
+families:
+  fashion_evo: {source: fashion, partition: EVO, input_features: 784, classes: 10, task_groups: 5}
+  fashion_meta: {source: fashion, partition: META, input_features: 784, classes: 10, task_groups: 5}
+  text20: {source: multidomain, partition: DEVELOPMENT, input_features: 4096, classes: 20, task_groups: 4}
+  har: {source: multidomain, partition: DEVELOPMENT, input_features: 1152, classes: 6, task_groups: 3}
+  k49lt: {source: multidomain, partition: DEVELOPMENT, input_features: 784, classes: 49, task_groups: 7}
+  cifar100: {source: multidomain, partition: DEVELOPMENT, input_features: 3072, classes: 100, task_groups: 5}
+  kmnist_holdout: {source: kmnist_train_reserved, partition: HELDOUT, input_features: 784, classes: 10, task_groups: 5}
+  mnist_holdout: {source: mnist_train_reserved, partition: HELDOUT, input_features: 784, classes: 10, task_groups: 5}
+  cifar10_holdout: {source: cifar10_train_reserved, partition: HELDOUT, input_features: 3072, classes: 10, task_groups: 5}
+
+model:
+  architecture: DynamicMLP
+  initial_width: 128
+
+training:
+  steps_per_task: 120
+  batch_size: 256
+  diagnostic_interval: 30
+  probe_size: 384
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  gradient_clip_norm: 5.0
+  replay_capacity: 500
+  replay_add_interval: 5
+  replay_add_count: 24
+  time_scale: 0.25
+
+structure:
+  actions: [NOOP, WIDEN, ADD_BLOCK, PRUNE]
+  hard_parameter_cap: 1500000
+  maximum_prune_damage: 0.01
+  function_tolerance: 0.00001
+  maximum_actions_per_life: 3
+  structural_cooldown: 60
+  widen_units: 64
+  widen_before_add_block: 1
+  minimum_prune_age: 60
+
+reward:
+  estimator: sequential_one_step_constrained_return
+  opportunity_weight: 1.0
+  retention_weight: 0.55
+  adaptation_weight: 0.20
+  retention_downside_weight: 1.25
+  structural_burden_weight: 2.25
+  damage_weight: 3.00
+  invalid_penalty: 1.0
+
+rl:
+  algorithm: multiexpert_distilled_genome_conditioned_fqi
+  seed: 48701
+  discount: 0.90
+  iterations: 8
+  n_estimators: 192
+  fit_jobs: 8
+  max_depth: 10
+  min_samples_leaf: 5
+  max_features: 0.85
+  bootstrap: true
+  maximum_importance_weight: 10.0
+  target_uncertainty_beta: 0.10
+  target_clip: 3.0
+  selection_uncertainty_beta: 0.12
+  margin: 0.12
+  teacher_override_tolerance: 0.10
+  teacher_uncertainty_beta: 0.20
+  teacher_margin: 0.001
+  teacher_minimum_samples_per_action: 60
+  teacher_support_tolerance_fraction: 0.10
+  family_balance_power: 0.50
+  online_weight: 1.10
+  reward_scale_quantile: 0.90
+  reward_scale_floor: 0.05
+  support_quantile_low: 0.005
+  support_quantile_high: 0.995
+  minimum_prune_safe_probability_lcb: 0.80
+  maximum_growth_actions_by_family:
+    fashion_evo: 2
+    fashion_meta: 2
+    text20: 1
+    har: 1
+    k49lt: 0
+    cifar100: 0
+    kmnist_holdout: 2
+    mnist_holdout: 2
+    cifar10_holdout: 0
+  maximum_compute_pressure_by_family:
+    fashion_evo: 0.24
+    fashion_meta: 0.24
+    text20: 0.34
+    har: 0.22
+    k49lt: 0.20
+    cifar100: 0.32
+    kmnist_holdout: 0.24
+    mnist_holdout: 0.24
+    cifar10_holdout: 0.32
+
+stable_routing:
+  default: P475_SANITIZED
+  routes_g20:
+    fashion_meta: P475_SANITIZED
+    text20: P475_SANITIZED
+    har: P475_SANITIZED
+    k49lt: P475_SANITIZED
+    cifar100: P475_SANITIZED
+    kmnist_holdout: P48
+    mnist_holdout: P48
+    cifar10_holdout: P475_SANITIZED
+  routes_neutral:
+    fashion_meta: P475_SANITIZED
+    text20: P475_SANITIZED
+    har: P475_SANITIZED
+    k49lt: P475_SANITIZED
+    cifar100: P475_SANITIZED
+    kmnist_holdout: P475_SANITIZED
+    mnist_holdout: P475_SANITIZED
+    cifar10_holdout: P475_SANITIZED
+  aliases:
+    kmnist_holdout: fashion_meta
+    mnist_holdout: fashion_meta
+    cifar10_holdout: cifar100
+  evidence_rule: replicated_direction_or_conservative_fallback
+
+distillation:
+  base_transitions: ../phase4_86/artifacts/controller_genome/selective_transitions.jsonl
+  expert_lives: ../phase4_86/artifacts/canonical/lives.jsonl
+  expert_condition_by_family:
+    fashion_meta: P475_G20
+    text20: P475_G20
+    har: P475_G20
+    k49lt: P475_G20
+    cifar100: P475_G20
+    kmnist_holdout: RL48_G20
+    mnist_holdout: RL48_G20
+  minimum_total_transitions: 5000
+  minimum_action_counts: {NOOP: 3500, WIDEN: 180, ADD_BLOCK: 80, PRUNE: 300}
+
+evaluation:
+  families: [fashion_meta, text20, har, k49lt, cifar100, kmnist_holdout, mnist_holdout, cifar10_holdout]
+  phase475_budget_aliases: {kmnist_holdout: fashion_meta, mnist_holdout: fashion_meta, cifar10_holdout: cifar100}
+  seeds: [487101, 487102, 487103, 487104, 487105, 487106, 487107, 487108, 487109, 487110, 487111, 487112]
+  conditions:
+    - STABLE87_G20
+    - STABLE87_NEUTRAL
+    - DISTILLED87_G20
+    - SELECTIVE86_G20
+    - RL48_G20
+    - P475_G20
+    - P475_NEUTRAL
+    - HEURISTIC_G20_DEV
+    - NO_GROWTH_G20_LEARN
+    - STATIC87_MATCHED
+  controller_updates: false
+  common_random_numbers: true
+  bootstrap_resamples: 10000
+
+pruning_probe:
+  seeds: [487201, 487202, 487203, 487204, 487205, 487206, 487207, 487208, 487209, 487210, 487211, 487212]
+  widths: [128, 512]
+
+fitness_budget:
+  vram_bytes: 25769803776
+  gpu_seconds_per_life: 45.0
+  flops_reference: 180000000000
+
+runtime:
+  requested_device: cuda
+  deterministic: true
+  workers: 8
+  cpu_threads_per_worker: 1
+  minimum_free_vram_bytes: 12884901888
+
+gate:
+  require_integrity: true
+  minimum_macro_vs_p475_g20: 0.0
+  minimum_fashion_vs_p475_g20: -0.002
+  minimum_text_vs_p475_g20: -0.002
+  minimum_domains_genome_synergy: 4
+  maximum_parameter_steps_ratio_vs_heuristic: 1.05
+  kmnist_no_growth_noninferiority: -0.01
+  mnist_no_growth_noninferiority: -0.01
+  cifar10_no_growth_noninferiority: -0.01
+  minimum_distilled_domains_vs_selective: 4
+  maximum_support_fallback_rate: 0.30
+  minimum_dormant_prune_rate: 0.70
+  maximum_active_false_positive_rate: 0.10
+  maximum_accepted_prune_damage: 0.01
+  maximum_policy_ood_rate: 0.01

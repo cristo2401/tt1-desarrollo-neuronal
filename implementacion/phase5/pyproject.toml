@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurodev-heterogeneous-routing"
+version = "0.1.0"
+description = "Phase 5: typed modular anatomy, conditional routing and continual learning"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=2,<3",
+  "omegaconf>=2.3,<3",
+  "torch>=2.8",
+]
+
+[project.optional-dependencies]
+dev = ["mypy>=1.17", "pytest>=9,<10", "ruff>=0.12"]
+
+[project.scripts]
+neurodev-phase5-validate = "neurodev_phase5.cli.validate_foundation:main"
+neurodev-phase5-validate-configs = "neurodev_phase5.cli.validate_configs:main"
+neurodev-phase5-campaign = "neurodev_phase5.cli.trained_campaign:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+markers = [
+  "training: actualiza pesos; prohibido en la verificación actual",
+  "gpu: requiere GPU; prohibido en la verificación actual",
+  "data: requiere datasets locales",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+packages = ["neurodev_phase5"]
+mypy_path = ["../phase1/src", "../phase2/src", "../phase3/src", "../phase4/src"]
+strict = true
+warn_unused_ignores = true

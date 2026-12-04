@@ -1,0 +1,1 @@
+{"content_sha256":"323e40ab482167c5d53088d135cf7df5b84bd4c292d9ff58a00e63ab92411f1c","device":"cuda","gpu":"NVIDIA GeForce RTX 5090","numpy":"2.5.2","sklearn":"1.9.0","torch":"2.13.0+cu130"}

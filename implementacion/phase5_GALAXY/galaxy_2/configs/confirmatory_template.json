@@ -1,0 +1,12 @@
+{
+  "schema": "phase5-galaxy2-confirmatory-template-v1",
+  "status": "TEMPLATE_NOT_PREREGISTERED",
+  "gate_s_required": true,
+  "gate_u_required": true,
+  "external_suite_required": true,
+  "external_suite_created": false,
+  "external_suite_accessed": false,
+  "results_observed": false,
+  "confirmatory_claims_allowed": false,
+  "advance_allowed": false
+}

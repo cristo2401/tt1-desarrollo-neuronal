@@ -1,0 +1,13 @@
+schema_version: "1.0.0"
+experiment_id: P2_EXP_04_DAMAGING_PRUNE_ROLLBACK
+source_model: mlp_small_fmnist_v1
+action: PRUNE
+prune_kind: APPROXIMATE
+target_module: hidden
+indices: [0, 1, 2, 3, 4, 5, 6, 7]
+shadow_split: validation
+max_loss_shock: 1.0e-8
+max_parameters: 1500000
+training_enabled: false
+device: cpu
+
