@@ -12,7 +12,9 @@ La galería reúne **nueve figuras** sobre CIFAR-100, poda, reactivación de ram
 
 ## Empezar
 
-Desde una terminal con Git y Mamba instalados, clona el repositorio y entra en él.
+Necesitas Git y Mamba. Los entornos instalan Python 3.12 y las bibliotecas. Para recalcular las figuras basta una CPU. El entrenamiento admite CPU o una GPU NVIDIA compatible con CUDA 13. [Instalar Mamba con Miniforge](https://github.com/conda-forge/miniforge) · [Entornos y hardware](documentacion/reproducibilidad.md#entorno-y-hardware)
+
+Desde una terminal, clona el repositorio y entra en él.
 
 ```bash
 git clone https://github.com/cristo2401/tt1-desarrollo-neuronal.git
@@ -55,6 +57,10 @@ mamba run -n tt1-cuda python experimentos/crecimiento_cifar100/entrenar.py compl
 | Repetir el examen del híbrido de 600.000 parámetros sobre las 10.000 imágenes de CIFAR-100 | `python experimentos/diccionario_visual/clasificar.py --modelo hibrido --examen` |
 
 El organismo de arena conserva pesos, genoma, rutas y estado de la poda. Los tres checkpoints de visión corresponden a la red densa que crece, al diccionario de solo bloques y al híbrido convolucional con diccionario. Cada uno tiene su propio protocolo. [Organismo actual](organismo_actual/README.md) · [Diccionario visual](experimentos/diccionario_visual/README.md)
+
+## Obtener los datos
+
+El entrenamiento principal descarga y verifica CIFAR-100 automáticamente. Para los otros experimentos, la guía indica cómo obtener los corpus de imágenes, los textos de 20 Newsgroups y las señales de UCI HAR. El juego de balizas genera las partidas por código. El clon incluye los pesos, los registros y las predicciones que permiten verificar los resultados en CPU. [Fuentes de datos y comandos de preparación](documentacion/reproducibilidad.md#datos-y-salidas)
 
 ## Experimentos y materiales
 
