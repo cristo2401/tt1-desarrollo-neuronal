@@ -1,0 +1,5 @@
+arquitectura,vista,n_semillas,diferencia_pp,ic95_inf,ic95_sup
+CNN residual,simple,5,0.068,-0.61809,0.75409
+CNN residual,espejo,5,0.106,-0.77438,0.98638
+Parches jerárquicos,simple,3,2.78,1.71356,3.84644
+Parches jerárquicos,espejo,3,2.58,1.13856,4.02144

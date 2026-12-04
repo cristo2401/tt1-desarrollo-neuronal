@@ -1,0 +1,101 @@
+id_clase,clase,id_familia,familia_original,familia_es
+0,apple,4,fruit_and_vegetables,Frutas y verduras
+1,aquarium_fish,1,fish,Peces
+2,baby,14,people,Personas
+3,bear,8,large_carnivores,Grandes carnívoros
+4,beaver,0,aquatic_mammals,Mamíferos acuáticos
+5,bed,6,household_furniture,Muebles
+6,bee,7,insects,Insectos
+7,beetle,7,insects,Insectos
+8,bicycle,18,vehicles_1,Vehículos 1
+9,bottle,3,food_containers,Envases de alimentos
+10,bowl,3,food_containers,Envases de alimentos
+11,boy,14,people,Personas
+12,bridge,9,large_man-made_outdoor_things,Construcciones al aire libre
+13,bus,18,vehicles_1,Vehículos 1
+14,butterfly,7,insects,Insectos
+15,camel,11,large_omnivores_and_herbivores,Grandes omnívoros y herbívoros
+16,can,3,food_containers,Envases de alimentos
+17,castle,9,large_man-made_outdoor_things,Construcciones al aire libre
+18,caterpillar,7,insects,Insectos
+19,cattle,11,large_omnivores_and_herbivores,Grandes omnívoros y herbívoros
+20,chair,6,household_furniture,Muebles
+21,chimpanzee,11,large_omnivores_and_herbivores,Grandes omnívoros y herbívoros
+22,clock,5,household_electrical_devices,Electrodomésticos
+23,cloud,10,large_natural_outdoor_scenes,Paisajes naturales
+24,cockroach,7,insects,Insectos
+25,couch,6,household_furniture,Muebles
+26,crab,13,non-insect_invertebrates,Otros invertebrados
+27,crocodile,15,reptiles,Reptiles
+28,cup,3,food_containers,Envases de alimentos
+29,dinosaur,15,reptiles,Reptiles
+30,dolphin,0,aquatic_mammals,Mamíferos acuáticos
+31,elephant,11,large_omnivores_and_herbivores,Grandes omnívoros y herbívoros
+32,flatfish,1,fish,Peces
+33,forest,10,large_natural_outdoor_scenes,Paisajes naturales
+34,fox,12,medium_mammals,Mamíferos medianos
+35,girl,14,people,Personas
+36,hamster,16,small_mammals,Mamíferos pequeños
+37,house,9,large_man-made_outdoor_things,Construcciones al aire libre
+38,kangaroo,11,large_omnivores_and_herbivores,Grandes omnívoros y herbívoros
+39,keyboard,5,household_electrical_devices,Electrodomésticos
+40,lamp,5,household_electrical_devices,Electrodomésticos
+41,lawn_mower,19,vehicles_2,Vehículos 2
+42,leopard,8,large_carnivores,Grandes carnívoros
+43,lion,8,large_carnivores,Grandes carnívoros
+44,lizard,15,reptiles,Reptiles
+45,lobster,13,non-insect_invertebrates,Otros invertebrados
+46,man,14,people,Personas
+47,maple_tree,17,trees,Árboles
+48,motorcycle,18,vehicles_1,Vehículos 1
+49,mountain,10,large_natural_outdoor_scenes,Paisajes naturales
+50,mouse,16,small_mammals,Mamíferos pequeños
+51,mushroom,4,fruit_and_vegetables,Frutas y verduras
+52,oak_tree,17,trees,Árboles
+53,orange,4,fruit_and_vegetables,Frutas y verduras
+54,orchid,2,flowers,Flores
+55,otter,0,aquatic_mammals,Mamíferos acuáticos
+56,palm_tree,17,trees,Árboles
+57,pear,4,fruit_and_vegetables,Frutas y verduras
+58,pickup_truck,18,vehicles_1,Vehículos 1
+59,pine_tree,17,trees,Árboles
+60,plain,10,large_natural_outdoor_scenes,Paisajes naturales
+61,plate,3,food_containers,Envases de alimentos
+62,poppy,2,flowers,Flores
+63,porcupine,12,medium_mammals,Mamíferos medianos
+64,possum,12,medium_mammals,Mamíferos medianos
+65,rabbit,16,small_mammals,Mamíferos pequeños
+66,raccoon,12,medium_mammals,Mamíferos medianos
+67,ray,1,fish,Peces
+68,road,9,large_man-made_outdoor_things,Construcciones al aire libre
+69,rocket,19,vehicles_2,Vehículos 2
+70,rose,2,flowers,Flores
+71,sea,10,large_natural_outdoor_scenes,Paisajes naturales
+72,seal,0,aquatic_mammals,Mamíferos acuáticos
+73,shark,1,fish,Peces
+74,shrew,16,small_mammals,Mamíferos pequeños
+75,skunk,12,medium_mammals,Mamíferos medianos
+76,skyscraper,9,large_man-made_outdoor_things,Construcciones al aire libre
+77,snail,13,non-insect_invertebrates,Otros invertebrados
+78,snake,15,reptiles,Reptiles
+79,spider,13,non-insect_invertebrates,Otros invertebrados
+80,squirrel,16,small_mammals,Mamíferos pequeños
+81,streetcar,19,vehicles_2,Vehículos 2
+82,sunflower,2,flowers,Flores
+83,sweet_pepper,4,fruit_and_vegetables,Frutas y verduras
+84,table,6,household_furniture,Muebles
+85,tank,19,vehicles_2,Vehículos 2
+86,telephone,5,household_electrical_devices,Electrodomésticos
+87,television,5,household_electrical_devices,Electrodomésticos
+88,tiger,8,large_carnivores,Grandes carnívoros
+89,tractor,19,vehicles_2,Vehículos 2
+90,train,18,vehicles_1,Vehículos 1
+91,trout,1,fish,Peces
+92,tulip,2,flowers,Flores
+93,turtle,15,reptiles,Reptiles
+94,wardrobe,6,household_furniture,Muebles
+95,whale,0,aquatic_mammals,Mamíferos acuáticos
+96,willow_tree,17,trees,Árboles
+97,wolf,8,large_carnivores,Grandes carnívoros
+98,woman,14,people,Personas
+99,worm,13,non-insect_invertebrates,Otros invertebrados

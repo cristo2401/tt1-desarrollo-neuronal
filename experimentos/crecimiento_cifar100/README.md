@@ -28,3 +28,7 @@ python experimentos/crecimiento_cifar100/entrenar.py completo
 El primer comando requiere el entorno de análisis. Los otros tres requieren un entorno de modelos. Para utilizar una descarga existente se puede añadir `--archivo-cifar /ruta/cifar-100-binary.tar.gz` a los comandos de examen o entrenamiento. El examen de pesos usa el checkpoint original de la semilla 4101, con 1.624.676 parámetros. En las 10.000 imágenes acertó 2.344 (23,44 %). Los pesos se cargan en CPU por defecto.
 
 [Registros de examen originales](registros.json) · [Trayectorias originales](trayectorias.json) · [Resultados de los 25 reentrenamientos](../../resultados/crecimiento_cifar100/replica_5090.json) · [Instalación y archivos de salida](../../documentacion/reproducibilidad.md)
+
+## Durante el entrenamiento
+
+El nuevo gráfico contrasta la curva de validación y el cómputo acumulado de la adaptativa con los dos controles fijos emparejados por tamaño final o por cómputo. Las 625 mediciones proceden de los `summary.json` de las 25 vidas originales a intervalos de 500 pasos. La última validación y el examen oficial tienen imágenes distintas. [Figura](../../resultados/galeria/cifar100_crecimiento.png) · [Filas originales por paso y semilla](validacion_por_paso.csv)

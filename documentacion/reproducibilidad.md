@@ -36,3 +36,9 @@ Los CSV y el gráfico recalculados desde los registros publicados quedan en `sal
 - Para comprobar la integridad de los pesos, del registro de procedencia y de las mediciones distribuidas, ejecuta `sha256sum -c documentacion/SHA256SUMS` desde la raíz. [Huellas de los archivos](SHA256SUMS)
 
 Los contrastes de poda, reactivación, herencia y aprendizaje continuo tienen protocolos y unidades estadísticas propios. En cada carpeta se indica si el comando recalcula medias desde mediciones individuales o lee una comparación ya consolidada.
+
+## Figuras y examen de los modelos visuales
+
+Con el entorno de análisis, `python experimentos/figuras/generar.py` reconstruye la galería completa en `salidas/galeria/`. Para la comparación de CIFAR-100, el generador verifica que los cuatro protocolos identifican el mismo examen oficial. Comprueba la cuadrícula temporal y el área de validación de las 25 vidas densas. Para las 100 clases, compara contra los hashes originales de las predicciones, verifica que las etiquetas coinciden entre modelos y reconstruye los aciertos de cada semilla a una y dos vistas.
+
+Los valores de la galería resumen las ejecuciones históricas. Como comprobación adicional, se repitió la inferencia del híbrido con los pesos seleccionados por validación y las 10.000 imágenes oficiales. El checkpoint 601033 obtuvo 69,26 % a una vista y 70,78 % con imagen y espejo en la RTX 5090. [Galería y tablas](../resultados/galeria/README.md) · [Cómo repetir el examen](../experimentos/diccionario_visual/README.md)

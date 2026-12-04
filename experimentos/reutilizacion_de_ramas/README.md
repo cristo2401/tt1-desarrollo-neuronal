@@ -14,3 +14,5 @@ python3 experimentos/comparar.py ramas
 ```
 
 [Retornos por liga, jugador, bloque y condición](retornos.csv) · [Análisis original con intervalos y costes de reactivación](paneles.json) · [Implementación de las métricas](../../implementacion/phase7/phase7_2_r4/metrics_r4.py)
+
+[Ver la figura de este experimento](../../resultados/galeria/reactivacion.png)

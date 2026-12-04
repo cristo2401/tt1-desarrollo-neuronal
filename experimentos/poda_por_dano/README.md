@@ -14,3 +14,5 @@ python3 experimentos/comparar.py poda
 ```
 
 El comando recalcula las medias de Fashion-MNIST a partir de las filas de cada red e imprime la curva consolidada original de CIFAR-100. [54 mediciones de Fashion-MNIST](examen_fashion.json) · [Dosis y controles de la CNN](examen_cnn_cifar100.json) · [Código de la intervención](../../implementacion/phase8/phase8_5_r3/redes.py)
+
+[Ver la figura de este experimento](../../resultados/galeria/poda.png)

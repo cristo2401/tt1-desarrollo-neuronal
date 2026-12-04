@@ -20,3 +20,16 @@ python3 experimentos/comparar.py diccionario
 El primer comando genera una entrada sintética para comprobar la carga. El segundo devuelve las cinco clases más probables para una imagen propia. Con CIFAR-100 descargado también se puede usar `--indice-cifar 0`. La inferencia de dos vistas promedia los logits de la imagen y su reflejo. En un entorno recién instalado, el comando de examen en la 5090 reprodujo 4.670 aciertos a una vista y 4.916 a dos vistas.
 
 [Pesos entrenados](pesos_cifar100.pt) · [Exámenes por semilla](examen.json) · [Modelo y bloques compartidos](../../implementacion/phase5_GALAXY/galaxy_5/galaxy_5_2_r2/cifar100_solo_diccionario/red_pura.py) · [Diccionario de origen](../../implementacion/phase5_GALAXY/galaxy_5/galaxy_5_2_r2/artifacts/learned/library.json)
+
+## Comparación con un híbrido convolucional
+
+El híbrido utiliza convoluciones residuales 3 × 3 y un programa del diccionario sobre una cuadrícula. Mantiene 600.000 parámetros totales. El examen oficial de cinco semillas dio **69,20 %** a una vista y **70,78 %** con espejo. Al entrenar el mismo cuerpo con identidad en lugar del programa se obtuvieron **69,14 %** y **70,67 %**. La ventaja emparejada del programa con espejo fue +0,11 pp (IC del 95 % de −0,77 a +0,99). El cuerpo alternativo de parches ganó +2,58 pp frente a su propio control con espejo en tres semillas. [Figura con los controles](../../resultados/galeria/cifar100_aporte_bloques.png) · [Examen histórico del híbrido](examen_hibrido.json) · [Examen anterior de 18 épocas](examen_18_epocas.json)
+
+La opción `--modelo hibrido` carga el checkpoint de la semilla 601033, seleccionada en validación antes del examen. En la 5090 se verificaron **6.926/10.000** aciertos a una vista y **7.078/10.000** con espejo. El valor predeterminado, `--modelo bloques`, sigue cargando el clasificador de solo bloques de la semilla 601032. Se admiten `--imagen`, `--indice-cifar` y `--examen` para ambos modelos.
+
+```bash
+mamba run -n tt1-cuda python experimentos/diccionario_visual/clasificar.py --modelo hibrido --examen --dispositivo cuda
+mamba run -n tt1-modelos python experimentos/diccionario_visual/clasificar.py --modelo hibrido --imagen foto.jpg
+```
+
+[Pesos del híbrido](pesos_hibrido_cifar100.pt) · [Predicciones de los modelos de solo bloques](predicciones_bloques.npz) · [Predicciones del estudio híbrido](predicciones_hibrido.npz) · [Acierto por clase y modelo](../../resultados/galeria/cifar100_por_clase.csv)

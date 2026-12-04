@@ -9,3 +9,5 @@ python3 experimentos/comparar.py herencia
 ```
 
 El comando calcula la media de los 16 contrastes de herencia y consulta las mediciones consolidadas de retención de ambos paneles.
+
+[Ver la figura de este experimento](../../resultados/galeria/herencia.png) · [Ver el regreso a las ocho tareas](../../resultados/galeria/aprendizaje_continuo.png)

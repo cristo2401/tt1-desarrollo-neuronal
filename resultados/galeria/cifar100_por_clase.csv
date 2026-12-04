@@ -1,0 +1,101 @@
+id,clase,familia,n_imagenes,bloques_una_vista_pct,hibrido_una_vista_pct,bloques_con_espejo_pct,hibrido_con_espejo_pct
+0,apple,Frutas y verduras,100,73.4,85.4,73.6,85.4
+1,aquarium_fish,Peces,100,68.8,82.4,70.4,84.6
+2,baby,Personas,100,35.8,57.4,39.0,58.6
+3,bear,Grandes carnívoros,100,25.6,46.4,27.2,48.4
+4,beaver,Mamíferos acuáticos,100,28.8,57.6,33.2,58.6
+5,bed,Muebles,100,43.6,66.6,45.4,69.6
+6,bee,Insectos,100,50.0,76.6,53.6,78.4
+7,beetle,Insectos,100,51.4,74.8,55.2,77.4
+8,bicycle,Vehículos 1,100,49.2,80.6,49.6,82.4
+9,bottle,Envases de alimentos,100,54.6,75.6,53.6,77.0
+10,bowl,Envases de alimentos,100,33.2,47.4,34.2,50.2
+11,boy,Personas,100,29.0,50.0,29.8,49.6
+12,bridge,Construcciones al aire libre,100,47.4,78.0,48.0,80.2
+13,bus,Vehículos 1,100,40.6,64.4,42.2,66.6
+14,butterfly,Insectos,100,37.2,63.4,40.2,63.4
+15,camel,Grandes omnívoros y herbívoros,100,33.0,71.0,34.4,73.4
+16,can,Envases de alimentos,100,48.0,73.6,50.4,75.0
+17,castle,Construcciones al aire libre,100,59.8,81.4,61.6,80.6
+18,caterpillar,Insectos,100,45.6,63.8,49.4,65.4
+19,cattle,Grandes omnívoros y herbívoros,100,35.8,62.0,37.0,62.6
+20,chair,Muebles,100,73.6,84.4,74.8,85.2
+21,chimpanzee,Grandes omnívoros y herbívoros,100,66.6,87.2,68.8,89.0
+22,clock,Electrodomésticos,100,44.0,70.4,43.4,71.4
+23,cloud,Paisajes naturales,100,65.2,80.8,67.0,80.2
+24,cockroach,Insectos,100,68.0,81.4,70.0,82.2
+25,couch,Muebles,100,33.0,52.0,36.2,53.0
+26,crab,Otros invertebrados,100,38.0,63.2,39.8,65.2
+27,crocodile,Reptiles,100,27.6,54.2,29.4,54.6
+28,cup,Envases de alimentos,100,60.8,76.6,62.0,76.2
+29,dinosaur,Reptiles,100,40.4,65.8,41.4,65.8
+30,dolphin,Mamíferos acuáticos,100,48.4,63.8,48.4,66.6
+31,elephant,Grandes omnívoros y herbívoros,100,41.2,64.0,42.2,67.8
+32,flatfish,Peces,100,39.6,60.4,40.6,62.6
+33,forest,Paisajes naturales,100,41.4,56.6,44.8,59.6
+34,fox,Mamíferos medianos,100,41.0,70.4,46.6,72.8
+35,girl,Personas,100,24.8,40.2,26.0,47.0
+36,hamster,Mamíferos pequeños,100,45.6,76.8,45.4,78.0
+37,house,Construcciones al aire libre,100,40.4,75.0,45.2,75.0
+38,kangaroo,Grandes omnívoros y herbívoros,100,32.8,59.6,34.2,62.6
+39,keyboard,Electrodomésticos,100,61.0,84.8,64.4,86.8
+40,lamp,Electrodomésticos,100,39.2,60.0,41.4,59.4
+41,lawn_mower,Vehículos 2,100,69.0,85.6,69.8,86.6
+42,leopard,Grandes carnívoros,100,40.6,69.2,44.6,72.0
+43,lion,Grandes carnívoros,100,52.8,80.8,55.0,81.4
+44,lizard,Reptiles,100,20.8,40.4,22.2,41.0
+45,lobster,Otros invertebrados,100,28.6,53.2,33.0,56.6
+46,man,Personas,100,25.4,46.2,28.2,46.2
+47,maple_tree,Árboles,100,52.6,63.8,54.6,63.8
+48,motorcycle,Vehículos 1,100,70.4,94.0,72.4,95.8
+49,mountain,Paisajes naturales,100,63.6,85.4,66.4,87.6
+50,mouse,Mamíferos pequeños,100,25.8,54.0,28.8,57.2
+51,mushroom,Frutas y verduras,100,48.2,73.2,50.0,74.0
+52,oak_tree,Árboles,100,68.6,71.2,70.8,72.8
+53,orange,Frutas y verduras,100,73.2,93.4,75.0,94.0
+54,orchid,Flores,100,64.4,82.8,67.4,85.2
+55,otter,Mamíferos acuáticos,100,11.2,41.0,11.6,43.4
+56,palm_tree,Árboles,100,60.0,84.2,63.2,85.6
+57,pear,Frutas y verduras,100,46.2,77.2,47.2,77.8
+58,pickup_truck,Vehículos 1,100,51.2,80.4,54.0,82.2
+59,pine_tree,Árboles,100,42.4,64.6,45.0,65.0
+60,plain,Paisajes naturales,100,78.8,86.8,80.4,87.0
+61,plate,Envases de alimentos,100,57.0,65.4,57.2,67.0
+62,poppy,Flores,100,55.4,72.4,57.4,73.0
+63,porcupine,Mamíferos medianos,100,43.4,67.4,44.4,70.8
+64,possum,Mamíferos medianos,100,21.2,53.0,23.8,54.8
+65,rabbit,Mamíferos pequeños,100,25.6,51.2,28.8,53.2
+66,raccoon,Mamíferos medianos,100,28.8,78.2,31.6,80.4
+67,ray,Peces,100,40.0,55.0,40.8,56.8
+68,road,Construcciones al aire libre,100,82.8,93.0,83.8,93.8
+69,rocket,Vehículos 2,100,64.0,76.8,65.4,78.2
+70,rose,Flores,100,52.8,73.0,55.6,75.0
+71,sea,Paisajes naturales,100,67.8,80.6,69.0,81.8
+72,seal,Mamíferos acuáticos,100,19.8,43.0,22.0,45.8
+73,shark,Peces,100,40.2,50.4,41.6,53.2
+74,shrew,Mamíferos pequeños,100,29.0,53.2,29.8,52.2
+75,skunk,Mamíferos medianos,100,72.8,86.2,75.8,87.0
+76,skyscraper,Construcciones al aire libre,100,70.0,85.0,72.2,84.6
+77,snail,Otros invertebrados,100,25.0,62.4,27.0,64.8
+78,snake,Reptiles,100,31.2,57.4,33.6,59.6
+79,spider,Otros invertebrados,100,46.4,70.4,50.6,72.2
+80,squirrel,Mamíferos pequeños,100,14.6,54.6,15.0,55.4
+81,streetcar,Vehículos 2,100,41.4,68.8,44.6,70.2
+82,sunflower,Flores,100,76.6,89.2,80.8,90.2
+83,sweet_pepper,Frutas y verduras,100,43.8,67.4,47.8,69.8
+84,table,Muebles,100,37.6,62.8,39.8,65.2
+85,tank,Vehículos 2,100,63.8,83.0,65.4,84.2
+86,telephone,Electrodomésticos,100,50.0,73.6,53.6,76.0
+87,television,Electrodomésticos,100,59.8,83.4,63.6,84.6
+88,tiger,Grandes carnívoros,100,44.0,75.4,49.2,76.2
+89,tractor,Vehículos 2,100,52.8,82.0,58.0,83.8
+90,train,Vehículos 1,100,45.6,80.4,48.8,82.2
+91,trout,Peces,100,54.4,78.8,56.2,82.8
+92,tulip,Flores,100,36.4,64.4,40.2,66.0
+93,turtle,Reptiles,100,25.6,53.2,28.2,57.6
+94,wardrobe,Muebles,100,75.6,90.2,77.6,92.0
+95,whale,Mamíferos acuáticos,100,57.6,75.0,61.4,77.0
+96,willow_tree,Árboles,100,39.2,63.0,40.4,62.2
+97,wolf,Grandes carnívoros,100,45.6,73.8,48.0,76.4
+98,woman,Personas,100,25.2,48.0,26.2,50.8
+99,worm,Otros invertebrados,100,49.6,66.0,49.4,67.6

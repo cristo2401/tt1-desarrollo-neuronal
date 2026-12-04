@@ -4,7 +4,11 @@
 
 En el experimento de crecimiento, cinco redes densas empezaron con ocho neuronas ocultas. En el examen oficial de CIFAR-100 alcanzaron **23,72 %** de acierto balanceado medio. Una red fija con el mismo tamaño final alcanzó **21,45 %**. La ventaja emparejada fue **2,27 puntos porcentuales** (IC del 95 % de 0,47 a 4,07). Son modelos que parten con una restricción deliberada de capacidad. El resultado se refiere al acierto final de este entrenamiento. [Protocolo y controles](experimentos/crecimiento_cifar100/README.md)
 
-![A la izquierda, ancho de la capa en cada una de las cinco semillas. A la derecha, diferencias de acierto frente a los cuatro controles con sus intervalos de confianza.](resultados/crecimiento_cifar100/crecimiento.png)
+En clasificación visual, el **diccionario de solo bloques** alcanzó **46,70 %** a una vista y el **híbrido convolucional con bloques** alcanzó **69,20 %** con el mismo examen de 100 clases. Con imagen y espejo llegaron a **48,84 %** y **70,78 %**. El control convolucional con identidad obtuvo **70,67 %** con espejo. La ventaja adicional de los bloques en esa CNN quedó incierta. [Resultados, presupuestos y controles](resultados/galeria/README.md)
+
+![Acierto a una vista por modelo y semilla, agrupado por protocolo de entrenamiento en CIFAR-100.](resultados/galeria/cifar100_arquitecturas.png)
+
+La galería reúne **nueve figuras** sobre CIFAR-100, poda, reactivación de ramas, herencia y aprendizaje continuo. Incluye datos por semilla y por clase para reutilizar las figuras en una presentación. [Ver la galería](resultados/galeria/README.md) · [Descargar las nueve figuras en PDF](resultados/galeria/figuras.pdf) · [Ver cuándo crecieron las cinco redes](resultados/crecimiento_cifar100/crecimiento.png)
 
 ## Empezar
 
@@ -20,9 +24,10 @@ cd tt1-desarrollo-neuronal
 ```bash
 mamba env create -f entorno/analisis.yml
 mamba run -n tt1-analisis python experimentos/crecimiento_cifar100/reproducir.py --verificar-replica
+mamba run -n tt1-analisis python experimentos/figuras/generar.py
 ```
 
-Se crean `comparacion.csv`, `por_semilla.csv` y `crecimiento.png` en `salidas/crecimiento_cifar100/publicado/`. El primer CSV contiene las medias y los intervalos. El segundo muestra cada semilla. [Tabla publicada](resultados/crecimiento_cifar100/comparacion.csv)
+Se crean `comparacion.csv`, `por_semilla.csv` y `crecimiento.png` en `salidas/crecimiento_cifar100/publicado/`. La galería se regenera en `salidas/galeria/`. El primer CSV contiene las medias y los intervalos. El segundo muestra cada semilla. [Tabla publicada](resultados/crecimiento_cifar100/comparacion.csv)
 
 **2. Entrenar una red y observar cuándo crece.** Para una GPU NVIDIA compatible con CUDA 13, crea el entorno de modelos y ejecuta una semilla. El primer entrenamiento descarga CIFAR-100 del servidor de sus autores, verifica los archivos y prepara los conjuntos de datos.
 
@@ -47,8 +52,9 @@ mamba run -n tt1-cuda python experimentos/crecimiento_cifar100/entrenar.py compl
 | Continuar esa vida durante ocho partidas de la regla C y medir qué cambia en A, B y C | `python organismo_actual/demostrar.py --tarea C --practicar 8` |
 | Examinar en CPU los pesos de la red que creció desde ocho neuronas | `python experimentos/crecimiento_cifar100/examinar_pesos.py` |
 | Clasificar una fotografía con el diccionario de 600.000 parámetros | `python experimentos/diccionario_visual/clasificar.py --imagen foto.jpg` |
+| Repetir el examen del híbrido de 600.000 parámetros sobre las 10.000 imágenes de CIFAR-100 | `python experimentos/diccionario_visual/clasificar.py --modelo hibrido --examen` |
 
-El organismo de arena conserva pesos, genoma, rutas y estado de la poda. Los dos checkpoints de visión se entrenaron para clasificar imágenes y tienen sus propios protocolos. [Organismo actual](organismo_actual/README.md) · [Diccionario visual](experimentos/diccionario_visual/README.md)
+El organismo de arena conserva pesos, genoma, rutas y estado de la poda. Los tres checkpoints de visión corresponden a la red densa que crece, al diccionario de solo bloques y al híbrido convolucional con diccionario. Cada uno tiene su propio protocolo. [Organismo actual](organismo_actual/README.md) · [Diccionario visual](experimentos/diccionario_visual/README.md)
 
 ## Experimentos y materiales
 

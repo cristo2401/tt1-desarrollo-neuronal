@@ -1,0 +1,65 @@
+estudio,presupuesto,modelo,semilla,una_vista_pct,con_espejo_pct
+Crecimiento denso,12.000 pasos,Fija pequeña,4101,12.8200,
+Crecimiento denso,12.000 pasos,Fija pequeña,4102,12.8500,
+Crecimiento denso,12.000 pasos,Fija pequeña,4103,13.0800,
+Crecimiento denso,12.000 pasos,Fija pequeña,4104,11.9900,
+Crecimiento denso,12.000 pasos,Fija pequeña,4105,12.2900,
+Crecimiento denso,12.000 pasos,Fija de cómputo similar,4101,19.9500,
+Crecimiento denso,12.000 pasos,Fija de cómputo similar,4102,19.5500,
+Crecimiento denso,12.000 pasos,Fija de cómputo similar,4103,20.0000,
+Crecimiento denso,12.000 pasos,Fija de cómputo similar,4104,19.4400,
+Crecimiento denso,12.000 pasos,Fija de cómputo similar,4105,19.9900,
+Crecimiento denso,12.000 pasos,Fija de tamaño final,4101,22.8000,
+Crecimiento denso,12.000 pasos,Fija de tamaño final,4102,20.8500,
+Crecimiento denso,12.000 pasos,Fija de tamaño final,4103,21.7400,
+Crecimiento denso,12.000 pasos,Fija de tamaño final,4104,19.7900,
+Crecimiento denso,12.000 pasos,Fija de tamaño final,4105,22.0600,
+Crecimiento denso,12.000 pasos,Otro calendario,4101,22.3200,
+Crecimiento denso,12.000 pasos,Otro calendario,4102,21.6900,
+Crecimiento denso,12.000 pasos,Otro calendario,4103,22.0100,
+Crecimiento denso,12.000 pasos,Otro calendario,4104,22.7500,
+Crecimiento denso,12.000 pasos,Otro calendario,4105,21.5000,
+Crecimiento denso,12.000 pasos,Densa que crece,4101,23.4400,
+Crecimiento denso,12.000 pasos,Densa que crece,4102,23.7000,
+Crecimiento denso,12.000 pasos,Densa que crece,4103,23.3000,
+Crecimiento denso,12.000 pasos,Densa que crece,4104,24.2400,
+Crecimiento denso,12.000 pasos,Densa que crece,4105,23.9200,
+Modelos compactos,18 épocas,Densa compacta,184911,25.2200,
+Modelos compactos,18 épocas,Densa compacta,184912,25.5800,
+Modelos compactos,18 épocas,Densa compacta,184913,25.1100,
+Modelos compactos,18 épocas,Densa compacta,184914,25.5800,
+Modelos compactos,18 épocas,Densa compacta,184915,25.4100,
+Modelos compactos,18 épocas,Diccionario original,184911,31.3900,
+Modelos compactos,18 épocas,Diccionario original,184912,31.2500,
+Modelos compactos,18 épocas,Diccionario original,184913,31.4100,
+Modelos compactos,18 épocas,Diccionario original,184914,31.1400,
+Modelos compactos,18 épocas,Diccionario original,184915,30.6000,
+Modelos compactos,18 épocas,CNN convencional,184911,59.8600,
+Modelos compactos,18 épocas,CNN convencional,184912,59.4100,
+Modelos compactos,18 épocas,CNN convencional,184913,58.7100,
+Modelos compactos,18 épocas,CNN convencional,184914,59.7800,
+Modelos compactos,18 épocas,CNN convencional,184915,59.1300,
+Bloques compartidos,100 épocas,Control lineal,601031,17.8100,17.8700
+Bloques compartidos,100 épocas,Control lineal,601032,17.7600,17.8500
+Bloques compartidos,100 épocas,Control lineal,601033,17.8100,17.7900
+Bloques compartidos,100 épocas,Solo bloques,601031,46.9600,48.8500
+Bloques compartidos,100 épocas,Solo bloques,601032,46.7000,49.1600
+Bloques compartidos,100 épocas,Solo bloques,601033,45.9400,48.1700
+Bloques compartidos,100 épocas,Solo bloques,601034,46.9600,48.9800
+Bloques compartidos,100 épocas,Solo bloques,601035,46.9200,49.0500
+Parches y CNN residual,100 épocas,Parches + identidad,601031,51.0500,51.5200
+Parches y CNN residual,100 épocas,Parches + identidad,601032,50.7800,51.2100
+Parches y CNN residual,100 épocas,Parches + identidad,601033,50.9900,52.3400
+Parches y CNN residual,100 épocas,Parches + bloques,601031,53.5200,54.0100
+Parches y CNN residual,100 épocas,Parches + bloques,601032,54.0500,54.4100
+Parches y CNN residual,100 épocas,Parches + bloques,601033,53.5900,54.3900
+Parches y CNN residual,100 épocas,CNN + identidad,601031,68.7600,70.2200
+Parches y CNN residual,100 épocas,CNN + identidad,601032,68.9800,70.6900
+Parches y CNN residual,100 épocas,CNN + identidad,601033,69.5900,71.1700
+Parches y CNN residual,100 épocas,CNN + identidad,601034,69.4900,71.1900
+Parches y CNN residual,100 épocas,CNN + identidad,601035,68.8600,70.1000
+Parches y CNN residual,100 épocas,CNN + bloques,601031,69.3700,71.1700
+Parches y CNN residual,100 épocas,CNN + bloques,601032,69.3000,70.7900
+Parches y CNN residual,100 épocas,CNN + bloques,601033,69.2600,70.7800
+Parches y CNN residual,100 épocas,CNN + bloques,601034,68.8000,70.4200
+Parches y CNN residual,100 épocas,CNN + bloques,601035,69.2900,70.7400

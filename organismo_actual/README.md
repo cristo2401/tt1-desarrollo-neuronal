@@ -29,3 +29,5 @@ El examen enumera las 16 combinaciones de baliza actual y anterior con tres vari
 - [Registro del mundo](../implementacion/phase8/phase8_5_r2/artifacts/mundos/l00-s0-v0.json.gz) contiene las evaluaciones históricas de este mundo. La restauración contrasta el checkpoint distribuido con el SHA-256 terminal del registro.
 
 La verificación portátil exige igualdad de observaciones discretas y permite una diferencia absoluta de hasta `1e-9` en magnitudes de punto flotante. Informa además si el estado reconstruido produjo idéntica huella binaria. La opción `--exacta` exige igualdad bit a bit con el entorno científico original. [Versiones y condiciones de reproducción](../documentacion/reproducibilidad.md)
+
+[Ver el historial de las tres reglas durante las 912 partidas](../resultados/galeria/vida_en_la_arena.png) · [Calendario de práctica](calendario.csv)
