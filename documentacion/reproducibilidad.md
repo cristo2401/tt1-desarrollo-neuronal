@@ -38,7 +38,7 @@ El primer script descarga las prendas de Fashion-MNIST, verifica su integridad y
 |---|---|
 | Texto de 20 Newsgroups | Ejecuta `mamba run -n tt1-modelos python -c "from sklearn.datasets import fetch_20newsgroups; fetch_20newsgroups(subset='train', data_home='implementacion/phase3_5/data_multidomain/20newsgroups')"`. El preparador usa esa caché para construir los vectores de texto. [Descarga de scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_20newsgroups.html) |
 | Señales de actividad UCI HAR | Descarga el ZIP de UCI. Dentro encontrarás `UCI HAR Dataset.zip`. Extrae ese segundo ZIP en `implementacion/phase3_5/data_multidomain/uci_har/extracted/`. Deben quedar allí las subcarpetas `UCI HAR Dataset/train` y `UCI HAR Dataset/test`. [Datos originales de UCI](https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones) |
-| CartPole, Acrobot y arena de balizas | Gymnasium genera las transiciones de CartPole y Acrobot. El simulador del proyecto genera las partidas de balizas. El entorno de modelos instala Gymnasium. [Protocolo multidominio](../implementacion/phase3_5/docs/MULTIDOMAIN_PROTOCOL.md) · [Ejecutar la arena](../organismo_actual/README.md) |
+| CartPole, Acrobot y juegos de arena | Gymnasium genera las transiciones de CartPole y Acrobot. Los simuladores del proyecto generan la arena de flechas y el duelo de balizas. El entorno de modelos instala Gymnasium. [Protocolo multidominio](../implementacion/phase3_5/docs/MULTIDOMAIN_PROTOCOL.md) · [Ejecutar la arena](../organismo_actual/README.md) |
 
 Una vez descargado el corpus, esta orden prepara las particiones de texto. Sustituye `text20` por `har`, `k49lt` o `cifar100` para preparar otro escenario.
 

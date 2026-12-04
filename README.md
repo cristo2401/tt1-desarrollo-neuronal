@@ -60,7 +60,7 @@ El organismo de arena conserva pesos, genoma, rutas y estado de la poda. Los tre
 
 ## Obtener los datos
 
-El entrenamiento principal descarga y verifica CIFAR-100 automáticamente. Para los otros experimentos, la guía indica cómo obtener los corpus de imágenes, los textos de 20 Newsgroups y las señales de UCI HAR. El juego de balizas genera las partidas por código. El clon incluye los pesos, los registros y las predicciones que permiten verificar los resultados en CPU. [Fuentes de datos y comandos de preparación](documentacion/reproducibilidad.md#datos-y-salidas)
+El entrenamiento principal descarga y verifica CIFAR-100 automáticamente. Para los otros experimentos, la guía indica cómo obtener los corpus de imágenes, los textos de 20 Newsgroups y las señales de UCI HAR. La arena de flechas y el duelo de balizas generan sus partidas por código. El clon incluye los pesos, los registros y las predicciones que permiten verificar los resultados en CPU. [Fuentes de datos y comandos de preparación](documentacion/reproducibilidad.md#datos-y-salidas)
 
 ## Experimentos y materiales
 
@@ -68,7 +68,7 @@ El entrenamiento principal descarga y verifica CIFAR-100 automáticamente. Para 
 |---|---|
 | ¿Cuándo compensa ensanchar una capa? | [Crecimiento en CIFAR-100](experimentos/crecimiento_cifar100/README.md) |
 | ¿Cuántos parámetros se pueden retirar? | [Poda por daño en Fashion-MNIST y CIFAR-100](experimentos/poda_por_dano/README.md) |
-| ¿Qué se recuerda al reactivar una rama? | [Retornos emparejados en el juego de balizas](experimentos/reutilizacion_de_ramas/README.md) |
+| ¿Qué se recuerda al reactivar una rama? | [Retornos emparejados en la arena de flechas](experimentos/reutilizacion_de_ramas/README.md) |
 | ¿Qué aprende una composición de bloques? | [Diccionario de bloques en CIFAR-100](experimentos/diccionario_visual/README.md) |
 | ¿Cómo cambian los hijos? ¿Qué se conserva entre tareas? | [Herencia y aprendizaje continuo](experimentos/herencia_y_memoria/README.md) |
 

@@ -33,3 +33,5 @@ mamba run -n tt1-modelos python experimentos/diccionario_visual/clasificar.py --
 ```
 
 [Pesos del híbrido](pesos_hibrido_cifar100.pt) · [Predicciones de los modelos de solo bloques](predicciones_bloques.npz) · [Predicciones del estudio híbrido](predicciones_hibrido.npz) · [Acierto por clase y modelo](../../resultados/galeria/cifar100_por_clase.csv)
+
+En la tarea sintética de cuadrícula se compararon programas de primitivas, una biblioteca aprendida y una biblioteca de control, además de un modelo recurrente y modelos con una ventana de observaciones. Este examen mide el efecto de la composición y de la información temporal disponible. [Resultados de la cuadrícula, incluidos los problemas con cuatro pasos de retraso](examen_ventana_cuadricula.json)

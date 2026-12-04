@@ -1,0 +1,319 @@
+{
+  "descripcion": "Resultados de cuadrícula del control de ventana de cinco observaciones. Las medias se expresan como fracciones.",
+  "origen": "controles_mlp/resultados_ventana5.json",
+  "sha256_original": "a154f536f232c4cdf8d7b00f2b8e70888cf4989dc80f3bf93a6f6c9d095428f1",
+  "resultados": {
+    "primary": {
+      "models": {
+        "GRU": {
+          "mean": 0.997711181640625,
+          "ci": [
+            0.997161865234375,
+            0.998260498046875
+          ],
+          "n": 16,
+          "denominator": 2048,
+          "confidence": 0.95
+        },
+        "RAW_BASE": {
+          "mean": 0.61883544921875,
+          "ci": [
+            0.53125,
+            0.71875
+          ],
+          "n": 16,
+          "denominator": 2048,
+          "confidence": 0.95
+        },
+        "LIBRARY_BASE": {
+          "mean": 0.755767822265625,
+          "ci": [
+            0.64044189453125,
+            0.87481689453125
+          ],
+          "n": 16,
+          "denominator": 2048,
+          "confidence": 0.95
+        },
+        "SHUFFLED_BASE": {
+          "mean": 0.59375,
+          "ci": [
+            0.5,
+            0.6875
+          ],
+          "n": 16,
+          "denominator": 2048,
+          "confidence": 0.95
+        },
+        "MLP1": {
+          "mean": 0.5,
+          "ci": [
+            0.5,
+            0.5
+          ],
+          "n": 16,
+          "denominator": 2048,
+          "confidence": 0.95
+        },
+        "MLP3": {
+          "mean": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "n": 16,
+          "denominator": 2048,
+          "confidence": 0.95
+        },
+        "consulta": {
+          "mean": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "n": 16,
+          "denominator": 2048,
+          "confidence": 0.95
+        },
+        "inicio": {
+          "mean": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "n": 16,
+          "denominator": 2048,
+          "confidence": 0.95
+        }
+      },
+      "contrasts": {
+        "inicio_menos_MLP3": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "n": 16,
+          "denominator": 2048,
+          "confidence": 0.95
+        },
+        "inicio_menos_LIBRARY_BASE": {
+          "mean": 0.244232177734375,
+          "ci": [
+            0.128814697265625,
+            0.35955810546875
+          ],
+          "n": 16,
+          "denominator": 2048,
+          "confidence": 0.95
+        },
+        "inicio_menos_GRU": {
+          "mean": 0.002288818359375,
+          "ci": [
+            0.001739501953125,
+            0.002838134765625
+          ],
+          "n": 16,
+          "denominator": 2048,
+          "confidence": 0.95
+        },
+        "consulta_menos_MLP3": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "n": 16,
+          "denominator": 2048,
+          "confidence": 0.95
+        },
+        "consulta_menos_LIBRARY_BASE": {
+          "mean": 0.244232177734375,
+          "ci": [
+            0.13253555297851566,
+            0.359466552734375
+          ],
+          "n": 16,
+          "denominator": 2048,
+          "confidence": 0.95
+        },
+        "consulta_menos_GRU": {
+          "mean": 0.002288818359375,
+          "ci": [
+            0.001739501953125,
+            0.002838134765625
+          ],
+          "n": 16,
+          "denominator": 2048,
+          "confidence": 0.95
+        },
+        "inicio_menos_consulta": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "n": 16,
+          "denominator": 2048,
+          "confidence": 0.95
+        }
+      }
+    },
+    "delay4": {
+      "models": {
+        "GRU": {
+          "mean": 0.94317626953125,
+          "ci": [
+            0.9346923828125,
+            0.95123291015625
+          ],
+          "n": 16,
+          "denominator": 1024,
+          "confidence": 0.95
+        },
+        "RAW_BASE": {
+          "mean": 0.5709228515625,
+          "ci": [
+            0.5,
+            0.6646728515625
+          ],
+          "n": 16,
+          "denominator": 1024,
+          "confidence": 0.95
+        },
+        "LIBRARY_BASE": {
+          "mean": 0.7001953125,
+          "ci": [
+            0.5880126953125,
+            0.8209228515625
+          ],
+          "n": 16,
+          "denominator": 1024,
+          "confidence": 0.95
+        },
+        "SHUFFLED_BASE": {
+          "mean": 0.5927734375,
+          "ci": [
+            0.5,
+            0.6865234375
+          ],
+          "n": 16,
+          "denominator": 1024,
+          "confidence": 0.95
+        },
+        "MLP1": {
+          "mean": 0.5,
+          "ci": [
+            0.5,
+            0.5
+          ],
+          "n": 16,
+          "denominator": 1024,
+          "confidence": 0.95
+        },
+        "MLP3": {
+          "mean": 0.5,
+          "ci": [
+            0.5,
+            0.5
+          ],
+          "n": 16,
+          "denominator": 1024,
+          "confidence": 0.95
+        },
+        "consulta": {
+          "mean": 0.51849365234375,
+          "ci": [
+            0.4891357421875,
+            0.5453506469726561
+          ],
+          "n": 16,
+          "denominator": 1024,
+          "confidence": 0.95
+        },
+        "inicio": {
+          "mean": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "n": 16,
+          "denominator": 1024,
+          "confidence": 0.95
+        }
+      },
+      "contrasts": {
+        "inicio_menos_MLP3": {
+          "mean": 0.5,
+          "ci": [
+            0.5,
+            0.5
+          ],
+          "n": 16,
+          "denominator": 1024,
+          "confidence": 0.95
+        },
+        "inicio_menos_LIBRARY_BASE": {
+          "mean": 0.2998046875,
+          "ci": [
+            0.18316650390625,
+            0.407958984375
+          ],
+          "n": 16,
+          "denominator": 1024,
+          "confidence": 0.95
+        },
+        "inicio_menos_GRU": {
+          "mean": 0.05682373046875,
+          "ci": [
+            0.0484619140625,
+            0.06512451171875
+          ],
+          "n": 16,
+          "denominator": 1024,
+          "confidence": 0.95
+        },
+        "consulta_menos_MLP3": {
+          "mean": 0.01849365234375,
+          "ci": [
+            -0.0108642578125,
+            0.0457763671875
+          ],
+          "n": 16,
+          "denominator": 1024,
+          "confidence": 0.95
+        },
+        "consulta_menos_LIBRARY_BASE": {
+          "mean": -0.18170166015625,
+          "ci": [
+            -0.28680572509765623,
+            -0.08172454833984388
+          ],
+          "n": 16,
+          "denominator": 1024,
+          "confidence": 0.95
+        },
+        "consulta_menos_GRU": {
+          "mean": -0.4246826171875,
+          "ci": [
+            -0.4556884765625,
+            -0.39410400390625
+          ],
+          "n": 16,
+          "denominator": 1024,
+          "confidence": 0.95
+        },
+        "inicio_menos_consulta": {
+          "mean": 0.48150634765625,
+          "ci": [
+            0.45471038818359377,
+            0.51123046875
+          ],
+          "n": 16,
+          "denominator": 1024,
+          "confidence": 0.95
+        }
+      }
+    }
+  }
+}

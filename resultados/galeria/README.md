@@ -48,7 +48,7 @@ En Fashion-MNIST, la dosis elegida por validación retiró el 25 % de las neuron
 
 ### Reactivar una rama
 
-Al volver a una regla de las balizas, la política con acceso al archivo acertó **91,37 %** antes de practicar, frente a **45,57 %** sin reactivación en el panel principal. La réplica registró **90,63 %** y **45,26 %**. El tiempo restringido para recuperar el nivel previo bajó de **39,1 a 8,0 partidas** en el principal. [512 retornos por panel y condición](../../experimentos/reutilizacion_de_ramas/README.md)
+Al volver a una regla de la arena de flechas, la política con acceso al archivo acertó **91,37 %** antes de practicar, frente a **45,57 %** sin reactivación en el panel principal. La réplica registró **90,63 %** y **45,26 %**. El tiempo restringido para recuperar el nivel previo bajó de **39,1 a 8,0 partidas** en el principal. [512 retornos por panel y condición](../../experimentos/reutilizacion_de_ramas/README.md)
 
 ![Acierto inmediato y partidas necesarias para recuperar en cada panel de ligas.](reactivacion.png)
 

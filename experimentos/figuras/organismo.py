@@ -105,7 +105,7 @@ def archivo():
         groups[r["panel"], r["condicion"]][int(r["liga"])].append(float(r["acierto_al_regresar_pct"]))
     fig = figura(
         "Reactivar una rama cambió el acierto al regresar",
-        "En el juego de balizas, el selector pudo recuperar una rama archivada antes de la primera partida de la regla que volvía.",
+        "En la arena de flechas, el selector pudo recuperar una rama archivada antes de la primera partida de la regla que volvía.",
         "128 ligas y 512 regresos por condición y panel. A la izquierda, cada punto tenue representa una liga. IC del 95 % por remuestreo de ligas.\n"
         "El tiempo de recuperación incluye las habilidades previamente adquiridas y se restringe al horizonte de 96 partidas.",
     )

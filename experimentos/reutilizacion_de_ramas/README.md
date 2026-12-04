@@ -1,6 +1,6 @@
 # ¿Qué se recuerda al reactivar una rama?
 
-El organismo aprende tres reglas del juego de balizas, con dos ramas residentes y un archivo. Al regresar una regla se mide el acierto de la política inmediatamente después de procesar la señal de contexto y antes de practicar. Se compara el selector con acceso a la reactivación frente al mismo selector con esa acción deshabilitada. Ambos aprendieron y tuvieron acceso a sus ramas residentes.
+El organismo aprende tres reglas de la arena de flechas (seguir la flecha, invertirla o girar un cuarto de vuelta), con dos ramas residentes y un archivo. Al regresar una regla se mide el acierto de la política inmediatamente después de procesar la señal de contexto y antes de practicar. Se compara el selector con acceso a la reactivación frente al mismo selector con esa acción deshabilitada. Ambos aprendieron y tuvieron acceso a sus ramas residentes.
 
 | Panel | Con reactivación | Sin reactivación | Diferencia emparejada |
 |---|---:|---:|---:|
