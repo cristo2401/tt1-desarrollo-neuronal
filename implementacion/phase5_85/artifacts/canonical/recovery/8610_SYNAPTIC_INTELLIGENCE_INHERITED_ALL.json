@@ -1,0 +1,178 @@
+[
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_SYNAPTIC_INTELLIGENCE",
+    "recovery_condition": "INHERITED_ALL",
+    "seed": 8610,
+    "history": "local",
+    "analysis_need": "LOCAL_MOTIF",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "accuracy_auc": 1.0,
+    "genome_only_curve": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "genome_only_auc": 1.0,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 27272,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.41013284400105476,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  },
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_SYNAPTIC_INTELLIGENCE",
+    "recovery_condition": "INHERITED_ALL",
+    "seed": 8610,
+    "history": "local",
+    "analysis_need": "DELAYED_CUE",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      0.5013021230697632,
+      0.5494791865348816,
+      0.59375,
+      0.7278646230697632,
+      0.8502604365348816,
+      0.9127604365348816,
+      0.9739583730697632
+    ],
+    "accuracy_auc": 0.7299107398305621,
+    "genome_only_curve": [
+      0.5013021230697632,
+      0.5338541865348816,
+      0.51171875,
+      0.73046875,
+      0.7994791865348816,
+      0.8776041865348816,
+      0.9596354365348816
+    ],
+    "genome_only_auc": 0.7020089456013271,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 27272,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.47250959000666626,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  },
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_SYNAPTIC_INTELLIGENCE",
+    "recovery_condition": "INHERITED_ALL",
+    "seed": 8610,
+    "history": "local",
+    "analysis_need": "DISTANT_MATCH",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      0.7265625,
+      0.7395833730697632,
+      0.7434896230697632,
+      0.7356771230697632,
+      0.7395833730697632,
+      0.7486979365348816,
+      0.76171875
+    ],
+    "accuracy_auc": 0.7421875255448478,
+    "genome_only_curve": [
+      0.7395833730697632,
+      0.7552083730697632,
+      0.7552083730697632,
+      0.7434896230697632,
+      0.7565104365348816,
+      0.7565104365348816,
+      0.7825521230697632
+    ],
+    "genome_only_auc": 0.7555803912026542,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 27272,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.3737836059881374,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  },
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_SYNAPTIC_INTELLIGENCE",
+    "recovery_condition": "INHERITED_ALL",
+    "seed": 8610,
+    "history": "local",
+    "analysis_need": "GLOBAL_COMBINATION",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      0.8723958730697632,
+      0.8736979365348816,
+      0.92578125,
+      0.9609375,
+      0.9453125,
+      0.9557291865348816,
+      0.9283854365348816
+    ],
+    "accuracy_auc": 0.9231770975249154,
+    "genome_only_curve": [
+      0.9440104365348816,
+      0.8072916865348816,
+      0.9544271230697632,
+      0.9453125,
+      0.9401041865348816,
+      0.95703125,
+      0.9388021230697632
+    ],
+    "genome_only_auc": 0.9267113293920245,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 27272,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.35963819800235797,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  }
+]

@@ -35,10 +35,10 @@ def read_scores(path):
     return scores
 
 
-def verificar_replica(trayectorias):
-    """Comprueba las métricas y los eventos publicados en el segundo entrenamiento."""
+def verificar_replica(trayectorias, carpeta=None):
+    """Contrasta con los originales las métricas y los eventos de una repetición."""
     result_dir = HERE.parents[1] / "resultados/crecimiento_cifar100"
-    replica = result_dir / "replica_5090.json"
+    replica = result_dir / "replica_5090.json" if carpeta is None else carpeta / "evaluacion.json"
     keys = read_scores(REFERENCE).keys()
     if read_scores(replica).keys() != keys:
         raise ValueError("Las campañas tienen parejas diferentes.")
@@ -51,11 +51,15 @@ def verificar_replica(trayectorias):
         for metric in metrics:
             if tables[0][k][metric] != tables[1][k][metric]:
                 raise ValueError(f"Discrepancia en {k}, {metric}.")
-    execution = json.loads((result_dir / "ejecucion.json").read_text())
-    if execution["trayectorias"] != trayectorias:
+    if carpeta is None:
+        observadas = json.loads((result_dir / "ejecucion.json").read_text())["trayectorias"]
+    else:
+        observadas = json.loads((carpeta / "trayectorias.json").read_text())
+    if observadas != trayectorias:
         raise ValueError("Los pasos de crecimiento difieren entre las dos campañas.")
-    print("Dos entrenamientos con las mismas semillas: coinciden los 25 aciertos, "
-          "los 25 aciertos balanceados, los 25 F1 macro y las cinco trayectorias.")
+    origen = "Réplica publicada" if carpeta is None else "Entrenamiento local"
+    print(f"{origen} · coinciden los 25 aciertos, los 25 aciertos balanceados, "
+          "los 25 F1 macro y las cinco trayectorias.")
 
 
 def summarize(scores):
@@ -130,8 +134,12 @@ if __name__ == "__main__":
     parser.add_argument("--salida", type=Path, default=OUTPUT)
     parser.add_argument("--verificar-replica", action="store_true",
                         help="También comprueba la repetición completa publicada de la 5090.")
+    parser.add_argument("--verificar-entrenamiento", type=Path, metavar="CARPETA",
+                        help="Comprueba evaluacion.json y trayectorias.json de una campaña local terminada.")
     args = parser.parse_args()
     history = json.loads((HERE / "trayectorias.json").read_text(encoding="utf-8"))
     if args.verificar_replica:
         verificar_replica(history)
+    if args.verificar_entrenamiento is not None:
+        verificar_replica(history, args.verificar_entrenamiento)
     generate(REFERENCE, args.salida, trajectories=history)

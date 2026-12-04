@@ -1,0 +1,16 @@
+{
+  "schema": "phase5.86-final-freeze-v1",
+  "status": "P586_REPRESENTATION_ITERATION_REQUIRED",
+  "next_action": "RUN_PHASE5_87",
+  "config_sha256": "9d56a8f69a4a73a5a11e716aef16389bbb0c0edc5a18152acc7dfaee07efd58c",
+  "protocol_sha256": "a2708fc4ab85714b83a8a9a86e290e0fe214f1121f69cfa8fc07d6ddb6be9f0e",
+  "technical_amendment_sha256": "0f672e785d46e7c9b7f6e9e5780c2ae7fe9bbbf70e3865b887718f523bf04fe6",
+  "implementation_and_tests_sha256": "08ebbabb7273850fac5e318cd1f04c4b4f5592562ce5bb2fef145386f9aceb0e",
+  "summary_sha256": "c7aa45aac3462c5a07d35a1fde801ece96121e116379b214631ed1de615151d5",
+  "report_sha256": "72986f4044ab20c6508aabd32703402133548aa3e1f96eacd8698103b92a2d30",
+  "lifetimes": 48,
+  "recovery_pairs": 8,
+  "phase5_core_criteria_passed": false,
+  "official_test_loaded": false,
+  "controller_updates": 0
+}

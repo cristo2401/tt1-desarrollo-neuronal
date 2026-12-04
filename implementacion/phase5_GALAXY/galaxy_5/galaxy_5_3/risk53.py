@@ -2,6 +2,8 @@
 from collections import Counter
 from functools import lru_cache
 import os
+import json
+from hashlib import file_digest
 
 import joblib
 import numpy as np
@@ -10,7 +12,7 @@ from sklearn.ensemble import HistGradientBoostingRegressor
 
 from arena_r13 import (CAPS,EVAL_IDS,PUBLIC,ancestry,flags,judge,raw,schedule,sensor_roles,series)
 from campaign_r8 import seal,tree
-from common53 import ART,ROOT,R13,check,ratio
+from common53 import ART,PROJECT,ROOT,R13,check,ratio
 from development import menu,Plan
 from fork_r13 import reference_path,other_future,judge_actions,prefix_step
 from live_r8 import readers_group
@@ -57,6 +59,22 @@ class Risk:
 
 @lru_cache(maxsize=1)
 def policy():
+    # The public export includes the fitted hierarchy and its calibration.
+    # A full research checkout with the upstream fit uses its original loader.
+    snapshot = ART / "controlador_5_3.joblib"
+    if snapshot.is_file() and not (R13 / "artifacts" / "fit_seal.json").exists():
+        with (ART / "controlador_5_3.procedencia.json").open(encoding="utf-8") as record:
+            hashes = json.load(record)["fuentes_sha256"]
+        for path in (OUT / "risk.joblib", OUT / "calibration.json",
+                     R13 / "artifacts/models/heads.joblib", R13 / "artifacts/selection.json"):
+            with path.open("rb") as source:
+                if file_digest(source, "sha256").hexdigest() != hashes[path.relative_to(PROJECT).as_posix()]:
+                    raise ValueError(f"Published controller differs from fitted input: {path.name}")
+        with snapshot.open("rb") as stream:
+            if file_digest(stream, "sha256").hexdigest() != "8c35ef7f216f79544efadf0d88c71aa849e74069fe1f59931679d92e8b6d33df":
+                raise ValueError("GALAXY.5.3 controller snapshot integrity failure")
+            stream.seek(0)
+            return joblib.load(stream)
     return Risk(joblib.load(OUT/"risk.joblib"),load_json(OUT/"calibration.json")["threshold"],TerminalController.load())
 
 

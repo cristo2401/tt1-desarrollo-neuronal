@@ -12,6 +12,8 @@ En clasificación visual, el **diccionario de solo bloques** alcanzó **46,70 %*
 
 La galería reúne **nueve figuras** sobre CIFAR-100, poda, reactivación de ramas, herencia y aprendizaje continuo. Incluye datos por semilla y por clase para reutilizar las figuras en una presentación. [Ver la galería](resultados/galeria/README.md) · [Descargar las nueve figuras en PDF](resultados/galeria/figuras.pdf) · [Ver cuándo crecieron las cinco redes](resultados/crecimiento_cifar100/crecimiento.png)
 
+[Pruebas de la entrega desde un clon de GitHub](documentacion/pruebas.md)
+
 ## Empezar
 
 Necesitas Git y Mamba. Los entornos instalan Python 3.12 y las bibliotecas. Para recalcular las figuras basta una CPU. El entrenamiento admite CPU o una GPU NVIDIA compatible con CUDA 13. [Instalar Mamba con Miniforge](https://github.com/conda-forge/miniforge) · [Entornos y hardware](documentacion/reproducibilidad.md#entorno-y-hardware)

@@ -1,0 +1,293 @@
+{
+  "architecture": {
+    "attention_receives_interface_key": false,
+    "auxiliary_heads_are_fresh_nonheritable": true,
+    "dimension": 48,
+    "dual_pattern_auxiliary_heads": true,
+    "external_pattern_interfaces": [],
+    "hard_temporal_mask": "CAUSAL_NO_FUTURE_KEYS",
+    "interfaces": {
+      "primitive_arena": {
+        "input_features": 248,
+        "layout": "SEQUENCE",
+        "outputs": 2,
+        "source_type": "TEMPORAL"
+      }
+    },
+    "pattern_fusion": "PER_INTERFACE_CONVEX_LOGIT_GATE",
+    "pattern_readout": "POSITION_PRESERVING_FLAT_8xD_FRESH_HEAD",
+    "pre_recycler_excludes_recycler_and_memory": true,
+    "recycler": {
+      "adaptive_bounded_continuation": true,
+      "algebra_blueprint_hash": "841699ad72c8c6c8bb0a1bb130f5e68a4f44bfb9647459d30169bc065c188011",
+      "algebra_blueprint_json": "{\"inputs\":{\"base\":{\"dimension\":48,\"rank\":3},\"residual\":{\"dimension\":48,\"rank\":3}},\"max_depth\":8,\"max_nodes\":32,\"max_parameters\":100000,\"nodes\":[{\"axis\":-1,\"gate_init\":-2.5,\"inputs\":[\"residual\"],\"name\":\"residual_projection\",\"op\":\"PROJECT\",\"output_dimension\":48,\"zero_init\":true},{\"axis\":-1,\"gate_init\":-2.5,\"inputs\":[\"base\",\"residual_projection\"],\"name\":\"output\",\"op\":\"GATED_ADD\",\"output_dimension\":null,\"zero_init\":false}],\"outputs\":[\"output\"],\"schema_version\":\"phase5-sol-algebra-v1\"}",
+      "continuation_features": [
+        "prediction_error_rms",
+        "candidate_step_rms"
+      ],
+      "continuation_receives_interface_key": false,
+      "dimension": 48,
+      "first_iteration_always_active": true,
+      "heads": 4,
+      "iterations": 2,
+      "shared_iteration_weights": true
+    },
+    "recycler_auxiliary_target": "DETACHED_PRE_RECYCLER_PLUS_UNIT_CORRECTION",
+    "recycler_bank_branch_values_detached": true,
+    "recycler_correction_head_bias": false,
+    "recycler_fusion": "PER_INTERFACE_GATED_RESIDUAL_LOGIT_CORRECTION",
+    "recycler_readout": "POSITION_PRESERVING_FLAT_DELTA_16xD_FRESH_CORRECTION_HEAD",
+    "residual_memory_capacity": 8,
+    "token_coordinates": "NORMALIZED_SEQUENCE_OR_CANONICAL_2x4_GRID",
+    "tokens_per_branch": 8
+  },
+  "arena_audit": {
+    "all_samples_valid": true,
+    "arena_spec_hash": "64352bd3495ba96b895d7572a001c9051465036ce83d5bca7dd04997c190ec19",
+    "class_counts": {
+      "held_out_composition": {
+        "0": 96,
+        "1": 96
+      },
+      "held_out_depth": {
+        "0": 64,
+        "1": 64
+      },
+      "train_discovery": {
+        "0": 160,
+        "1": 160
+      }
+    },
+    "confirmatory_test_created": false,
+    "depth_ranges": {
+      "held_out_composition": [
+        2,
+        3
+      ],
+      "held_out_depth": [
+        4,
+        5
+      ],
+      "train_discovery": [
+        1,
+        3
+      ]
+    },
+    "held_out_composition_within_discovery_depth": true,
+    "held_out_depth_strictly_deeper": true,
+    "pairwise_graph_overlap": {
+      "held_out_composition__held_out_depth": [],
+      "train_discovery__held_out_composition": [],
+      "train_discovery__held_out_depth": []
+    },
+    "program_counts": {
+      "held_out_composition": 6,
+      "held_out_depth": 4,
+      "train_discovery": 10
+    },
+    "schema": "phase5-sol-primitive-arena-audit-v1",
+    "split_graph_hashes": {
+      "held_out_composition": [
+        "0b7d699819936171a8caa4e8a0dba5f1053747b6a0e63f55133120b7d5c38b15",
+        "13aea316c71923bff7a59c15f147e4c2ffb26156d3676001d33fc331f81f53e0",
+        "796a5d7c7f04b6a3759fa166113cea5968797b72b06deaba36eecdb3d3715367",
+        "b24b27f1851945ad68409ff140a89728417840b24cc8843c261a954a0796b744",
+        "c031945bf7e3663c6b22ca9b0ae699eee418982ebf93878f2c5527f25bfee709",
+        "cb49bf99e6df3c66e99daaceac68c82d8f43059af4f9ae13baf5d962840c868d"
+      ],
+      "held_out_depth": [
+        "51e9311ff844e9ee93131eac4c36f3fbbbaa8574a17800870eee1ee0334b5fd8",
+        "53c4b033cb56fc0c022a925da2e8013724675f96a4bb89eabb33b202e29f6bea",
+        "5eceeacb64ed1524baca6e1ba2320fca0e028444129277bd8e89cd090adee450",
+        "fbeb4d8ba41303886a009d184122b6ec5d255b0a77e6f66e2581ed6b756bf53f"
+      ],
+      "train_discovery": [
+        "5aaba32d4c28c370b37c2dfccfb9ef78441b2891538b13063d4399b497c4eb23",
+        "6b951beda5010dd2e28e607d91f12f797ea64124995f23d36056c67dd6fc2e51",
+        "73844f56e27b58190af70a75909cb677ac0c01c855ade931fe0d8369d4d1b47b",
+        "7e198a98fdef3db30dc5f6921efbf737d8e082597f085428d67592b8dd561132",
+        "8469de3e98ae3b0f299592fdeb67a3f16ad742140010f97a1dd2cda04a3cf74f",
+        "ae415cdaadcdf2dfd33d04d9fe0af425c84ab6c29ddd4f37d96da93c04ac22c0",
+        "bc13956fdc2ae64367dbade12f6f84ee9889beeda950d7f395e2271298e77eb3",
+        "c42f84f527ac5d0268c11237315294b7e9e6bdcea98a0bedf6dc7ea8690a455d",
+        "c55d37678e1de29a0c9942f5ebdaf27d9753c97934662fb13042fead64414e5e",
+        "c9039960e3b5adf9d9205cdffa541bba3e26c44759b7a8c903778668830ef0c9"
+      ]
+    },
+    "zero_graph_overlap": true
+  },
+  "auc": {
+    "held_out_composition": 0.6555989583333333,
+    "held_out_depth": 0.6015625,
+    "train_discovery": 0.7964843749999999
+  },
+  "condition": "SOL_FULL_T2",
+  "config": {
+    "batch_size": 64,
+    "deployed_correction_l2_weight": 0.01,
+    "deterministic": true,
+    "evaluation_batch_size": 256,
+    "gate_learning_rate": 0.0002,
+    "gradient_clip": 3.0,
+    "pattern_auxiliary_weight": 1.0,
+    "pattern_learning_rate": 0.0007,
+    "phenotype_learning_rate": 0.0007,
+    "recycler_auxiliary_weight": 0.25,
+    "recycler_learning_rate": 0.00015,
+    "steps": 240,
+    "weight_decay": 8e-05
+  },
+  "curves": {
+    "held_out_composition": [
+      {
+        "score": 0.5,
+        "step": 0.0
+      },
+      {
+        "score": 0.6822916666666666,
+        "step": 60.0
+      },
+      {
+        "score": 0.6822916666666666,
+        "step": 120.0
+      },
+      {
+        "score": 0.6666666666666666,
+        "step": 240.0
+      }
+    ],
+    "held_out_depth": [
+      {
+        "score": 0.5,
+        "step": 0.0
+      },
+      {
+        "score": 0.6328125,
+        "step": 60.0
+      },
+      {
+        "score": 0.625,
+        "step": 120.0
+      },
+      {
+        "score": 0.5859375,
+        "step": 240.0
+      }
+    ],
+    "train_discovery": [
+      {
+        "score": 0.5,
+        "step": 0.0
+      },
+      {
+        "score": 0.78125,
+        "step": 60.0
+      },
+      {
+        "score": 0.834375,
+        "step": 120.0
+      },
+      {
+        "score": 0.903125,
+        "step": 240.0
+      }
+    ]
+  },
+  "integrity": {
+    "confirmatory_arena_created": false,
+    "frozen_eval_unchanged": true,
+    "legacy_data_loaded": false,
+    "legacy_validation_or_test_loaded": false,
+    "memory_writes": 0,
+    "model_hash_after_frozen_eval": "a65793baed73985b6b7360e113df9a40299d05539656135ae90fe9733065765e",
+    "model_hash_before_frozen_eval": "a65793baed73985b6b7360e113df9a40299d05539656135ae90fe9733065765e",
+    "new_external_data_loaded": false
+  },
+  "interface": {
+    "channels": 31,
+    "height": null,
+    "input_features": 248,
+    "key": "primitive_arena",
+    "layout": 1,
+    "length": 8,
+    "outputs": 2,
+    "source_type": 1,
+    "width": null
+  },
+  "last_training_audit": {
+    "algebra_blueprint_hash": "841699ad72c8c6c8bb0a1bb130f5e68a4f44bfb9647459d30169bc065c188011",
+    "continuation_probability": [
+      0.2134966105222702
+    ],
+    "deployed_correction_l2": 0.2866440415382385,
+    "gradient_norm": 0.8182315230369568,
+    "loss": 0.45739760994911194,
+    "main_loss": 0.14615674316883087,
+    "pattern_auxiliary_loss": 0.2785978615283966,
+    "pattern_rms": 0.03251905366778374,
+    "phenotype_rms": 0.876505970954895,
+    "recycle_rms": 0.04867807775735855,
+    "recycler_auxiliary_loss": 0.11910612136125565,
+    "residual_rms": 0.5687751173973083
+  },
+  "parameters": {
+    "groups": {
+      "homeostatic_gates": 3,
+      "patterns": 14448,
+      "phenotype": 33652,
+      "recycler": 25686
+    },
+    "total": 73789,
+    "trainable": 73789
+  },
+  "resources": {
+    "device": "cuda",
+    "peak_vram_bytes": 89871360,
+    "wall_seconds": 20.034588119000546
+  },
+  "runtime": {
+    "cuda_available": true,
+    "cuda_devices": [
+      {
+        "capability": [
+          12,
+          0
+        ],
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 5090",
+        "total_memory_bytes": 33667612672
+      }
+    ],
+    "cudnn": 92000,
+    "deterministic_algorithms": true,
+    "machine": "x86_64",
+    "mamba_environment": "ml-repro-pytorch",
+    "numpy": "2.5.2",
+    "platform": "Linux-7.0.11-76070011-generic-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "python": "3.12.13",
+    "python_executable_path_sha256": "d763eddc8accfe345acb4415b670cc19b2b5ebeaf076979a23b448fce171b213",
+    "requested_device": "cuda",
+    "schema": "phase5-sol-runtime-provenance-v1",
+    "torch": "2.13.0+cu130",
+    "torch_cuda": "13.0"
+  },
+  "schema": "phase5-sol-arena-pilot-v1",
+  "scientific_claims_allowed": false,
+  "seed": 50904,
+  "status": "TECHNICAL_DISCOVERY_ONLY",
+  "training_objective": {
+    "auxiliary_head_heritable": false,
+    "deployed_correction_l2_weight": 0.01,
+    "main_task_weight": 1.0,
+    "pattern_auxiliary_weight": 1.0,
+    "pattern_sham_backward_equalized": false,
+    "pattern_sham_forward_executed": false,
+    "pattern_sham_replaces_bank_tokens_with_zero": false,
+    "phenotype_auxiliary_weight": 0.0,
+    "recycler_auxiliary_base_detached": true,
+    "recycler_auxiliary_weight": 0.25,
+    "recycler_output_semantics": "GATED_RESIDUAL_LOGIT_CORRECTION",
+    "revision": "CAUSALLY_ISOLATED_CONSERVATIVE_CORRECTION_V12"
+  }
+}

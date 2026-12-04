@@ -1,0 +1,18 @@
+{
+  "schema": "phase5.85-final-freeze-v1",
+  "status": "P585_DUAL_SUFFICIENT",
+  "selected_for_phase5_86": "DUAL",
+  "preregistered_config_sha256": "e0f9c3b6265f9986d650bcc1bf1c66077c72a0cc627c7374cecbea6d6147ceb0",
+  "protocol_sha256": "1c0501a1d2f237b89fcfb3d927798d8452ae8d6b0b2132aded330a51a0930279",
+  "technical_amendment_sha256": "e35317d7f8179182c48a4df1a5fe7b2ab0fdd0844539b19730748e29ab175910",
+  "source_and_tests_sha256": "f15dd73d66758a195b9ecbca25fc20cfb59517bb22e4b1a65b48ec2c81b684ba",
+  "summary_sha256": "29472f77ff307b4a097d2d02e01663390af9c3fc4c2957f27505c3c331c6d504",
+  "report_sha256": "a68f2f04e0e40e96c7dc2455419043976a9232a79fd76d48362252ce4611cdc5",
+  "selection_sha256": "4644efa855cb71b6bb15727fd77d2e3a1ec0106277bfffebd75fdd48cda70b18",
+  "lifetimes": 72,
+  "recovery_files": 288,
+  "recovery_curves": 1152,
+  "excluded_pre_fix_artifacts": "artifacts/excluded_pre_training_mode_fix",
+  "official_test_loaded": false,
+  "controller_updates": 0
+}

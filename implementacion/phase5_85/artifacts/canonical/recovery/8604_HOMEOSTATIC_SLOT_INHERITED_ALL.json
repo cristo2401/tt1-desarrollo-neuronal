@@ -1,0 +1,178 @@
+[
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_HOMEOSTATIC_SLOT",
+    "recovery_condition": "INHERITED_ALL",
+    "seed": 8604,
+    "history": "local",
+    "analysis_need": "LOCAL_MOTIF",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "accuracy_auc": 1.0,
+    "genome_only_curve": [
+      1.0,
+      0.9973958730697632,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.9973958730697632
+    ],
+    "genome_only_auc": 0.9992559637342181,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 27272,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.44236637200810947,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  },
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_HOMEOSTATIC_SLOT",
+    "recovery_condition": "INHERITED_ALL",
+    "seed": 8604,
+    "history": "local",
+    "analysis_need": "DELAYED_CUE",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      0.6432291865348816,
+      0.60546875,
+      0.7434896230697632,
+      0.83203125,
+      0.8958333730697632,
+      0.9479166865348816,
+      0.98046875
+    ],
+    "accuracy_auc": 0.8069196598870414,
+    "genome_only_curve": [
+      0.6236979365348816,
+      0.6263021230697632,
+      0.6848958730697632,
+      0.7630208730697632,
+      0.7942708730697632,
+      0.875,
+      0.9440104365348816
+    ],
+    "genome_only_auc": 0.7587425879069737,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 27272,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.44046904900460504,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  },
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_HOMEOSTATIC_SLOT",
+    "recovery_condition": "INHERITED_ALL",
+    "seed": 8604,
+    "history": "local",
+    "analysis_need": "DISTANT_MATCH",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      0.7447916865348816,
+      0.7421875,
+      0.7434896230697632,
+      0.7278646230697632,
+      0.7578125,
+      0.7513021230697632,
+      0.7552083730697632
+    ],
+    "accuracy_auc": 0.7460937755448478,
+    "genome_only_curve": [
+      0.7447916865348816,
+      0.7473958730697632,
+      0.75,
+      0.7395833730697632,
+      0.7473958730697632,
+      0.7330729365348816,
+      0.7421875
+    ],
+    "genome_only_auc": 0.7434896060398647,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 27272,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.3794240249990253,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  },
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_HOMEOSTATIC_SLOT",
+    "recovery_condition": "INHERITED_ALL",
+    "seed": 8604,
+    "history": "local",
+    "analysis_need": "GLOBAL_COMBINATION",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      0.9361979365348816,
+      0.9166666865348816,
+      0.8880208730697632,
+      0.9388021230697632,
+      0.9440104365348816,
+      0.9427083730697632,
+      0.9348958730697632
+    ],
+    "accuracy_auc": 0.9287574716976711,
+    "genome_only_curve": [
+      0.9114583730697632,
+      0.9283854365348816,
+      0.9296875,
+      0.9296875,
+      0.9296875,
+      0.9401041865348816,
+      0.9388021230697632
+    ],
+    "genome_only_auc": 0.9296875170298985,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 27272,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.3585345259925816,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  }
+]

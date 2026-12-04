@@ -1,0 +1,367 @@
+{
+  "schema": "phase5.89-lifetime-v1",
+  "seed": 9006,
+  "condition": "GATED_MODAL_STAGED",
+  "source_checkpoint": "phase5_85/artifacts/canonical/lifetimes/8606_DUAL.pt",
+  "pass_1_acquisition": [
+    {
+      "family": "text20",
+      "domain": "text",
+      "curve": [
+        {
+          "step": 0.0,
+          "score": 0.05000000074505806
+        },
+        {
+          "step": 24.0,
+          "score": 0.20433667302131653
+        },
+        {
+          "step": 48.0,
+          "score": 0.3596622347831726
+        },
+        {
+          "step": 72.0,
+          "score": 0.4996057152748108
+        },
+        {
+          "step": 96.0,
+          "score": 0.5542148351669312
+        }
+      ],
+      "auc": 0.34142801025882363,
+      "initial": 0.05000000074505806,
+      "final": 0.5542148351669312,
+      "homeostasis": []
+    },
+    {
+      "family": "har",
+      "domain": "time_series",
+      "curve": [
+        {
+          "step": 0.0,
+          "score": 0.2501038908958435
+        },
+        {
+          "step": 24.0,
+          "score": 0.9069113731384277
+        },
+        {
+          "step": 48.0,
+          "score": 0.9315949082374573
+        },
+        {
+          "step": 72.0,
+          "score": 0.9372585415840149
+        },
+        {
+          "step": 96.0,
+          "score": 0.9398775696754456
+        }
+      ],
+      "auc": 0.8426888883113861,
+      "initial": 0.2501038908958435,
+      "final": 0.9398775696754456,
+      "homeostasis": [
+        {
+          "action": "GROW_SHARED_RESIDUAL",
+          "family": "har",
+          "step": 72,
+          "delta": 0.005663633346557617,
+          "active_branches": 1,
+          "active_parameters": 2423206
+        },
+        {
+          "action": "GROW_SHARED_RESIDUAL",
+          "family": "har",
+          "step": 96,
+          "delta": 0.002619028091430664,
+          "active_branches": 2,
+          "active_parameters": 2444158
+        },
+        {
+          "action": "PRUNE_REDUNDANT",
+          "family": "har",
+          "step": 96,
+          "indices": [
+            1
+          ],
+          "active_branches": 1
+        }
+      ]
+    },
+    {
+      "family": "k49lt",
+      "domain": "imbalanced_vision",
+      "curve": [
+        {
+          "step": 0.0,
+          "score": 0.016122449189424515
+        },
+        {
+          "step": 32.0,
+          "score": 0.25653061270713806
+        },
+        {
+          "step": 64.0,
+          "score": 0.3624489903450012
+        },
+        {
+          "step": 96.0,
+          "score": 0.4320407807826996
+        },
+        {
+          "step": 128.0,
+          "score": 0.46857142448425293
+        }
+      ],
+      "auc": 0.3233418301679194,
+      "initial": 0.016122449189424515,
+      "final": 0.46857142448425293,
+      "homeostasis": []
+    },
+    {
+      "family": "cifar100",
+      "domain": "hard_vision",
+      "curve": [
+        {
+          "step": 0.0,
+          "score": 0.009200001135468483
+        },
+        {
+          "step": 40.0,
+          "score": 0.0674000009894371
+        },
+        {
+          "step": 80.0,
+          "score": 0.09120000153779984
+        },
+        {
+          "step": 120.0,
+          "score": 0.1087999939918518
+        },
+        {
+          "step": 160.0,
+          "score": 0.12160000205039978
+        }
+      ],
+      "auc": 0.08319999952800572,
+      "initial": 0.009200001135468483,
+      "final": 0.12160000205039978,
+      "homeostasis": [
+        {
+          "action": "GROW_SHARED_RESIDUAL",
+          "family": "cifar100",
+          "step": 160,
+          "delta": 0.012800008058547974,
+          "active_branches": 2,
+          "active_parameters": 2444158
+        },
+        {
+          "action": "PRUNE_REDUNDANT",
+          "family": "cifar100",
+          "step": 160,
+          "indices": [
+            2
+          ],
+          "active_branches": 1
+        }
+      ]
+    },
+    {
+      "family": "cartpole",
+      "domain": "reinforcement_learning",
+      "curve": [
+        {
+          "step": 0.0,
+          "score": 0.01933333333333333,
+          "mean_return": 9.666666666666666
+        },
+        {
+          "step": 125.0,
+          "score": 0.03833333333333334,
+          "mean_return": 19.166666666666668
+        },
+        {
+          "step": 250.0,
+          "score": 0.025,
+          "mean_return": 12.5
+        },
+        {
+          "step": 375.0,
+          "score": 0.153,
+          "mean_return": 76.5
+        },
+        {
+          "step": 500.0,
+          "score": 0.2926666666666667,
+          "mean_return": 146.33333333333334
+        }
+      ],
+      "auc": 0.09308333333333332,
+      "initial": 0.01933333333333333,
+      "final": 0.2926666666666667,
+      "final_mean_return": 146.33333333333334,
+      "homeostasis": [
+        {
+          "action": "GROW_SHARED_RESIDUAL",
+          "family": "cartpole",
+          "step": 250,
+          "delta": -0.013333333333333336,
+          "active_branches": 2,
+          "active_parameters": 2444158
+        }
+      ]
+    },
+    {
+      "family": "acrobot",
+      "domain": "reinforcement_learning",
+      "curve": [
+        {
+          "step": 0.0,
+          "score": 0.0,
+          "mean_return": -500.0
+        },
+        {
+          "step": 300.0,
+          "score": 0.05958333333333329,
+          "mean_return": -476.1666666666667
+        },
+        {
+          "step": 600.0,
+          "score": 0.7854166666666665,
+          "mean_return": -185.83333333333334
+        },
+        {
+          "step": 900.0,
+          "score": 0.4304166666666667,
+          "mean_return": -327.8333333333333
+        },
+        {
+          "step": 1200.0,
+          "score": 0.06125,
+          "mean_return": -475.5
+        }
+      ],
+      "auc": 0.32651041666666664,
+      "initial": 0.0,
+      "final": 0.06125,
+      "final_mean_return": -475.5,
+      "homeostasis": [
+        {
+          "action": "GROW_SHARED_RESIDUAL",
+          "family": "acrobot",
+          "step": 900,
+          "delta": -0.3549999999999998,
+          "active_branches": 3,
+          "active_parameters": 2465110
+        },
+        {
+          "action": "GROW_SHARED_RESIDUAL",
+          "family": "acrobot",
+          "step": 1200,
+          "delta": -0.36916666666666675,
+          "active_branches": 4,
+          "active_parameters": 2486062
+        },
+        {
+          "action": "PRUNE_REDUNDANT",
+          "family": "acrobot",
+          "step": 1200,
+          "indices": [
+            5
+          ],
+          "active_branches": 3
+        }
+      ]
+    }
+  ],
+  "pass_2_frozen_inference": {
+    "scores": {
+      "text20": 0.4165959358215332,
+      "har": 0.8496446013450623,
+      "k49lt": 0.44999998807907104,
+      "cifar100": 0.13500000536441803,
+      "cartpole": 0.12766666666666668,
+      "acrobot": 0.0
+    },
+    "raw_rl_returns": {
+      "cartpole": 63.833333333333336,
+      "acrobot": -500.0
+    },
+    "weights_unchanged": true
+  },
+  "summary": {
+    "source_acquisition_auc": 0.5920584492851049,
+    "held_out_adaptation_auc": 0.20653389492398128,
+    "frozen_source_retention": 0.6331202685832977,
+    "frozen_all_score": 0.32981786621279185
+  },
+  "architecture": {
+    "condition": "GATED_MODAL_STAGED",
+    "families": [
+      {
+        "name": "text20",
+        "input_features": 4096,
+        "outputs": 20,
+        "domain": "text"
+      },
+      {
+        "name": "har",
+        "input_features": 1152,
+        "outputs": 6,
+        "domain": "time_series"
+      },
+      {
+        "name": "k49lt",
+        "input_features": 784,
+        "outputs": 49,
+        "domain": "imbalanced_vision"
+      },
+      {
+        "name": "cifar100",
+        "input_features": 3072,
+        "outputs": 100,
+        "domain": "hard_vision"
+      },
+      {
+        "name": "cartpole",
+        "input_features": 4,
+        "outputs": 2,
+        "domain": "reinforcement_learning"
+      },
+      {
+        "name": "acrobot",
+        "input_features": 6,
+        "outputs": 3,
+        "domain": "reinforcement_learning"
+      }
+    ],
+    "branch_active": [
+      true,
+      false,
+      false,
+      true,
+      true,
+      false
+    ],
+    "branch_domains": [
+      "temporal",
+      "temporal",
+      "vision",
+      "rl",
+      "rl",
+      "rl"
+    ],
+    "active_parameters": 2465110,
+    "genome_parameters": 1207882,
+    "fixed_interface_parameters": 0,
+    "sensory_genome": true,
+    "staged_modal_freeze": true,
+    "output_heads_in_genome": false
+  },
+  "wall_seconds": 20.682138339994708,
+  "official_test_loaded": false,
+  "controller_updates": 0,
+  "checkpoint": "phase5_89/artifacts/canonical/lifetimes/9006_GATED_MODAL_STAGED.pt"
+}

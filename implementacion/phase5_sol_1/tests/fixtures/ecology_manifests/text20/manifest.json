@@ -1,0 +1,77 @@
+{
+  "class_names": [
+    "alt.atheism",
+    "comp.graphics",
+    "comp.os.ms-windows.misc",
+    "comp.sys.ibm.pc.hardware",
+    "comp.sys.mac.hardware",
+    "comp.windows.x",
+    "misc.forsale",
+    "rec.autos",
+    "rec.motorcycles",
+    "rec.sport.baseball",
+    "rec.sport.hockey",
+    "sci.crypt",
+    "sci.electronics",
+    "sci.med",
+    "sci.space",
+    "soc.religion.christian",
+    "talk.politics.guns",
+    "talk.politics.mideast",
+    "talk.politics.misc",
+    "talk.religion.misc"
+  ],
+  "classes": 20,
+  "domain": "text",
+  "imbalance_ratio": 1.5894039735099337,
+  "input_features": 4096,
+  "manifest_hash": "71eeb384e7d7e342a06c4fcc078dbdd1fc1405002f0dda4521f8f97f940a93af",
+  "prepared_file": "unsealed.pt",
+  "prepared_sha256": "835c31e99c09102559fe2f73d4fa5b011ace651da7fb5690440d3a6a25307fde",
+  "preprocessor_file": "tfidf.joblib",
+  "preprocessor_sha256": "3ce3f26312a8664dfcc3e8b0c8cce4c3e88c1cc5293a0c96b721f07828b43f17",
+  "primary_metric": "balanced_accuracy",
+  "scenario": "text20",
+  "schema_version": "3.5.1",
+  "sealed_test_descriptor": {
+    "data_home": "data_multidomain/20newsgroups",
+    "loader": "text20",
+    "remove": [
+      "headers",
+      "footers",
+      "quotes"
+    ]
+  },
+  "seed": 20260820,
+  "source": "20 Newsgroups via scikit-learn, metadata removed",
+  "source_train_sha256": {
+    "20news-bydate_py3.pkz": "a746ff31a744554297d37a076674f2e8b071104bf342657d9244b8a87d48629c"
+  },
+  "split_counts": {
+    "development": 1130,
+    "train": 9050,
+    "validation": 1134
+  },
+  "train_class_counts": [
+    384,
+    467,
+    473,
+    472,
+    462,
+    474,
+    468,
+    475,
+    478,
+    478,
+    480,
+    476,
+    473,
+    475,
+    474,
+    479,
+    437,
+    451,
+    372,
+    302
+  ]
+}

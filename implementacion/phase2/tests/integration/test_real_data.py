@@ -10,7 +10,7 @@ DATA_DIR = PHASE1 / "data" / "fashion-mnist"
 
 @pytest.mark.data
 def test_real_fashion_validation_widen_is_safe() -> None:
-    if not (DATA_DIR / "dataset_manifest.json").is_file():
+    if not (DATA_DIR / "splits" / "seed_20260819.json").is_file():
         pytest.skip("Fashion-MNIST has not been downloaded")
     report = validate_real_fashion_mnist(DATA_DIR, batch_size=32)
     assert report["status"] == "PASSED"

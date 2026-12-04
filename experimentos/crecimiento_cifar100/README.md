@@ -32,3 +32,11 @@ El primer comando requiere el entorno de análisis. Los otros tres requieren un 
 ## Durante el entrenamiento
 
 El nuevo gráfico contrasta la curva de validación y el cómputo acumulado de la adaptativa con los dos controles fijos emparejados por tamaño final o por cómputo. Las 625 mediciones proceden de los `summary.json` de las 25 vidas originales a intervalos de 500 pasos. La última validación y el examen oficial tienen imágenes distintas. [Figura](../../resultados/galeria/cifar100_crecimiento.png) · [Filas originales por paso y semilla](validacion_por_paso.csv)
+
+## Comprobar un entrenamiento propio
+
+Después de completar las 25 vidas, esta orden contrasta la identidad del examen, el acierto, el acierto balanceado, la F1 macro y los pasos de crecimiento con la referencia. Termina con un código de error si encuentra una discrepancia. Con otro dispositivo puedes consultar las diferencias en las tablas que guardó tu entrenamiento.
+
+```bash
+mamba run -n tt1-analisis python experimentos/crecimiento_cifar100/reproducir.py --verificar-entrenamiento salidas/crecimiento_cifar100/cuda
+```

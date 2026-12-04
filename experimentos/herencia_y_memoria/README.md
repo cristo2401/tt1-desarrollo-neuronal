@@ -15,3 +15,5 @@ El comando calcula la media de los 16 contrastes de herencia y consulta las medi
 En el ensayo de regeneración se contrastó la restauración de una memoria pequeña con la exposición a un mentor. Se registraron los contrastes factoriales por panel, el número de lesiones verificadas y los controles. [Mediciones de regeneración y mentoría](mentoria_y_regeneracion.json)
 
 El piloto anterior de reglas de desarrollo expuso a un mismo organismo a las tareas A y B. Se compararon objetivos de adquisición y de conservación. [Efecto de cambiar el objetivo del controlador](piloto_objetivos_adn.json)
+
+Para las pruebas históricas de SOL.1, descarga los ocho donantes con `python3 experimentos/herencia_y_memoria/descargar_pesos_sol.py` desde la raíz. El descargador valida cada archivo con el manifiesto original y reutiliza copias verificadas. [Manifiesto y componentes heredables](../../implementacion/phase5_sol_1/configs/upstream_manifest.json) · [Pesos descargables](https://github.com/cristo2401/tt1-desarrollo-neuronal/releases/tag/pesos-sol-5.89-v1)

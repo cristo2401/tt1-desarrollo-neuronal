@@ -164,9 +164,9 @@ def test_randomized_sensor_controls_are_deterministic_and_moment_matched(
     assert component_sha256(first_control) == component_sha256(second_control)
     control_values = _floating_flat(first_control.state)
     inherited_values = _floating_flat(inherited.state)
-    assert control_values.mean() == pytest.approx(inherited_values.mean(), abs=1e-6)
-    assert control_values.std(unbiased=False) == pytest.approx(
-        inherited_values.std(unbiased=False), abs=1e-6
+    assert control_values.mean().item() == pytest.approx(inherited_values.mean().item(), abs=1e-6)
+    assert control_values.std(unbiased=False).item() == pytest.approx(
+        inherited_values.std(unbiased=False).item(), abs=1e-6
     )
     assert not torch.equal(control_values, inherited_values)
     if mode is ControlMode.SHUFFLED:

@@ -1,0 +1,191 @@
+{
+  "fecha": "2026-12-04",
+  "plataforma": "Linux x86-64",
+  "cpu": "entorno/pruebas-linux-64.yml",
+  "gpu": "RTX 5090, PyTorch 2.13.0+cu130",
+  "metodo": "Conteos de informes JUnit generados por documentacion/probar_modulos.py",
+  "resultados": {
+    "cpu": {
+      "suites": 40,
+      "aprobadas": 1097,
+      "omitidas": 2,
+      "detalle": {
+        "galaxy_0": {
+          "aprobadas": 8,
+          "omitidas": 0
+        },
+        "galaxy_1": {
+          "aprobadas": 33,
+          "omitidas": 1
+        },
+        "galaxy_1_sellada": {
+          "aprobadas": 5,
+          "omitidas": 0
+        },
+        "galaxy_2": {
+          "aprobadas": 73,
+          "omitidas": 1
+        },
+        "galaxy_2_r1_4": {
+          "aprobadas": 23,
+          "omitidas": 0
+        },
+        "galaxy_2_r1_4_r2": {
+          "aprobadas": 25,
+          "omitidas": 0
+        },
+        "galaxy_5_3": {
+          "aprobadas": 10,
+          "omitidas": 0
+        },
+        "phase1": {
+          "aprobadas": 38,
+          "omitidas": 0
+        },
+        "phase2": {
+          "aprobadas": 41,
+          "omitidas": 0
+        },
+        "phase3": {
+          "aprobadas": 69,
+          "omitidas": 0
+        },
+        "phase3_5": {
+          "aprobadas": 17,
+          "omitidas": 0
+        },
+        "phase3_6": {
+          "aprobadas": 4,
+          "omitidas": 0
+        },
+        "phase3_65": {
+          "aprobadas": 4,
+          "omitidas": 0
+        },
+        "phase4": {
+          "aprobadas": 59,
+          "omitidas": 0
+        },
+        "phase4_5": {
+          "aprobadas": 6,
+          "omitidas": 0
+        },
+        "phase4_6": {
+          "aprobadas": 18,
+          "omitidas": 0
+        },
+        "phase4_7": {
+          "aprobadas": 6,
+          "omitidas": 0
+        },
+        "phase4_75": {
+          "aprobadas": 3,
+          "omitidas": 0
+        },
+        "phase4_8": {
+          "aprobadas": 2,
+          "omitidas": 0
+        },
+        "phase4_85": {
+          "aprobadas": 3,
+          "omitidas": 0
+        },
+        "phase4_86": {
+          "aprobadas": 3,
+          "omitidas": 0
+        },
+        "phase4_87": {
+          "aprobadas": 3,
+          "omitidas": 0
+        },
+        "phase5": {
+          "aprobadas": 54,
+          "omitidas": 0
+        },
+        "phase5_5": {
+          "aprobadas": 10,
+          "omitidas": 0
+        },
+        "phase5_8": {
+          "aprobadas": 4,
+          "omitidas": 0
+        },
+        "phase5_85": {
+          "aprobadas": 2,
+          "omitidas": 0
+        },
+        "phase5_86": {
+          "aprobadas": 2,
+          "omitidas": 0
+        },
+        "phase5_87": {
+          "aprobadas": 2,
+          "omitidas": 0
+        },
+        "phase5_88": {
+          "aprobadas": 1,
+          "omitidas": 0
+        },
+        "phase5_89": {
+          "aprobadas": 1,
+          "omitidas": 0
+        },
+        "phase5_sol": {
+          "aprobadas": 130,
+          "omitidas": 0
+        },
+        "phase5_sol_1": {
+          "aprobadas": 309,
+          "omitidas": 0
+        },
+        "phase6_0": {
+          "aprobadas": 10,
+          "omitidas": 0
+        },
+        "phase7_0": {
+          "aprobadas": 17,
+          "omitidas": 0
+        },
+        "phase7_1": {
+          "aprobadas": 9,
+          "omitidas": 0
+        },
+        "phase7_2_r4": {
+          "aprobadas": 7,
+          "omitidas": 0
+        },
+        "phase8_0": {
+          "aprobadas": 11,
+          "omitidas": 0
+        },
+        "phase8_5": {
+          "aprobadas": 6,
+          "omitidas": 0
+        },
+        "phase8_5_r1_arena": {
+          "aprobadas": 65,
+          "omitidas": 0
+        },
+        "phase8_5_r1_poda": {
+          "aprobadas": 4,
+          "omitidas": 0
+        }
+      }
+    },
+    "cuda": {
+      "suites": 2,
+      "aprobadas": 2,
+      "omitidas": 0,
+      "detalle": {
+        "galaxy1_cuda": {
+          "aprobadas": 1,
+          "omitidas": 0
+        },
+        "galaxy2_cuda": {
+          "aprobadas": 1,
+          "omitidas": 0
+        }
+      }
+    }
+  }
+}

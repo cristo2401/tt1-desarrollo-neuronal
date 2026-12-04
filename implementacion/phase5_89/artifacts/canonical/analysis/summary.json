@@ -1,0 +1,241 @@
+{
+  "schema": "phase5.89-analysis-v1",
+  "status": "P589_PHASE5_CROSS_MODAL_MEMORY_VALIDATED",
+  "lifetimes": 48,
+  "recovery_pairs": 8,
+  "condition_summaries": {
+    "GATED_MODAL_STAGED": {
+      "source_acquisition_auc": {
+        "mean": 0.5955619503220078,
+        "ci95_low": 0.59235949232243,
+        "ci95_high": 0.5990648661681917
+      },
+      "held_out_adaptation_auc": {
+        "mean": 0.14423325243182866,
+        "ci95_low": 0.12555087779226598,
+        "ci95_high": 0.16638886065730224
+      },
+      "frozen_source_retention": {
+        "mean": 0.6761900242418051,
+        "ci95_low": 0.6604831699747592,
+        "ci95_high": 0.6890481653623283
+      },
+      "frozen_all_score": {
+        "mean": 0.358903251271281,
+        "ci95_low": 0.3334732656338562,
+        "ci95_high": 0.3963996592300633
+      }
+    },
+    "GATED_MODAL_UNSTAGED": {
+      "source_acquisition_auc": {
+        "mean": 0.5955619503220078,
+        "ci95_low": 0.5923862199997529,
+        "ci95_high": 0.5991084225999657
+      },
+      "held_out_adaptation_auc": {
+        "mean": 0.14827502743020887,
+        "ci95_low": 0.1276821811452491,
+        "ci95_high": 0.1759494860127161
+      },
+      "frozen_source_retention": {
+        "mean": 0.6727186348289251,
+        "ci95_low": 0.6540584878996014,
+        "ci95_high": 0.6881828047335148
+      },
+      "frozen_all_score": {
+        "mean": 0.36336738500081833,
+        "ci95_low": 0.3361791755523946,
+        "ci95_high": 0.39732718617882984
+      }
+    },
+    "GENERIC_SENSORY_STABLE": {
+      "source_acquisition_auc": {
+        "mean": 0.5952505952154752,
+        "ci95_low": 0.5919129262940259,
+        "ci95_high": 0.5988821775186807
+      },
+      "held_out_adaptation_auc": {
+        "mean": 0.13762415301819175,
+        "ci95_low": 0.1246972217784496,
+        "ci95_high": 0.1552774223659071
+      },
+      "frozen_source_retention": {
+        "mean": 0.677570030093193,
+        "ci95_low": 0.6650555916130543,
+        "ci95_high": 0.6871553395874798
+      },
+      "frozen_all_score": {
+        "mean": 0.34519529873712196,
+        "ci95_low": 0.33159230966203745,
+        "ci95_high": 0.36031086460004247
+      }
+    },
+    "GATED_MODAL_RESET_CORE": {
+      "source_acquisition_auc": {
+        "mean": 0.5953731558984146,
+        "ci95_low": 0.5915610449155793,
+        "ci95_high": 0.5992132811923512
+      },
+      "held_out_adaptation_auc": {
+        "mean": 0.13175399781641317,
+        "ci95_low": 0.12303424139974717,
+        "ci95_high": 0.14160109787568603
+      },
+      "frozen_source_retention": {
+        "mean": 0.6836642771959305,
+        "ci95_low": 0.6788755865767598,
+        "ci95_high": 0.688049279153347
+      },
+      "frozen_all_score": {
+        "mean": 0.36802948972582816,
+        "ci95_low": 0.35658518344577816,
+        "ci95_high": 0.37812228380501683
+      }
+    },
+    "GATED_MODAL_FROZEN_RESIDUAL": {
+      "source_acquisition_auc": {
+        "mean": 0.5952505952154752,
+        "ci95_low": 0.5918972706131171,
+        "ci95_high": 0.5988814689022547
+      },
+      "held_out_adaptation_auc": {
+        "mean": 0.13762415301819175,
+        "ci95_low": 0.12465020047926616,
+        "ci95_high": 0.1552724535273543
+      },
+      "frozen_source_retention": {
+        "mean": 0.677570030093193,
+        "ci95_low": 0.6649222075939178,
+        "ci95_high": 0.6871633194386959
+      },
+      "frozen_all_score": {
+        "mean": 0.34519529873712196,
+        "ci95_low": 0.33163056630227306,
+        "ci95_high": 0.36036597844378815
+      }
+    },
+    "CAPACITY_MATCHED_PHENOTYPE": {
+      "source_acquisition_auc": {
+        "mean": 0.6031817774055526,
+        "ci95_low": 0.5968642421939876,
+        "ci95_high": 0.6091144626552705
+      },
+      "held_out_adaptation_auc": {
+        "mean": 0.18107867420104837,
+        "ci95_low": 0.16649049320548268,
+        "ci95_high": 0.1972653426494388
+      },
+      "frozen_source_retention": {
+        "mean": 0.41817025002092123,
+        "ci95_low": 0.3838259568437934,
+        "ci95_high": 0.45243868976831436
+      },
+      "frozen_all_score": {
+        "mean": 0.21794778663934106,
+        "ci95_low": 0.19230184941883716,
+        "ci95_high": 0.25169748267903924
+      }
+    }
+  },
+  "target_family_effects_staged_vs_generic": {
+    "k49lt": {
+      "mean": 0.00015306453860830516,
+      "ci95_low": -0.0007207329115772154,
+      "ci95_high": 0.0010044590453617275
+    },
+    "cifar100": {
+      "mean": 0.000324999782606028,
+      "ci95_low": -0.0009406243916600943,
+      "ci95_high": 0.0015625023370375857
+    },
+    "cartpole": {
+      "mean": -0.012635416666666666,
+      "ci95_low": -0.025645833333333333,
+      "ci95_high": -0.00266145833333333
+    },
+    "acrobot": {
+      "mean": 0.038593749999999996,
+      "ci95_low": -0.024056477864583353,
+      "ci95_high": 0.12923177083333334
+    }
+  },
+  "recovery_family_effects": {
+    "text20": {
+      "mean": 0.019690370885655284,
+      "ci95_low": 0.007564889203058556,
+      "ci95_high": 0.03376826578896726
+    },
+    "har": {
+      "mean": 0.005917465430684388,
+      "ci95_low": -0.0017032265313901007,
+      "ci95_high": 0.013760064030066133
+    },
+    "k49lt": {
+      "mean": 0.00464924136758782,
+      "ci95_low": 0.0026626354083418846,
+      "ci95_high": 0.006619896931806579
+    },
+    "cifar100": {
+      "mean": 0.004112499533221126,
+      "ci95_low": 0.0020187487534713,
+      "ci95_high": 0.006431248955777846
+    },
+    "cartpole": {
+      "mean": -0.0011145833333333342,
+      "ci95_low": -0.011213541666666669,
+      "ci95_high": 0.008739583333333334
+    },
+    "acrobot": {
+      "mean": 0.09884765625,
+      "ci95_low": 0.02624348958333332,
+      "ci95_high": 0.18464192708333332
+    }
+  },
+  "positive_target_families": 3,
+  "positive_recovery_families": 5,
+  "primary_contrasts": {
+    "H1_safe_modal": {
+      "mean": 0.006609099413636918,
+      "ci95_low": -0.008639111264327455,
+      "ci95_high": 0.02882382387012088
+    },
+    "H2_retention": {
+      "mean": -0.0013800058513879776,
+      "ci95_low": -0.007027089595794678,
+      "ci95_high": 0.0037798546254634857
+    },
+    "H3_heritable_memory": {
+      "mean": 0.022017108355635875,
+      "ci95_low": 0.008573151265910966,
+      "ci95_high": 0.036631028811098074
+    },
+    "H4_staging": {
+      "mean": -0.0044641337295373285,
+      "ci95_low": -0.027059528341537544,
+      "ci95_high": 0.016544520518845973
+    },
+    "H5_capacity": {
+      "mean": 0.14095546463193992,
+      "ci95_low": 0.08966678984877137,
+      "ci95_high": 0.19413853506702516
+    },
+    "H6_core": {
+      "mean": -0.009126238454547186,
+      "ci95_low": -0.03699043521285056,
+      "ci95_high": 0.03125926639553574
+    }
+  },
+  "hypotheses_passed": {
+    "H1_safe_modal": true,
+    "H2_retention": true,
+    "H3_heritable_memory": true,
+    "H4_staging": false,
+    "H5_capacity": true,
+    "H6_core": false
+  },
+  "phase5_core_criteria_passed": true,
+  "selected_genome": "GATED_MODAL_STAGED",
+  "all_frozen_inference_weights_unchanged": true,
+  "official_test_loaded": false,
+  "next_action": "FREEZE_PHASE5"
+}

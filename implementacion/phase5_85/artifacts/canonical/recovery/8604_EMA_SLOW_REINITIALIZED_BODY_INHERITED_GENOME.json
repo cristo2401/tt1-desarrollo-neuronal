@@ -1,0 +1,178 @@
+[
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_EMA_SLOW",
+    "recovery_condition": "REINITIALIZED_BODY_INHERITED_GENOME",
+    "seed": 8604,
+    "history": "local",
+    "analysis_need": "LOCAL_MOTIF",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "accuracy_auc": 1.0,
+    "genome_only_curve": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "genome_only_auc": 1.0,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 27272,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.46271696100302506,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  },
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_EMA_SLOW",
+    "recovery_condition": "REINITIALIZED_BODY_INHERITED_GENOME",
+    "seed": 8604,
+    "history": "local",
+    "analysis_need": "DELAYED_CUE",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      0.6393229365348816,
+      0.6731771230697632,
+      0.65234375,
+      0.8033854365348816,
+      0.8307291865348816,
+      0.91015625,
+      0.9791666865348816
+    ],
+    "accuracy_auc": 0.7840401956013271,
+    "genome_only_curve": [
+      0.6328125,
+      0.6653646230697632,
+      0.6822916865348816,
+      0.7838541865348816,
+      0.8372396230697632,
+      0.8997396230697632,
+      0.9622396230697632
+    ],
+    "genome_only_auc": 0.7805059807641166,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 27272,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.4294236319983611,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  },
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_EMA_SLOW",
+    "recovery_condition": "REINITIALIZED_BODY_INHERITED_GENOME",
+    "seed": 8604,
+    "history": "local",
+    "analysis_need": "DISTANT_MATCH",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      0.75390625,
+      0.7473958730697632,
+      0.734375,
+      0.7369791865348816,
+      0.75390625,
+      0.76171875,
+      0.76953125
+    ],
+    "accuracy_auc": 0.7511160799435207,
+    "genome_only_curve": [
+      0.7421875,
+      0.7447916865348816,
+      0.7356771230697632,
+      0.7369791865348816,
+      0.73828125,
+      0.7421875,
+      0.7447916865348816
+    ],
+    "genome_only_auc": 0.7406994189534869,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 27272,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.3602164209878538,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  },
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_EMA_SLOW",
+    "recovery_condition": "REINITIALIZED_BODY_INHERITED_GENOME",
+    "seed": 8604,
+    "history": "local",
+    "analysis_need": "GLOBAL_COMBINATION",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      0.9127604365348816,
+      0.8841146230697632,
+      0.92578125,
+      0.91796875,
+      0.9361979365348816,
+      0.9296875,
+      0.94921875
+    ],
+    "accuracy_auc": 0.9222470351627895,
+    "genome_only_curve": [
+      0.9049479365348816,
+      0.91015625,
+      0.92578125,
+      0.9309896230697632,
+      0.93359375,
+      0.94140625,
+      0.953125
+    ],
+    "genome_only_auc": 0.9285714370863778,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 27272,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.3194544419966405,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  }
+]

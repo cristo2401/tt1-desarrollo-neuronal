@@ -1,0 +1,27 @@
+name: tt1-pruebas
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - numpy=2.5.2=py312h33ff503_0
+  - libopenblas=0.3.34=pthreads_h94d23a6_0
+  - libblas=3.11.0=9_h4a7cf45_openblas
+  - liblapack=3.11.0=9_h47877c9_openblas
+  - scipy=1.18.0
+  - scikit-learn=1.9.0
+  - pytest>=9,<10
+  - matplotlib-base>=3.10,<4
+  - pillow>=10
+  - omegaconf>=2.3,<3
+  - gymnasium>=1.2,<2
+  - filelock
+  - hydra-core
+  - polars
+  - pyarrow
+  - psutil
+  - pyyaml
+  - pip
+  - pip:
+      - --index-url https://download.pytorch.org/whl/cpu
+      - torch==2.13.0

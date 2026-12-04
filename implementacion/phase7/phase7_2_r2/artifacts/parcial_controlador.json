@@ -1,0 +1,1 @@
+{"content_sha256":"8649ecdb7fc0fbc4e2c38c9bec41cfa23f043f5ffc31ed069ae9005afece9f4f","grid":[{"score":8.756727430555554,"threshold":0.0},{"score":8.514350043402777,"threshold":1.5},{"score":8.31905110677083,"threshold":3.0}],"threshold":0.0,"training":576,"validation":208,"weights_sha":"a02bf2d5d8e0e9c78eaf1acb7d602792bd2aff72ab18a32803c18a6e9441f3e4"}

@@ -1,0 +1,178 @@
+[
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_EMA_SLOW",
+    "recovery_condition": "REINITIALIZED_BODY_INHERITED_GENOME",
+    "seed": 8601,
+    "history": "local",
+    "analysis_need": "LOCAL_MOTIF",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      1.0,
+      1.0,
+      1.0,
+      0.9986979365348816,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "accuracy_auc": 0.9998139909335545,
+    "genome_only_curve": [
+      0.9973958730697632,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "genome_only_auc": 0.999627981867109,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 27272,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.30292638200626243,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  },
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_EMA_SLOW",
+    "recovery_condition": "REINITIALIZED_BODY_INHERITED_GENOME",
+    "seed": 8601,
+    "history": "local",
+    "analysis_need": "DELAYED_CUE",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      0.5078125,
+      0.5598958730697632,
+      0.6458333730697632,
+      0.8033854365348816,
+      0.9075521230697632,
+      0.9622396230697632,
+      0.9817708730697632
+    ],
+    "accuracy_auc": 0.7669271145548139,
+    "genome_only_curve": [
+      0.50390625,
+      0.6341146230697632,
+      0.6223958730697632,
+      0.81640625,
+      0.8971354365348816,
+      0.9518229365348816,
+      0.9817708730697632
+    ],
+    "genome_only_auc": 0.7725074631827218,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 27272,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.3088206700049341,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  },
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_EMA_SLOW",
+    "recovery_condition": "REINITIALIZED_BODY_INHERITED_GENOME",
+    "seed": 8601,
+    "history": "local",
+    "analysis_need": "DISTANT_MATCH",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      0.76953125,
+      0.7591146230697632,
+      0.77734375,
+      0.76953125,
+      0.7447916865348816,
+      0.7591146230697632,
+      0.7786458730697632
+    ],
+    "accuracy_auc": 0.765439007963453,
+    "genome_only_curve": [
+      0.7708333730697632,
+      0.765625,
+      0.7604166865348816,
+      0.7513021230697632,
+      0.76171875,
+      0.7786458730697632,
+      0.7838541865348816
+    ],
+    "genome_only_auc": 0.7674851417541504,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 27272,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.238580399993225,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  },
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_EMA_SLOW",
+    "recovery_condition": "REINITIALIZED_BODY_INHERITED_GENOME",
+    "seed": 8601,
+    "history": "local",
+    "analysis_need": "GLOBAL_COMBINATION",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      0.8971354365348816,
+      0.93359375,
+      0.8880208730697632,
+      0.9388021230697632,
+      0.9296875,
+      0.9505208730697632,
+      0.9622396230697632
+    ],
+    "accuracy_auc": 0.9285714541162763,
+    "genome_only_curve": [
+      0.921875,
+      0.92578125,
+      0.9309896230697632,
+      0.9153646230697632,
+      0.92578125,
+      0.9479166865348816,
+      0.9596354365348816
+    ],
+    "genome_only_auc": 0.9324776956013271,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 27272,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.21933770501345862,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  }
+]

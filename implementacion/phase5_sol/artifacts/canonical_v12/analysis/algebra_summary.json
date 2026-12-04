@@ -1,0 +1,74 @@
+{
+  "conditions": {
+    "SOL_FULL_T2": {
+      "auc": {
+        "held_out_composition": {
+          "maximum": 0.662109375,
+          "mean": 0.6537543402777778,
+          "minimum": 0.6484375
+        },
+        "held_out_depth": {
+          "maximum": 0.6298828125,
+          "mean": 0.61181640625,
+          "minimum": 0.6015625
+        },
+        "train_discovery": {
+          "maximum": 0.80390625,
+          "mean": 0.8001953125,
+          "minimum": 0.7964843749999999
+        }
+      },
+      "maximum_peak_vram_bytes": 89871360,
+      "mean_wall_seconds": 19.988645333496,
+      "runs": 6
+    },
+    "SOL_NO_PATTERN_SHAM": {
+      "auc": {
+        "held_out_composition": {
+          "maximum": 0.654296875,
+          "mean": 0.6393229166666667,
+          "minimum": 0.6100260416666667
+        },
+        "held_out_depth": {
+          "maximum": 0.626953125,
+          "mean": 0.61376953125,
+          "minimum": 0.607421875
+        },
+        "train_discovery": {
+          "maximum": 0.812109375,
+          "mean": 0.8076822916666666,
+          "minimum": 0.794140625
+        }
+      },
+      "maximum_peak_vram_bytes": 90071552,
+      "mean_wall_seconds": 18.804179416836025,
+      "runs": 6
+    },
+    "SOL_T1": {
+      "auc": {
+        "held_out_composition": {
+          "maximum": 0.662109375,
+          "mean": 0.6546223958333333,
+          "minimum": 0.6490885416666666
+        },
+        "held_out_depth": {
+          "maximum": 0.6279296875,
+          "mean": 0.6116536458333334,
+          "minimum": 0.5966796875
+        },
+        "train_discovery": {
+          "maximum": 0.803125,
+          "mean": 0.8003255208333333,
+          "minimum": 0.7972656250000001
+        }
+      },
+      "maximum_peak_vram_bytes": 84621312,
+      "mean_wall_seconds": 17.656499236501986,
+      "runs": 6
+    }
+  },
+  "runs": 18,
+  "schema": "phase5-sol-arena-pilot-summary-v1",
+  "scientific_claims_allowed": false,
+  "status": "DISCOVERY_SUMMARY_NOT_CONFIRMATORY"
+}

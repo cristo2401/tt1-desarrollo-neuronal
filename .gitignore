@@ -16,3 +16,4 @@ __pycache__/
 /entorno/.mamba/
 /informe/build/
 /informe/output/
+/implementacion/phase5_89/artifacts/canonical/lifetimes/*.pt

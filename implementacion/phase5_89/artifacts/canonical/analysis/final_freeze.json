@@ -1,0 +1,20 @@
+{
+  "schema": "phase5.89-final-freeze-v1",
+  "status": "P589_PHASE5_CROSS_MODAL_MEMORY_VALIDATED",
+  "phase5_status": "COMPLETE",
+  "selected_genome": "GATED_MODAL_STAGED",
+  "config_sha256": "263794b9ecb0fa28eb72554d223c77aa2c23c7724fd6a8563dc2e969fa753ce8",
+  "protocol_sha256": "878029b96a9566956a06fe959b4d0084653d8249c1347c31d7f03b2db9d98a01",
+  "preregistered_implementation_and_tests_sha256": "1ca63d7e1d3925acf01dbd3752fcc10502afdc4a8e0f7db02079b1f4674d76c2",
+  "final_implementation_and_tests_sha256": "4452d76fe69f3501f6bd0abaa7a8fd58d05b0dcf77bd0539d54b5900dd57aa74",
+  "analysis_correction_sha256": "8e1172ebb97d883c538d0e0ba64d062c42b251e8974d2da10e74b5f12a7ca80d",
+  "summary_sha256": "f9516917ebedb535332c062ceb311db015d09d41b5411ed3ec70130ee01e769f",
+  "scientific_report_sha256": "e421081f5030848a167e8f30b96064f9303028a80ab9169362a5de4c2bc00c94",
+  "phase5_final_report_sha256": "183f9eec7d691ff84672c5ccdb8233bb90ed76d0f6dae121a7de522095012b93",
+  "figure_sha256": "417f42e0d6b2b5eef2f4a22f1a6c53ed2ad7395e528996889b093a9dd21ca4f4",
+  "lifetimes": 48,
+  "recovery_pairs": 8,
+  "phase5_core_criteria_passed": true,
+  "official_test_loaded": false,
+  "controller_updates": 0
+}

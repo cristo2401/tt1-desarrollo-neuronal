@@ -1,0 +1,178 @@
+[
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_DUAL",
+    "recovery_condition": "REINITIALIZED_BODY_INHERITED_GENOME",
+    "seed": 8604,
+    "history": "local",
+    "analysis_need": "LOCAL_MOTIF",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "accuracy_auc": 1.0,
+    "genome_only_curve": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "genome_only_auc": 1.0,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 27272,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.4586182619968895,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  },
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_DUAL",
+    "recovery_condition": "REINITIALIZED_BODY_INHERITED_GENOME",
+    "seed": 8604,
+    "history": "local",
+    "analysis_need": "DELAYED_CUE",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      0.6354166865348816,
+      0.62890625,
+      0.7278646230697632,
+      0.8216146230697632,
+      0.8684896230697632,
+      0.9401041865348816,
+      0.9427083730697632
+    ],
+    "accuracy_auc": 0.7950149093355451,
+    "genome_only_curve": [
+      0.6119791865348816,
+      0.6575521230697632,
+      0.71484375,
+      0.7864583730697632,
+      0.8606771230697632,
+      0.8893229365348816,
+      0.92578125
+    ],
+    "genome_only_auc": 0.778087820325579,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 27272,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.45717494600103237,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  },
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_DUAL",
+    "recovery_condition": "REINITIALIZED_BODY_INHERITED_GENOME",
+    "seed": 8604,
+    "history": "local",
+    "analysis_need": "DISTANT_MATCH",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      0.7526041865348816,
+      0.7486979365348816,
+      0.73046875,
+      0.7369791865348816,
+      0.7526041865348816,
+      0.7643229365348816,
+      0.7604166865348816
+    ],
+    "accuracy_auc": 0.7494419813156128,
+    "genome_only_curve": [
+      0.7421875,
+      0.74609375,
+      0.7447916865348816,
+      0.73828125,
+      0.7369791865348816,
+      0.7395833730697632,
+      0.7447916865348816
+    ],
+    "genome_only_auc": 0.7418154903820583,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 27272,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.371940454992,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  },
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_DUAL",
+    "recovery_condition": "REINITIALIZED_BODY_INHERITED_GENOME",
+    "seed": 8604,
+    "history": "local",
+    "analysis_need": "GLOBAL_COMBINATION",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      0.9114583730697632,
+      0.8424479365348816,
+      0.9166666865348816,
+      0.9375,
+      0.92578125,
+      0.9427083730697632,
+      0.9270833730697632
+    ],
+    "accuracy_auc": 0.914806570325579,
+    "genome_only_curve": [
+      0.9244791865348816,
+      0.9088541865348816,
+      0.9153646230697632,
+      0.93359375,
+      0.9309896230697632,
+      0.9466146230697632,
+      0.9348958730697632
+    ],
+    "genome_only_auc": 0.9278274093355451,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 27272,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.3838400359963998,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  }
+]

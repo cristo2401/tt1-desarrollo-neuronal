@@ -1,0 +1,178 @@
+[
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_SLOT_FISHER",
+    "recovery_condition": "INHERITED_BODY_GENOME_RESET",
+    "seed": 8608,
+    "history": "temporal",
+    "analysis_need": "LOCAL_MOTIF",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      0.56640625,
+      0.5846354365348816,
+      0.6263021230697632,
+      0.6966146230697632,
+      0.7955729365348816,
+      0.9088541865348816,
+      0.9752604365348816
+    ],
+    "accuracy_auc": 0.7362351417541504,
+    "genome_only_curve": [
+      0.5,
+      0.5,
+      0.5,
+      0.5026041865348816,
+      0.73828125,
+      0.59375,
+      0.89453125
+    ],
+    "genome_only_auc": 0.6041666695049831,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 41480,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.4455604559916537,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  },
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_SLOT_FISHER",
+    "recovery_condition": "INHERITED_BODY_GENOME_RESET",
+    "seed": 8608,
+    "history": "temporal",
+    "analysis_need": "DELAYED_CUE",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "accuracy_auc": 1.0,
+    "genome_only_curve": [
+      0.5,
+      0.5,
+      0.5,
+      0.7760416865348816,
+      0.7877604365348816,
+      0.8098958730697632,
+      0.9231771230697632
+    ],
+    "genome_only_auc": 0.6852678741727557,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 41480,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.33571691300312523,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  },
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_SLOT_FISHER",
+    "recovery_condition": "INHERITED_BODY_GENOME_RESET",
+    "seed": 8608,
+    "history": "temporal",
+    "analysis_need": "DISTANT_MATCH",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      0.5729166865348816,
+      0.6184896230697632,
+      0.66796875,
+      0.7005208730697632,
+      0.7291666865348816,
+      0.7213541865348816,
+      0.7356771230697632
+    ],
+    "accuracy_auc": 0.6780134184019906,
+    "genome_only_curve": [
+      0.515625,
+      0.515625,
+      0.5208333730697632,
+      0.6028646230697632,
+      0.7565104365348816,
+      0.6979166865348816,
+      0.7903646230697632
+    ],
+    "genome_only_auc": 0.6285342488970075,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 41480,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.26714268598880153,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  },
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_SLOT_FISHER",
+    "recovery_condition": "INHERITED_BODY_GENOME_RESET",
+    "seed": 8608,
+    "history": "temporal",
+    "analysis_need": "GLOBAL_COMBINATION",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      0.6536458730697632,
+      0.8111979365348816,
+      0.8424479365348816,
+      0.88671875,
+      0.8763021230697632,
+      0.88671875,
+      0.8997396230697632
+    ],
+    "accuracy_auc": 0.836681570325579,
+    "genome_only_curve": [
+      0.5,
+      0.5,
+      0.5,
+      0.5182291865348816,
+      0.70703125,
+      0.7486979365348816,
+      0.8229166865348816
+    ],
+    "genome_only_auc": 0.613839294229235,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 41480,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.2335331249923911,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  }
+]

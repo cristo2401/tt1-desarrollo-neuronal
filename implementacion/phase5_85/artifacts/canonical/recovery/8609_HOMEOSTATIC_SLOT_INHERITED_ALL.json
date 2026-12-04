@@ -1,0 +1,178 @@
+[
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_HOMEOSTATIC_SLOT",
+    "recovery_condition": "INHERITED_ALL",
+    "seed": 8609,
+    "history": "relational",
+    "analysis_need": "LOCAL_MOTIF",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      0.7591146230697632,
+      0.8151041865348816,
+      0.8658854365348816,
+      0.9401041865348816,
+      0.9778646230697632,
+      0.9895833730697632,
+      0.9947916865348816
+    ],
+    "accuracy_auc": 0.9060640164784023,
+    "genome_only_curve": [
+      0.78515625,
+      0.84375,
+      0.890625,
+      0.9479166865348816,
+      0.9856771230697632,
+      0.9895833730697632,
+      0.9947916865348816
+    ],
+    "genome_only_auc": 0.9196428741727557,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 27272,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.4683185780013446,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  },
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_HOMEOSTATIC_SLOT",
+    "recovery_condition": "INHERITED_ALL",
+    "seed": 8609,
+    "history": "relational",
+    "analysis_need": "DELAYED_CUE",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      0.5598958730697632,
+      0.59765625,
+      0.62109375,
+      0.6940104365348816,
+      0.78515625,
+      0.9036458730697632,
+      0.9713541865348816
+    ],
+    "accuracy_auc": 0.7332589456013271,
+    "genome_only_curve": [
+      0.546875,
+      0.5989583730697632,
+      0.6328125,
+      0.69921875,
+      0.8059896230697632,
+      0.89453125,
+      0.9518229365348816
+    ],
+    "genome_only_auc": 0.7328869189534869,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 27272,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.43622557500202674,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  },
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_HOMEOSTATIC_SLOT",
+    "recovery_condition": "INHERITED_ALL",
+    "seed": 8609,
+    "history": "relational",
+    "analysis_need": "DISTANT_MATCH",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "accuracy_auc": 1.0,
+    "genome_only_curve": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "genome_only_auc": 1.0,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 27272,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.3195561469910899,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  },
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_HOMEOSTATIC_SLOT",
+    "recovery_condition": "INHERITED_ALL",
+    "seed": 8609,
+    "history": "relational",
+    "analysis_need": "GLOBAL_COMBINATION",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      0.9518229365348816,
+      0.9479166865348816,
+      0.9231771230697632,
+      0.9153646230697632,
+      0.9479166865348816,
+      0.9505208730697632,
+      0.9505208730697632
+    ],
+    "accuracy_auc": 0.9410342574119568,
+    "genome_only_curve": [
+      0.9440104365348816,
+      0.9388021230697632,
+      0.9244791865348816,
+      0.9309896230697632,
+      0.9466146230697632,
+      0.9427083730697632,
+      0.9401041865348816
+    ],
+    "genome_only_auc": 0.9382440788405282,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 27272,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.3854952200053958,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  }
+]

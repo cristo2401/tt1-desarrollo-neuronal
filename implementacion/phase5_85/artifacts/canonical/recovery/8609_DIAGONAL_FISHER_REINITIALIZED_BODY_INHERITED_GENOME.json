@@ -1,0 +1,178 @@
+[
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_DIAGONAL_FISHER",
+    "recovery_condition": "REINITIALIZED_BODY_INHERITED_GENOME",
+    "seed": 8609,
+    "history": "relational",
+    "analysis_need": "LOCAL_MOTIF",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      0.8177083730697632,
+      0.8684896230697632,
+      0.9205729365348816,
+      0.9765625,
+      0.9908854365348816,
+      0.9869791865348816,
+      0.99609375
+    ],
+    "accuracy_auc": 0.9367559722491673,
+    "genome_only_curve": [
+      0.7994791865348816,
+      0.8528646230697632,
+      0.9075521230697632,
+      0.9674479365348816,
+      0.9856771230697632,
+      0.984375,
+      0.9921875
+    ],
+    "genome_only_auc": 0.9270833560398647,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 27272,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.4548946069990052,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  },
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_DIAGONAL_FISHER",
+    "recovery_condition": "REINITIALIZED_BODY_INHERITED_GENOME",
+    "seed": 8609,
+    "history": "relational",
+    "analysis_need": "DELAYED_CUE",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      0.5572916865348816,
+      0.6145833730697632,
+      0.68359375,
+      0.7708333730697632,
+      0.859375,
+      0.953125,
+      0.9752604365348816
+    ],
+    "accuracy_auc": 0.7734375170298985,
+    "genome_only_curve": [
+      0.5611979365348816,
+      0.5989583730697632,
+      0.6497396230697632,
+      0.7109375,
+      0.8411458730697632,
+      0.90234375,
+      0.9518229365348816
+    ],
+    "genome_only_auc": 0.7451637131827218,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 27272,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.42121097299968824,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  },
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_DIAGONAL_FISHER",
+    "recovery_condition": "REINITIALIZED_BODY_INHERITED_GENOME",
+    "seed": 8609,
+    "history": "relational",
+    "analysis_need": "DISTANT_MATCH",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "accuracy_auc": 1.0,
+    "genome_only_curve": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "genome_only_auc": 1.0,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 27272,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.34319917199900374,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  },
+  {
+    "schema": "phase5.8-recovery-v1",
+    "source_condition": "P585_DIAGONAL_FISHER",
+    "recovery_condition": "REINITIALIZED_BODY_INHERITED_GENOME",
+    "seed": 8609,
+    "history": "relational",
+    "analysis_need": "GLOBAL_COMBINATION",
+    "curve_steps": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "accuracy_curve": [
+      0.859375,
+      0.9231771230697632,
+      0.9127604365348816,
+      0.9518229365348816,
+      0.8776041865348816,
+      0.9309896230697632,
+      0.9466146230697632
+    ],
+    "accuracy_auc": 0.9146205612591335,
+    "genome_only_curve": [
+      0.9427083730697632,
+      0.9440104365348816,
+      0.8932291865348816,
+      0.9088541865348816,
+      0.9127604365348816,
+      0.9348958730697632,
+      0.9557291865348816
+    ],
+    "genome_only_auc": 0.9274553826877049,
+    "selected_kind": "CONV1D",
+    "requested_kind": "CONV1D",
+    "body_parameters": 27272,
+    "genome_parameters": 21316,
+    "wall_seconds": 0.39634912001201883,
+    "controller_updates": 0,
+    "official_test_loaded": false
+  }
+]

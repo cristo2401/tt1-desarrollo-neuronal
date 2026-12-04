@@ -1,0 +1,56 @@
+{
+  "class_names": [
+    "walking",
+    "walking_upstairs",
+    "walking_downstairs",
+    "sitting",
+    "standing",
+    "laying"
+  ],
+  "classes": 6,
+  "domain": "time_series",
+  "imbalance_ratio": 1.3997271487039564,
+  "input_features": 1152,
+  "manifest_hash": "5f6a03ef7b6e0113b162c8184f586f22bf6882db313cdefbed801a41af4aeaf0",
+  "prepared_file": "unsealed.pt",
+  "prepared_sha256": "59801039c4fb7d4464a5644a31b19c0186a43a33c15dfffd597f76fe832b8f06",
+  "preprocessor_file": "standardization.npz",
+  "preprocessor_sha256": "e645d6a1155b52726c4ba3fc0deac054d17ffd1bf7575e900e970c259e62e103",
+  "primary_metric": "balanced_accuracy",
+  "scenario": "har",
+  "schema_version": "3.5.1",
+  "sealed_test_descriptor": {
+    "channels": 9,
+    "dataset_root": "data_multidomain/uci_har/extracted/UCI HAR Dataset",
+    "loader": "har",
+    "timesteps": 128
+  },
+  "seed": 20260820,
+  "source": "UCI HAR raw inertial signals, subject-disjoint splits",
+  "source_train_sha256": {
+    "train/Inertial Signals/body_acc_x_train.txt": "89f7bf5e360384804439d00f463dd2f717c452c683cac6c0a09b1a191d8ce4a2",
+    "train/Inertial Signals/body_acc_y_train.txt": "4775a586a5a1acc6706edee08c685835daea7bc1d9274e7e7e8d660fea173944",
+    "train/Inertial Signals/body_acc_z_train.txt": "9155718981ff1331dcd2d30aee545905ffba71af9ece5a08d6dfdeeb7d2ec4fb",
+    "train/Inertial Signals/body_gyro_x_train.txt": "423f6806f09059de3c1f443cf1d04a3c3907dc7ee17b5d296ed775b07aa6cde6",
+    "train/Inertial Signals/body_gyro_y_train.txt": "42419d8aaefd1a319561998defb167bfa57f7e51d656b6012d5a59c0b10f5260",
+    "train/Inertial Signals/body_gyro_z_train.txt": "05bc629faee918b0f5b99cd2e68f860c785889627ec8efeb85c29282f3963988",
+    "train/Inertial Signals/total_acc_x_train.txt": "41a7fe1da7b529cc6c2c3d7df97c98752bea74d7a142673dd59c7820fad3b5e6",
+    "train/Inertial Signals/total_acc_y_train.txt": "03bd3a80c0c04bf354597ad62920158b4b6605e157d856a1aab9abb357d40c5d",
+    "train/Inertial Signals/total_acc_z_train.txt": "5be3b593f88d49bb8f740c1c41379fc928ea8608d706594ebbba81cd800a5a33",
+    "train/subject_train.txt": "66e1e2fbe9b396fa5155f531dc3348c803f503be663e2318772d49947db9153a",
+    "train/y_train.txt": "415b3357e2e2d5e70a45c781947c6bdd80e0410a579d862eedcd6bbce3c694ef"
+  },
+  "split_counts": {
+    "development": 1036,
+    "train": 5352,
+    "validation": 964
+  },
+  "train_class_counts": [
+    865,
+    795,
+    733,
+    940,
+    993,
+    1026
+  ]
+}

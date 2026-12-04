@@ -1,0 +1,405 @@
+{
+  "schema": "phase5.86-recovery-v1",
+  "seed": 8702,
+  "conditions": {
+    "FRESH_BODY_INHERITED_GENOME": [
+      {
+        "family": "text20",
+        "domain": "text",
+        "curve": [
+          {
+            "step": 0.0,
+            "score": 0.05000000074505806
+          },
+          {
+            "step": 12.0,
+            "score": 0.05170952528715134
+          },
+          {
+            "step": 24.0,
+            "score": 0.239988774061203
+          },
+          {
+            "step": 36.0,
+            "score": 0.2940441071987152
+          },
+          {
+            "step": 48.0,
+            "score": 0.3675234913825989
+          }
+        ],
+        "auc": 0.1986260381527245,
+        "initial": 0.05000000074505806,
+        "final": 0.3675234913825989,
+        "homeostasis": []
+      },
+      {
+        "family": "har",
+        "domain": "time_series",
+        "curve": [
+          {
+            "step": 0.0,
+            "score": 0.25936323404312134
+          },
+          {
+            "step": 12.0,
+            "score": 0.7078952789306641
+          },
+          {
+            "step": 24.0,
+            "score": 0.8687290549278259
+          },
+          {
+            "step": 36.0,
+            "score": 0.9439859390258789
+          },
+          {
+            "step": 48.0,
+            "score": 0.9422287344932556
+          }
+        ],
+        "auc": 0.7803515642881393,
+        "initial": 0.25936323404312134,
+        "final": 0.9422287344932556,
+        "homeostasis": []
+      },
+      {
+        "family": "k49lt",
+        "domain": "imbalanced_vision",
+        "curve": [
+          {
+            "step": 0.0,
+            "score": 0.016122449189424515
+          },
+          {
+            "step": 16.0,
+            "score": 0.14367346465587616
+          },
+          {
+            "step": 32.0,
+            "score": 0.22285716235637665
+          },
+          {
+            "step": 48.0,
+            "score": 0.28387758135795593
+          },
+          {
+            "step": 64.0,
+            "score": 0.3116326630115509
+          }
+        ],
+        "auc": 0.2035714411176741,
+        "initial": 0.016122449189424515,
+        "final": 0.3116326630115509,
+        "homeostasis": []
+      },
+      {
+        "family": "cifar100",
+        "domain": "hard_vision",
+        "curve": [
+          {
+            "step": 0.0,
+            "score": 0.010799999348819256
+          },
+          {
+            "step": 20.0,
+            "score": 0.03819999843835831
+          },
+          {
+            "step": 40.0,
+            "score": 0.061799999326467514
+          },
+          {
+            "step": 60.0,
+            "score": 0.07620000094175339
+          },
+          {
+            "step": 80.0,
+            "score": 0.08699999749660492
+          }
+        ],
+        "auc": 0.056274999282322824,
+        "initial": 0.010799999348819256,
+        "final": 0.08699999749660492,
+        "homeostasis": []
+      },
+      {
+        "family": "cartpole",
+        "domain": "reinforcement_learning",
+        "curve": [
+          {
+            "step": 0.0,
+            "score": 0.07633333333333332,
+            "mean_return": 38.166666666666664
+          },
+          {
+            "step": 75.0,
+            "score": 0.037333333333333336,
+            "mean_return": 18.666666666666668
+          },
+          {
+            "step": 150.0,
+            "score": 0.08066666666666668,
+            "mean_return": 40.333333333333336
+          },
+          {
+            "step": 225.0,
+            "score": 0.038,
+            "mean_return": 19.0
+          },
+          {
+            "step": 300.0,
+            "score": 0.3566666666666667,
+            "mean_return": 178.33333333333334
+          }
+        ],
+        "auc": 0.09312500000000001,
+        "initial": 0.07633333333333332,
+        "final": 0.3566666666666667,
+        "final_mean_return": 178.33333333333334,
+        "homeostasis": []
+      },
+      {
+        "family": "acrobot",
+        "domain": "reinforcement_learning",
+        "curve": [
+          {
+            "step": 0.0,
+            "score": 0.0,
+            "mean_return": -500.0
+          },
+          {
+            "step": 175.0,
+            "score": 0.0,
+            "mean_return": -500.0
+          },
+          {
+            "step": 350.0,
+            "score": 0.028333333333333287,
+            "mean_return": -488.6666666666667
+          },
+          {
+            "step": 525.0,
+            "score": 0.0,
+            "mean_return": -500.0
+          },
+          {
+            "step": 700.0,
+            "score": 0.6158333333333333,
+            "mean_return": -253.66666666666666
+          }
+        ],
+        "auc": 0.08406249999999998,
+        "initial": 0.0,
+        "final": 0.6158333333333333,
+        "final_mean_return": -253.66666666666666,
+        "homeostasis": []
+      }
+    ],
+    "FRESH_BODY_RESET_GENOME": [
+      {
+        "family": "text20",
+        "domain": "text",
+        "curve": [
+          {
+            "step": 0.0,
+            "score": 0.05000000074505806
+          },
+          {
+            "step": 12.0,
+            "score": 0.12254185974597931
+          },
+          {
+            "step": 24.0,
+            "score": 0.22035789489746094
+          },
+          {
+            "step": 36.0,
+            "score": 0.3494531512260437
+          },
+          {
+            "step": 48.0,
+            "score": 0.4032536447048187
+          }
+        ],
+        "auc": 0.22974493214860559,
+        "initial": 0.05000000074505806,
+        "final": 0.4032536447048187,
+        "homeostasis": []
+      },
+      {
+        "family": "har",
+        "domain": "time_series",
+        "curve": [
+          {
+            "step": 0.0,
+            "score": 0.2619374394416809
+          },
+          {
+            "step": 12.0,
+            "score": 0.7616007924079895
+          },
+          {
+            "step": 24.0,
+            "score": 0.8642808794975281
+          },
+          {
+            "step": 36.0,
+            "score": 0.9294581413269043
+          },
+          {
+            "step": 48.0,
+            "score": 0.9524165987968445
+          }
+        ],
+        "auc": 0.7906292080879211,
+        "initial": 0.2619374394416809,
+        "final": 0.9524165987968445,
+        "homeostasis": []
+      },
+      {
+        "family": "k49lt",
+        "domain": "imbalanced_vision",
+        "curve": [
+          {
+            "step": 0.0,
+            "score": 0.018979590386152267
+          },
+          {
+            "step": 16.0,
+            "score": 0.1842857301235199
+          },
+          {
+            "step": 32.0,
+            "score": 0.2583673298358917
+          },
+          {
+            "step": 48.0,
+            "score": 0.3183673620223999
+          },
+          {
+            "step": 64.0,
+            "score": 0.34795916080474854
+          }
+        ],
+        "auc": 0.23612244939431548,
+        "initial": 0.018979590386152267,
+        "final": 0.34795916080474854,
+        "homeostasis": []
+      },
+      {
+        "family": "cifar100",
+        "domain": "hard_vision",
+        "curve": [
+          {
+            "step": 0.0,
+            "score": 0.010599999688565731
+          },
+          {
+            "step": 20.0,
+            "score": 0.056199997663497925
+          },
+          {
+            "step": 40.0,
+            "score": 0.06579999625682831
+          },
+          {
+            "step": 60.0,
+            "score": 0.08940000832080841
+          },
+          {
+            "step": 80.0,
+            "score": 0.09320000559091568
+          }
+        ],
+        "auc": 0.06582500122021884,
+        "initial": 0.010599999688565731,
+        "final": 0.09320000559091568,
+        "homeostasis": []
+      },
+      {
+        "family": "cartpole",
+        "domain": "reinforcement_learning",
+        "curve": [
+          {
+            "step": 0.0,
+            "score": 0.019,
+            "mean_return": 9.5
+          },
+          {
+            "step": 75.0,
+            "score": 0.07,
+            "mean_return": 35.0
+          },
+          {
+            "step": 150.0,
+            "score": 0.02033333333333333,
+            "mean_return": 10.166666666666666
+          },
+          {
+            "step": 225.0,
+            "score": 0.01966666666666667,
+            "mean_return": 9.833333333333334
+          },
+          {
+            "step": 300.0,
+            "score": 0.030333333333333334,
+            "mean_return": 15.166666666666666
+          }
+        ],
+        "auc": 0.03366666666666667,
+        "initial": 0.019,
+        "final": 0.030333333333333334,
+        "final_mean_return": 15.166666666666666,
+        "homeostasis": []
+      },
+      {
+        "family": "acrobot",
+        "domain": "reinforcement_learning",
+        "curve": [
+          {
+            "step": 0.0,
+            "score": 0.0,
+            "mean_return": -500.0
+          },
+          {
+            "step": 175.0,
+            "score": 0.0,
+            "mean_return": -500.0
+          },
+          {
+            "step": 350.0,
+            "score": 0.00875,
+            "mean_return": -496.5
+          },
+          {
+            "step": 525.0,
+            "score": 0.4904166666666667,
+            "mean_return": -303.8333333333333
+          },
+          {
+            "step": 700.0,
+            "score": 0.0,
+            "mean_return": -500.0
+          }
+        ],
+        "auc": 0.12479166666666668,
+        "initial": 0.0,
+        "final": 0.0,
+        "final_mean_return": -500.0,
+        "homeostasis": []
+      }
+    ]
+  },
+  "paired_auc_effects": {
+    "text20": -0.03111889399588108,
+    "har": -0.0102776437997818,
+    "k49lt": -0.03255100827664137,
+    "cifar100": -0.009550001937896013,
+    "cartpole": 0.05945833333333334,
+    "acrobot": -0.04072916666666669
+  },
+  "mean_paired_auc_effect": -0.010794730223922269,
+  "official_test_loaded": false,
+  "controller_updates": 0
+}

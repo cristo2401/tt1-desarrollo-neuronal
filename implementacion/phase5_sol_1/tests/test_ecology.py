@@ -446,9 +446,22 @@ def test_williams_schedule_balances_position_and_ordered_carryover() -> None:
     assert len({schedule.sha256() for schedule in schedules}) == 6
 
 
-def test_real_reference_manifests_and_rl_specs_smoke_without_mapping_archives() -> None:
+def test_real_reference_manifests_and_rl_specs_smoke_without_mapping_archives(tmp_path: Path) -> None:
     workspace = Path(__file__).resolve().parents[2]
-    data_root = workspace / "phase3_5" / "data_multidomain"
+    # Bind the regenerated tensors to their pinned metadata. sklearn versions
+    # can serialize the text vectorizer and corpus cache differently.
+    frozen = Path(__file__).parent / "fixtures" / "ecology_manifests"
+    data_root = tmp_path
+    for spec in reference_supervised_specs():
+        family = spec.family.value
+        directory = data_root / family
+        directory.mkdir()
+        for metadata in (frozen / family).iterdir():
+            (directory / metadata.name).write_bytes(metadata.read_bytes())
+        raw = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+        archive = workspace / "phase3_5" / "data_multidomain" / family / raw["prepared_file"]
+        assert sha256_file(archive) == spec.prepared_sha256
+        (directory / archive.name).symlink_to(archive)
     config_root = workspace / "phase3_5" / "configs" / "multidomain"
     supervised = tuple(
         audit_supervised_manifest(data_root, spec, verify_prepared=False)

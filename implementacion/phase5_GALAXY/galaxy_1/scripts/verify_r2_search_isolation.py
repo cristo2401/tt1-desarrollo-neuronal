@@ -22,6 +22,8 @@ def main() -> None:
     project = Path(__file__).resolve().parents[1]
     source = project / "src" / "neurodev_galaxy1" / "r2"
     sealed = project.parent / "galaxy_1_sealed"
+    if not sealed.is_dir():
+        raise FileNotFoundError(sealed)
     with tempfile.TemporaryDirectory(prefix="galaxy1-r2-isolation-") as temporary_name:
         temporary = Path(temporary_name)
         package_root = temporary / "core"
@@ -29,9 +31,9 @@ def main() -> None:
         shutil.copytree(source, target, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
         probe = temporary / "probe.py"
         probe.write_text(
-            """import importlib.util, json, pathlib
+            """import importlib.util, json, pathlib, sys
 import neurodev_galaxy1_core
-sealed = pathlib.Path('/sealed-suite-must-not-exist')
+sealed = pathlib.Path(sys.argv[1])
 print(json.dumps({
     'core_imported': neurodev_galaxy1_core.__version__ == '0.2.0',
     'legacy_templates_visible': importlib.util.find_spec('neurodev_galaxy1') is not None,
@@ -59,7 +61,7 @@ print(json.dumps({
             (
                 "--ro-bind",
                 str(environment_root),
-                str(environment_root),
+                "/runtime",
                 "--ro-bind",
                 str(package_root),
                 "/core",
@@ -75,8 +77,9 @@ print(json.dumps({
                 "--setenv",
                 "PYTHONPATH",
                 "/core",
-                str(python),
+                str(Path("/runtime") / python.relative_to(environment_root)),
                 "/probe.py",
+                str(sealed),
             )
         )
         completed = subprocess.run(command, check=False, capture_output=True, text=True)
