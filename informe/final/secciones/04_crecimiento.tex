@@ -1,0 +1,24 @@
+\section{Crecer con capacidad inicial limitada}
+La red densa empezó con 3.072 entradas y ocho neuronas ocultas ReLU. Se reservaron 40.000 imágenes para actualizar los pesos, 5.000 para diagnóstico y 5.000 para validación. Cada condición completó 12.000 pasos con lotes de 512, entropía cruzada y AdamW (tasa $3\times10^{-4}$, decaimiento $10^{-4}$). Se emparejaron las cinco condiciones en las semillas 4101 a 4105.
+
+Cada 100 pasos el controlador calculó una presión a partir del estancamiento de la pérdida, el subajuste, el rango efectivo de la representación y la brecha entre entrenamiento y desarrollo. Se exigió una presión de al menos 0,58 en dos ventanas consecutivas y 500 pasos entre cambios. Cuatro de las cinco redes llegaron a 512 unidades y una a 256. La semilla 4101 dobló su ancho por primera vez en el paso 2.400 y llegó a 512 en el 9.500, con 1.624.676 parámetros.
+
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{figuras/crecimiento.pdf}
+\caption{CIFAR-100. A la izquierda, acierto medio en validación durante el entrenamiento. A la derecha, diferencia de acierto final sobre el examen oficial. Cada punto es una comparación dentro de la misma semilla.}\label{fig:crecer}
+\end{figure}
+\begin{table}[H]\centering\small
+\caption{Acierto balanceado final y diferencia de la adaptativa frente a cada control.}\label{tab:crecer}
+\begin{tabularx}{\linewidth}{@{}Yr r@{}}\toprule
+Condición & Acierto (\%) & Diferencia en pp [IC 95\,\%]\\\midrule
+Adaptativa desde ocho unidades & 23,72 & Referencia\\
+Fija con ocho unidades & 12,61 & +11,11 [10,10 a 12,13]\\
+Fija con el ancho final de su pareja & 21,45 & +2,27 [0,47 a 4,07]\\
+Fija con cómputo de entrenamiento equiparado & 19,79 & +3,93 [3,20 a 4,67]\\
+Mismos aumentos con otro calendario & 22,05 & +1,67 [1,00 a 2,33]\\\bottomrule
+\end{tabularx}
+\end{table}
+El control de igual tamaño final aprendió antes y obtuvo mayor área normalizada bajo la curva de validación (0,232 frente a 0,178). También gastó más cómputo, $26{,}94\times10^{12}$ MAC de entrenamiento en promedio frente a $7{,}94\times10^{12}$ de la adaptativa. La fija de igual cómputo consumió $7{,}95\times10^{12}$. Cambiar la fecha de un mismo aumento modificó el resultado final.
+
+En CIFAR-10, con otro protocolo de cinco semillas, la red que crecía quedó \emph{por debajo} de la fija de igual ancho final en 2,44 pp (IC 95\,\% de $-3{,}10$ a $-1{,}78$ para la diferencia adaptativa) y por encima del calendario alternativo en 1,31 pp. El beneficio depende del problema y del horizonte de entrenamiento. \fuente{implementacion/phase3_5/docs/TRAINING_REPORT.md}{Comparación en CIFAR-10}. \fuente{experimentos/crecimiento_cifar100/README.md}{Registros, controles y pesos}.
+
+En otra prueba, con clases mezcladas, experiencia en prendas y 1.280 actualizaciones, la CNN con ramas y el controlador anterior obtuvo 40,47\,\% y la CNN convencional 39,51\,\% en 5.000 imágenes internas de CIFAR-100. Sus tamaños distintos impiden atribuir la diferencia al crecimiento. \fuente{experimentos/poda_por_dano/comparacion_visual_previa.json}{Comparación convolucional}.

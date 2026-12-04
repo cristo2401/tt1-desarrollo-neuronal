@@ -8,9 +8,9 @@ destination.parent.mkdir(parents=True, exist_ok=True)
 with ZipFile(destination, "w", ZIP_DEFLATED) as archive:
     for path in sorted(root.rglob("*")):
         relative = path.relative_to(root)
-        if not path.is_file() or relative.parts[0] in {"build", "tmp", "output", ".git"}:
+        if not path.is_file() or relative.parts[0] in {"build", "tmp", "output", ".git", "final"}:
             continue
-        if relative == Path("entrega_parcial_inf396.pdf"):
+        if relative in {Path("entrega_parcial_inf396.pdf"), Path("informe_final_inf396.pdf")}:
             continue
         if "__pycache__" in relative.parts:
             continue

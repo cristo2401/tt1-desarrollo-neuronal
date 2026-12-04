@@ -1,0 +1,27 @@
+\section{Cómo se modifica el organismo}
+El \textbf{fenotipo} es la red que actúa. Una rama transforma una representación de entrada y contribuye a la salida a través de la ruta activa. Se probaron perceptrones multicapa (MLP), redes convolucionales (CNN) y programas sobre cuadrículas. En una CNN, un filtro comparte sus pesos al recorrer posiciones vecinas. Una rama residual suma una corrección a la representación que ya circula. El \textbf{controlador} decide qué operación está permitida al observar desempeño, novedad o uso y el espacio disponible. El \textbf{genoma} contiene valores que regulan algunas de estas decisiones. El mecanismo que convierte esos valores en umbrales o reglas de inicialización se fija explícitamente en cada experimento.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\small\sffamily, nodo/.style={draw=acento,rounded corners=2pt,fill=claro,minimum height=10mm,align=center,text width=34mm}, flecha/.style={-{Stealth[length=2mm]},thick,draw=suave}]
+\node[nodo] (obs) {Observación\\de la tarea};
+\node[nodo,right=11mm of obs] (fen) {Fenotipo\\y rama activa};
+\node[nodo,right=11mm of fen] (pred) {Predicción\\o acción};
+\node[nodo,below=13mm of obs] (gen) {Reglas de desarrollo\\y presupuesto};
+\node[nodo,below=13mm of fen] (ctl) {Controlador\\de cambios};
+\node[nodo,below=13mm of pred] (sen) {Desempeño,\\uso y novedad};
+\draw[flecha] (obs)--(fen);\draw[flecha] (fen)--(pred);\draw[flecha] (pred)--(sen);
+\draw[flecha] (sen)--(ctl);\draw[flecha] (gen)--(ctl);\draw[flecha] (ctl)--(fen);
+\end{tikzpicture}
+\caption{Ciclo dentro de una vida. Los pesos se ajustan al practicar. El controlador puede mantener el cuerpo o modificarlo cuando el protocolo permite una intervención.}\label{fig:ciclo}
+\end{figure}
+\subsection*{Qué se cambia y cómo se comprueba}
+\textbf{Crecer.} Ensanchar incorpora unidades a una capa. Abrir una rama incorpora otra transformación y una ruta para seleccionarla. En la red densa se construye el cambio sobre una copia, se trasladan los parámetros y el estado del optimizador y se comprueba la salida sobre una sonda antes de aceptar la intervención. Registrar el paso, el tamaño y el cómputo permite repetir el mismo crecimiento con otro calendario.
+
+\textbf{Podar.} El desuso puede abrir una revisión. En la arena, el controlador atenúa un patrón y estima cuánto cambia la política en experiencias guardadas. Una estimación baja permite retirarlo. En visión, la intervención mide directamente el daño de enmascarar unidades y vuelve a construir capas más pequeñas. Así se puede distinguir eliminar coeficientes activos de reducir el tamaño físico del modelo.
+
+\textbf{Reutilizar.} El archivo de ramas conserva una solución con sus pesos y su ruta para reactivarla. El diccionario de bloques conserva una \emph{forma de cálculo} construida con primitivas. Esta forma puede instanciarse en otra red y aprender pesos nuevos. Un archivo sirve para volver a una habilidad concreta. Una biblioteca permite probar el mismo patrón de cálculo en otra tarea.
+
+La implementación en Python y PyTorch distribuye estos mecanismos entre un motor de cambios, controladores, evaluadores de tareas y registros de eventos. El repositorio enlaza los puntos de entrada y el código de cada condición. \fuente{implementacion/README.md}{Mapa de implementación}.
+
+\subsection*{Dónde ocurre el aprendizaje}
+En la red densa, el descenso de gradiente ajusta pesos y una regla explícita autoriza el crecimiento. En el juego de flechas, el selector aprende de pares en los que probar una acción y mantener la estructura producen consecuencias distintas. En un piloto del controlador de desarrollo se exploró también aprendizaje por refuerzo. Primero se adquirió A y luego se practicó B. Al premiar B, el controlador terminó con 61,06\,\% en A y 63,51\,\% en B. Al premiar también la conservación obtuvo 93,22\,\% en A y 50,31\,\% en B, cerca del azar binario. Cambiar el incentivo cambió la estrategia, pero preservar A a costa de apenas aprender B deja abierta la adquisición simultánea. \fuente{experimentos/herencia_y_memoria/piloto_objetivos_adn.json}{Piloto de objetivos del controlador}.

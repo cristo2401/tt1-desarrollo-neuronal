@@ -1,14 +1,40 @@
-# Informe parcial de INF396
+# Informe final de INF396
 
-El PDF corresponde al corte del 24 de octubre de 2026. Las pruebas posteriores de arena y poda se documentan en las carpetas de experimentos. El informe final del curso queda pendiente de redacción y entrega.
+[Leer el informe final en PDF](informe_final_inf396.pdf) · [Documento principal en LaTeX](final/main.tex) · [Bibliografía BibTeX](final/referencias.bib) · [Figuras y generador](final/figuras/)
 
-Para compilar estos mismos fuentes con Tectonic, desde la raíz del repositorio:
+El informe de Cristóbal Matías Cesped González, Ingeniería Civil Informática, estudia el crecimiento, la poda, la reactivación de ramas, el diccionario de bloques, la herencia y el aprendizaje continuo. Las figuras y las tablas se apoyan en resultados emparejados. Al final de cada estudio hay enlaces al registro o protocolo que respalda la comparación.
+
+## Compilar el PDF
+
+Desde la raíz del clon, con GNU Make y Tectonic instalado, ejecuta:
 
 ```bash
-mkdir -p informe/build
-(cd informe && tectonic --outdir build main.tex)
+make -C informe final
 ```
 
-Con GNU Make, Python y Poppler, `make -C informe check` compila el documento y comprueba su extensión y sus referencias. Para generar un ZIP con las fuentes, ejecuta `make -C informe zip`. El archivo queda en `informe/output/latex_inf396.zip`.
+El resultado se escribe en `informe/informe_final_inf396.pdf`. La primera compilación con Tectonic necesita internet para obtener los paquetes de LaTeX que falten. También se admite `latexmk` con XeLaTeX, los paquetes de español y BibTeX. Las figuras vectoriales ya están en Git. Compilar requiere solo LaTeX y GNU Make. [Instalación de Tectonic](https://tectonic-typesetting.github.io/en-US/install.html)
 
-[Leer el informe parcial](entrega_parcial_inf396.pdf) · [Archivo principal](main.tex) · [Bibliografía](bibliografia/referencias.bib)
+Con Mamba puedes instalar el compilador de forma aislada:
+
+```bash
+mamba create -n tt1-informe -c conda-forge tectonic make poppler
+mamba run -n tt1-informe make -C informe verificar-final
+```
+
+La verificación comprueba el PDF, las citas y las referencias. Para editar directamente en Overleaf, sube el contenido de [final/](final/) y elige `main.tex` y XeLaTeX como compilador.
+
+## Regenerar las figuras desde los registros
+
+Con el entorno de análisis definido en el repositorio:
+
+```bash
+mamba env create -f entorno/analisis.yml
+mamba run -n tt1-analisis python informe/final/figuras/generar.py
+make -C informe final
+```
+
+El generador usa las trayectorias de validación y el examen de CIFAR-100, las ablaciones de Fashion-MNIST y del duelo de balizas y los dos paneles de ocho tareas. La figura de arquitectura se dibuja dentro del documento con TikZ. Se pueden [ver los nueve gráficos adicionales](../resultados/galeria/README.md) o [reentrenar las cinco semillas de CIFAR-100](../experimentos/crecimiento_cifar100/README.md).
+
+## Entrega parcial
+
+El documento del 24 de octubre conserva sus fuentes en esta carpeta y sus resultados en el estado de esa fecha. `make -C informe check` verifica la entrega parcial y `make -C informe zip` empaqueta sus fuentes. [PDF parcial](entrega_parcial_inf396.pdf) · [Fuente del parcial](main.tex)

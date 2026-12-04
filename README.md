@@ -2,6 +2,8 @@
 
 ¿Puede una red decidir cuándo le conviene crecer, qué capacidad puede reutilizar y qué puede retirar sin olvidar? Este proyecto de INF396 estudia esas decisiones durante la vida de una red y qué reglas de desarrollo pueden heredar sus descendientes.
 
+**Informe final de INF396.** [Leer el PDF](informe/informe_final_inf396.pdf) · [Compilar el informe y regenerar las figuras](informe/README.md) · [Fuentes LaTeX y bibliografía](informe/final/)
+
 En el experimento de crecimiento, cinco redes densas empezaron con ocho neuronas ocultas. En el examen oficial de CIFAR-100 alcanzaron **23,72 %** de acierto balanceado medio. Una red fija con el mismo tamaño final alcanzó **21,45 %**. La ventaja emparejada fue **2,27 puntos porcentuales** (IC del 95 % de 0,47 a 4,07). Son modelos que parten con una restricción deliberada de capacidad. El resultado se refiere al acierto final de este entrenamiento. [Protocolo y controles](experimentos/crecimiento_cifar100/README.md)
 
 En clasificación visual, el **diccionario de solo bloques** alcanzó **46,70 %** a una vista y el **híbrido convolucional con bloques** alcanzó **69,20 %** con el mismo examen de 100 clases. Con imagen y espejo llegaron a **48,84 %** y **70,78 %**. El control convolucional con identidad obtuvo **70,67 %** con espejo. La ventaja adicional de los bloques en esa CNN quedó incierta. [Resultados, presupuestos y controles](resultados/galeria/README.md)
@@ -72,4 +74,4 @@ El entrenamiento principal descarga y verifica CIFAR-100 automáticamente. Para 
 | ¿Qué aprende una composición de bloques? | [Diccionario de bloques en CIFAR-100](experimentos/diccionario_visual/README.md) |
 | ¿Cómo cambian los hijos? ¿Qué se conserva entre tareas? | [Herencia y aprendizaje continuo](experimentos/herencia_y_memoria/README.md) |
 
-Para consultar las cuatro comparaciones complementarias basta con `python3 experimentos/comparar.py`. El comando usa la biblioteca estándar. [Mapa del código por pregunta de investigación](implementacion/README.md) · [Entornos, datos y verificación](documentacion/reproducibilidad.md) · [Informe parcial en PDF](informe/entrega_parcial_inf396.pdf) · [Fuente en LaTeX](informe/main.tex)
+Para consultar las cuatro comparaciones complementarias basta con `python3 experimentos/comparar.py`. El comando usa la biblioteca estándar. [Mapa del código por pregunta de investigación](implementacion/README.md) · [Entornos, datos y verificación](documentacion/reproducibilidad.md) · [Informe parcial en PDF](informe/entrega_parcial_inf396.pdf) · [Fuente del informe parcial](informe/main.tex)

@@ -1,0 +1,22 @@
+\section{Qué se recupera y qué se hereda}
+\subsection*{Recuperar una rama cuando vuelve la regla}
+En la arena de flechas se aprende a seguir la dirección observada, invertirla o girarla un cuarto de vuelta. Hay dos ramas residentes y una plaza de archivo. Al cambiar la señal, el controlador puede despertar una rama y debe decidir cuál cede su plaza. Un bosque de 24 árboles aprendió a valorar estas acciones con comparaciones emparejadas en ligas de desarrollo. Se congeló el selector antes de los dos paneles de prueba. Los pesos del jugador siguieron aprendiendo durante las partidas.
+
+En cada panel, 128 ligas produjeron 512 regresos por condición. Los jugadores emparejados encontraron los mismos mapas, reglas y rivales. Se evaluó la probabilidad de la acción correcta antes de practicar al volver. La condición con la acción de reactivar deshabilitada conservó sus dos ramas residentes y pudo aprender en ellas. Por eso la comparación mide qué aporta \emph{acceder a una rama archivada}.
+
+\begin{table}[H]\centering\small
+\caption{Acierto inmediato y práctica necesaria para recuperar el nivel anterior. La comparación de tiempos incluye habilidades adquiridas por ambas condiciones.}\label{tab:arena}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
+Medida & Panel principal & Ligas nuevas\\\midrule
+Acierto al regresar, con reactivación & 91,37\,\% & 90,63\,\%\\
+Acierto al regresar, sin reactivación & 45,57\,\% & 45,26\,\%\\
+Partidas hasta recuperar, con reactivación & 8,04 & 8,29\\
+Partidas hasta recuperar, sin reactivación & 39,08 & 39,74\\\bottomrule
+\end{tabularx}
+\end{table}
+Una habilidad se consideró adquirida desde 75\,\% y recuperada al quedar a tres puntos de su anterior nivel. El horizonte fue de 96 partidas. El beneficio inmediato de 45,80 pp en el panel principal se redujo a 1,05 pp al promediar las tres reglas al final (65,40 frente a 64,35\,\%). Despertar una solución protege la tarea que vuelve, pero puede desplazar otra. \fuente{experimentos/reutilizacion_de_ramas/paneles.json}{Resultados completos de recuperación}.
+
+\subsection*{Dos hijos del mismo progenitor con pesos nuevos}
+En el juego de relevos sensoriales, cada progenitor practicó 192 partidas. Un hijo recibió las reglas del progenitor y su hermano recibió dos mutaciones, una en un umbral y otra en la tasa de aprendizaje o en la fidelidad al inicializar una rama. Ambos nacieron con pesos nuevos y jugaron las mismas 384 partidas. El genoma quedó fijo durante la vida. Cada hijo pudo desarrollar hasta cuatro ramas. Esta comparación usó la versión de poda de ramas por desuso, anterior a la poda por patrones de la figura~\ref{fig:poda}.
+
+En la cohorte de ascendencia G3 (16 corridas, 64 hijos por condición), las copias acumularon 180 crecimientos y 109 podas y los mutantes 169 y 96. El acierto final medio en las tres reglas fue 57,07 y 58,30\,\%, respectivamente. La puntuación de aprendizaje durante el juego fue 58,12 y 58,90 sobre 100. La diferencia emparejada calculada antes de redondear fue +0,77 (IC simultáneo 95\,\% de $-0{,}40$ a $+1{,}95$). Hay variación en el desarrollo entre hermanos. La prueba deja abierta una ventaja de mutar y tampoco compara a hijos y padres a igual práctica. \fuente{experimentos/herencia_y_memoria/descendientes.json}{Contrastes por ascendencia}.

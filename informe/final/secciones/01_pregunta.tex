@@ -1,0 +1,20 @@
+\thispagestyle{plain}
+{\sffamily\small\bfseries\color{acento} UNIVERSIDAD TÉCNICA FEDERICO SANTA MARÍA \hfill INF396}\par
+\vspace{5mm}
+{\sffamily\bfseries\fontsize{29}{32}\selectfont\raggedright\color{tinta} Desarrollo estructural de\\redes neuronales adaptativas\par}
+\vspace{2mm}
+{\sffamily\large\color{suave}Cuándo crecer, qué conservar y qué puede heredarse\par}
+\vspace{4mm}
+\textbf{\NombreAutor}\enspace{\color{suave}\textbar}\enspace{\small\ProgramaAcademico}\par
+{\small Informe final de proyecto\quad$\cdot$\quad 4 de diciembre de 2026}\par
+\vspace{1mm}{\color{acento}\rule{\linewidth}{1.3pt}}\par
+\subsection*{Resumen}
+Una red con pocas unidades puede quedarse corta al aprender. Una red que se amplía en cada ocasión consume recursos y puede desplazar habilidades útiles. Estudié cuándo conviene modificar su estructura mediante comparaciones emparejadas de crecimiento, poda, reactivación, composición de bloques y herencia. En CIFAR-100, cinco redes densas que empezaron con ocho neuronas obtuvieron un 23,72\,\% de acierto balanceado, 2,27 puntos porcentuales por encima de sus controles fijos de igual tamaño final. En Fashion-MNIST, la poda guiada por daño retiró un 29,59\,\% de los parámetros con un cambio medio de +0,06 puntos. En un juego de flechas, el acceso a una rama archivada elevó el acierto inmediato al regresar a una regla del 45,57 al 91,37\,\%. En ocho tareas de distintas familias, continuar con los pesos previos aceleró la recuperación, mientras que la ventaja en retención frente a un control fijo siguió siendo incierta. Los resultados identifican operaciones útiles y las condiciones en que compensan su coste.
+
+\section{Problema y antecedentes}
+Una decisión estructural combina dos problemas. Primero hay que distinguir falta de capacidad de falta de práctica. Después hay que escoger una intervención y medir su coste para el conocimiento anterior. Pregunté si un organismo que observa su desempeño puede elegir \emph{cuándo} crecer, si el daño medido revela \emph{qué} retirar y qué parte de la experiencia sirve al enfrentar una tarea por segunda vez. Llamo organismo a una red con pesos, rutas, historial de decisiones y presupuesto de capacidad.
+
+Net2Net mostró cómo ensanchar una red preservando inicialmente su función \cite{chen}. Las redes dinámicamente expansibles seleccionan qué parámetros volver a entrenar al llegar una tarea \cite{yoon}. NEAT mostró que la topología puede evolucionar entre generaciones \cite{stanley}. Aquí se estudian dos escalas distintas. Dentro de una vida cambia el cuerpo que resuelve tareas. Entre vidas se puede copiar o mutar la regla que guía ese desarrollo y observar a descendientes con pesos nuevos. La evidencia se organiza por intervención y por el control que permite atribuirle un efecto.
+
+\subsection*{Qué se puede atribuir al desarrollo}
+Si crecer ayuda únicamente porque añade parámetros, una red fija con el ancho final debería obtener la misma ventaja bajo condiciones comparables. Si importa el momento, cambiar el calendario debería modificar el resultado aun aplicando los mismos aumentos. Para el recuerdo, la prueba decisiva ocurre al regresar a la tarea y antes de un solo paso de práctica. Estas predicciones guían los controles del informe.

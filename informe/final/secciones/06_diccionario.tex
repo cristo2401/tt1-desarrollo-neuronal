@@ -1,0 +1,23 @@
+\section{Qué aporta el diccionario de bloques}
+Una primitiva ejecuta una operación elemental, como sumar, multiplicar, desplazar una señal o leer un estado. Un programa las conecta en un grafo con tipos y formas compatibles. El compilador valida dimensiones, estima parámetros y operaciones y asigna una identidad a la representación canónica. La fábrica propone programas mediante enumeración, muestreo tipado y mutación. En la comparación causal se parte del mismo estado y se enfrenta una intervención con la acción de mantener el cuerpo. Este diseño se relaciona con la búsqueda desde operaciones elementales de AutoML-Zero \cite{real} y con el aprendizaje de bibliotecas reutilizables de DreamCoder \cite{ellis}.
+
+\subsection*{Recordar una señal en una cuadrícula}
+De programas de entrenamiento se extrajeron 48 bloques recurrentes, 24 para cuadrículas y 24 para conjuntos. Cada política evaluó seis candidatos y la opción de conservar el cuerpo por contexto. En 16 contextos nuevos de cuadrícula, recordar el valor de una posición tras demoras de uno o dos pasos dio 75,58\,\% con la biblioteca aprendida, 61,88\,\% con primitivas sin biblioteca y 59,38\,\% con los bloques barajados. Con cuatro pasos de demora los resultados fueron 70,02, 57,09 y 59,28\,\%, respectivamente.
+
+La tarea permite una comprobación directa de la información que requiere. Con demora cuatro, una red recurrente con compuertas (GRU) obtuvo 94,32\,\% y una MLP que veía una ventana de cinco observaciones alineada con la escritura obtuvo 100\,\%. Acertar a partir de una historia visible es una solución válida. El resultado favorable de la biblioteca en cuadrícula es un análisis por familia. El contraste global específico con la biblioteca barajada quedó incierto tras corregir las comparaciones múltiples. \fuente{experimentos/diccionario_visual/examen_ventana_cuadricula.json}{Resultados de la cuadrícula}.
+
+\subsection*{Clasificar las cien categorías de CIFAR}
+\begin{table}[H]\centering\small
+\caption{Acierto en el examen oficial. El espejo promedia los logits de la imagen y su reflejo horizontal. El promedio de semillas y una predicción de un checkpoint individual son cantidades diferentes.}\label{tab:dicc}
+\begin{tabularx}{\linewidth}{@{}Yr r r@{}}\toprule
+Arquitectura y protocolo & Semillas & Una vista (\%) & Con espejo (\%)\\\midrule
+Densa compacta, 18 épocas & 5 & 25,38 & ---\\
+Diccionario original, 18 épocas & 5 & 31,16 & ---\\
+CNN convencional, 18 épocas & 5 & 59,38 & ---\\\addlinespace
+Solo bloques, 600.000 parámetros, 100 épocas & 5 & 46,70 & 48,84\\
+Control lineal por parches, 100 épocas & 3 & 17,79 & 17,84\\
+CNN residual con bloques, 600.000 parámetros & 5 & 69,20 & 70,78\\
+Misma CNN, con identidad en lugar del bloque & 5 & 69,14 & 70,67\\\bottomrule
+\end{tabularx}
+\end{table}
+En el modelo de solo bloques, 518.400 pesos pertenecen a los bloques sobre parches RGB y 81.600 a la clasificación. Se diseñó la disposición de parches y se aprendieron los pesos. A 18 épocas, el diccionario superó a la densa compacta en 5,78 pp (IC 95\,\% de 5,21 a 6,34). La variante con bloques originales barajados también obtuvo 31,16\,\%. La comparación con la densa mezcla el efecto de usar parches y el de los bloques. En la CNN residual la ventaja con espejo sobre su propio control fue de 0,11 pp (IC de $-0{,}77$ a $+0{,}99$). El desempeño del híbrido depende en gran medida de su cuerpo convolucional. \fuente{experimentos/diccionario_visual/README.md}{Arquitecturas, presupuestos y predicciones}.
