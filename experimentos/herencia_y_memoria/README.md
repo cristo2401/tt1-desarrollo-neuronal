@@ -13,3 +13,5 @@ El comando calcula la media de los 16 contrastes de herencia y consulta las medi
 [Ver la figura de este experimento](../../resultados/galeria/herencia.png) · [Ver el regreso a las ocho tareas](../../resultados/galeria/aprendizaje_continuo.png)
 
 En el ensayo de regeneración se contrastó la restauración de una memoria pequeña con la exposición a un mentor. Se registraron los contrastes factoriales por panel, el número de lesiones verificadas y los controles. [Mediciones de regeneración y mentoría](mentoria_y_regeneracion.json)
+
+El piloto anterior de reglas de desarrollo expuso a un mismo organismo a las tareas A y B. Se compararon objetivos de adquisición y de conservación. [Efecto de cambiar el objetivo del controlador](piloto_objetivos_adn.json)

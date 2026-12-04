@@ -18,3 +18,5 @@ El comando recalcula las medias de Fashion-MNIST a partir de las filas de cada r
 [Ver la figura de este experimento](../../resultados/galeria/poda.png)
 
 La intervención en el duelo de balizas mide el cambio en la habilidad más afectada de cada mundo al retirar patrones de dos cabezas de decisión. El archivo incluye las cinco dosis con los mundos congelados y las variantes durante la vida. [Resultados por dosis y régimen](arena_balizas.json)
+
+Antes del estudio de poda, la CNN con ramas y el controlador anterior había logrado 40,47 % en CIFAR-100 frente a 39,51 % de la CNN convencional. Se usaron clases mezcladas, experiencia previa en prendas y 1.280 actualizaciones en destino. Los tamaños diferían. [Comparación visual previa, con controles e intervalos](comparacion_visual_previa.json)

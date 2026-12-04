@@ -1,0 +1,1510 @@
+{
+  "results": {
+    "mnist": {
+      "original_design": {
+        "visual": {
+          "mean": 23.244,
+          "seeds": [
+            33.7,
+            22.64,
+            31.66,
+            9.62,
+            18.6
+          ],
+          "additions": [
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "choices": {
+            "CONV1D": 21,
+            "MLP": 3,
+            "ATTENTION": 1
+          }
+        },
+        "original": {
+          "mean": 23.776,
+          "seeds": [
+            13.9,
+            21.8,
+            18.24,
+            28.62,
+            36.32
+          ],
+          "additions": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "choices": {
+            "CONV1D": 20,
+            "MLP": 5
+          }
+        },
+        "constant": {
+          "mean": 75.596,
+          "seeds": [
+            75.0,
+            83.24,
+            70.82,
+            64.92,
+            84.0
+          ],
+          "additions": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "choices": {
+            "ATTENTION": 25
+          }
+        },
+        "fixed": {
+          "mean": 70.852,
+          "seeds": [
+            71.5,
+            83.24,
+            53.7,
+            66.92,
+            78.9
+          ],
+          "additions": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "choices": {
+            "MLP": 25
+          }
+        },
+        "random_branch": {
+          "mean": 21.651999999999997,
+          "seeds": [
+            19.14,
+            21.74,
+            22.4,
+            22.68,
+            22.3
+          ],
+          "additions": [
+            3,
+            4,
+            2,
+            3,
+            2
+          ],
+          "choices": {
+            "RESIDUAL": 5,
+            "DILATED_CONV": 4,
+            "ATTENTION": 7,
+            "CONV1D": 1,
+            "GATED_RESIDUAL": 1,
+            "GRU": 3,
+            "MLP": 4
+          }
+        },
+        "cnn": {
+          "mean": 93.492,
+          "seeds": [
+            93.24,
+            93.3,
+            94.78,
+            92.42,
+            93.72
+          ],
+          "additions": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "choices": {
+            "cnn": 25
+          }
+        }
+      },
+      "inherited": {
+        "visual": {
+          "mean": 16.452,
+          "seeds": [
+            10.18,
+            16.0,
+            16.78,
+            19.5,
+            19.8
+          ],
+          "additions": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "choices": {
+            "MLP": 23,
+            "ATTENTION": 2
+          }
+        },
+        "original": {
+          "mean": 38.767999999999994,
+          "seeds": [
+            21.78,
+            52.3,
+            38.34,
+            44.72,
+            36.7
+          ],
+          "additions": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "choices": {
+            "CONV1D": 14,
+            "MLP": 11
+          }
+        },
+        "cnn": {
+          "mean": 94.51199999999999,
+          "seeds": [
+            94.24,
+            94.46,
+            95.32,
+            94.08,
+            94.46
+          ],
+          "additions": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "choices": {
+            "cnn": 25
+          }
+        }
+      },
+      "residual": {
+        "visual": {
+          "mean": 76.50399999999999,
+          "seeds": [
+            69.52,
+            90.2,
+            76.48,
+            72.54,
+            73.78
+          ],
+          "additions": [
+            3,
+            2,
+            2,
+            2,
+            2
+          ],
+          "choices": {
+            "GATED_RESIDUAL": 5,
+            "DILATED_CONV": 13,
+            "MLP": 6,
+            "GRU": 1
+          }
+        },
+        "original": {
+          "mean": 79.84,
+          "seeds": [
+            94.04,
+            84.08,
+            95.38,
+            58.1,
+            67.6
+          ],
+          "additions": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "choices": {
+            "CONV1D": 20,
+            "MLP": 5
+          }
+        },
+        "constant": {
+          "mean": 94.048,
+          "seeds": [
+            94.28,
+            93.58,
+            95.24,
+            93.28,
+            93.86
+          ],
+          "additions": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "choices": {
+            "GATED_RESIDUAL": 25
+          }
+        },
+        "warm_visual": {
+          "mean": 78.992,
+          "seeds": [
+            76.34,
+            70.12,
+            96.48,
+            79.18,
+            72.84
+          ],
+          "additions": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "choices": {
+            "MLP": 6,
+            "ATTENTION": 19
+          }
+        },
+        "warm_original": {
+          "mean": 76.00000000000001,
+          "seeds": [
+            64.9,
+            85.12,
+            95.66,
+            61.78,
+            72.54
+          ],
+          "additions": [
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "choices": {
+            "CONV1D": 8,
+            "MLP": 17
+          }
+        }
+      },
+      "mixed": {
+        "visual": {
+          "mean": 98.95599999999999,
+          "seeds": [
+            98.98,
+            98.96,
+            99.18,
+            98.76,
+            98.9
+          ],
+          "additions": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "choices": {
+            "MLP": 9,
+            "ATTENTION": 16
+          }
+        },
+        "constant": {
+          "mean": 98.99599999999998,
+          "seeds": [
+            98.8,
+            99.02,
+            99.1,
+            98.9,
+            99.16
+          ],
+          "additions": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "choices": {
+            "GATED_RESIDUAL": 25
+          }
+        },
+        "cnn": {
+          "mean": 98.99600000000001,
+          "seeds": [
+            98.78,
+            98.88,
+            99.14,
+            98.98,
+            99.2
+          ],
+          "additions": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "choices": {
+            "cnn": 25
+          }
+        },
+        "original": {
+          "mean": 98.992,
+          "seeds": [
+            98.88,
+            98.92,
+            99.16,
+            98.94,
+            99.06
+          ],
+          "additions": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "choices": {
+            "MLP": 25
+          }
+        }
+      }
+    },
+    "cifar10": {
+      "original_design": {
+        "visual": {
+          "mean": 21.208,
+          "seeds": [
+            19.0,
+            21.4,
+            27.56,
+            18.38,
+            19.7
+          ],
+          "additions": [
+            2,
+            2,
+            3,
+            2,
+            1
+          ],
+          "choices": {
+            "DILATED_CONV": 2,
+            "CONV1D": 10,
+            "MLP": 9,
+            "ATTENTION": 4
+          }
+        },
+        "original": {
+          "mean": 20.512,
+          "seeds": [
+            18.22,
+            23.76,
+            21.46,
+            16.7,
+            22.42
+          ],
+          "additions": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "choices": {
+            "CONV1D": 17,
+            "MLP": 8
+          }
+        },
+        "constant": {
+          "mean": 27.092000000000002,
+          "seeds": [
+            24.06,
+            31.4,
+            30.32,
+            20.48,
+            29.2
+          ],
+          "additions": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "choices": {
+            "ATTENTION": 25
+          }
+        },
+        "fixed": {
+          "mean": 25.644,
+          "seeds": [
+            21.42,
+            30.2,
+            27.44,
+            21.22,
+            27.94
+          ],
+          "additions": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "choices": {
+            "MLP": 25
+          }
+        },
+        "random_branch": {
+          "mean": 24.9,
+          "seeds": [
+            20.54,
+            25.4,
+            26.7,
+            26.82,
+            25.04
+          ],
+          "additions": [
+            4,
+            3,
+            3,
+            1,
+            2
+          ],
+          "choices": {
+            "CONV1D": 6,
+            "ATTENTION": 4,
+            "DILATED_CONV": 2,
+            "RESIDUAL": 4,
+            "GATED_RESIDUAL": 1,
+            "MLP": 5,
+            "GRU": 3
+          }
+        },
+        "cnn": {
+          "mean": 36.3,
+          "seeds": [
+            31.68,
+            41.86,
+            40.44,
+            31.96,
+            35.56
+          ],
+          "additions": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "choices": {
+            "cnn": 25
+          }
+        }
+      },
+      "inherited": {
+        "visual": {
+          "mean": 22.288,
+          "seeds": [
+            19.58,
+            25.6,
+            30.1,
+            15.86,
+            20.3
+          ],
+          "additions": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "choices": {
+            "MLP": 24,
+            "ATTENTION": 1
+          }
+        },
+        "original": {
+          "mean": 24.244,
+          "seeds": [
+            22.92,
+            29.16,
+            20.42,
+            26.3,
+            22.42
+          ],
+          "additions": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "choices": {
+            "CONV1D": 12,
+            "MLP": 13
+          }
+        },
+        "cnn": {
+          "mean": 39.252,
+          "seeds": [
+            36.0,
+            43.68,
+            43.06,
+            37.92,
+            35.6
+          ],
+          "additions": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "choices": {
+            "cnn": 25
+          }
+        }
+      },
+      "residual": {
+        "visual": {
+          "mean": 28.859999999999996,
+          "seeds": [
+            36.5,
+            33.64,
+            27.74,
+            18.8,
+            27.62
+          ],
+          "additions": [
+            1,
+            1,
+            3,
+            2,
+            1
+          ],
+          "choices": {
+            "GRU": 5,
+            "MLP": 13,
+            "GATED_RESIDUAL": 3,
+            "ATTENTION": 1,
+            "DILATED_CONV": 3
+          }
+        },
+        "original": {
+          "mean": 25.076,
+          "seeds": [
+            21.18,
+            28.96,
+            29.5,
+            19.02,
+            26.72
+          ],
+          "additions": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "choices": {
+            "CONV1D": 17,
+            "MLP": 8
+          }
+        },
+        "constant": {
+          "mean": 36.508,
+          "seeds": [
+            31.98,
+            41.7,
+            40.58,
+            32.64,
+            35.64
+          ],
+          "additions": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "choices": {
+            "GATED_RESIDUAL": 25
+          }
+        },
+        "warm_visual": {
+          "mean": 24.32,
+          "seeds": [
+            20.94,
+            36.16,
+            23.74,
+            19.42,
+            21.34
+          ],
+          "additions": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "choices": {
+            "MLP": 12,
+            "ATTENTION": 11,
+            "GRU": 2
+          }
+        },
+        "warm_original": {
+          "mean": 29.863999999999997,
+          "seeds": [
+            28.74,
+            35.82,
+            26.26,
+            32.4,
+            26.1
+          ],
+          "additions": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "choices": {
+            "CONV1D": 11,
+            "MLP": 14
+          }
+        }
+      },
+      "mixed": {
+        "visual": {
+          "mean": 71.01599999999999,
+          "seeds": [
+            69.98,
+            71.28,
+            71.6,
+            71.3,
+            70.92
+          ],
+          "additions": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "choices": {
+            "MLP": 11,
+            "ATTENTION": 12,
+            "GRU": 2
+          }
+        },
+        "constant": {
+          "mean": 71.504,
+          "seeds": [
+            70.56,
+            72.28,
+            71.58,
+            71.66,
+            71.44
+          ],
+          "additions": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "choices": {
+            "GATED_RESIDUAL": 25
+          }
+        },
+        "cnn": {
+          "mean": 70.83200000000001,
+          "seeds": [
+            70.66,
+            70.88,
+            70.66,
+            71.04,
+            70.92
+          ],
+          "additions": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "choices": {
+            "cnn": 25
+          }
+        },
+        "original": {
+          "mean": 70.99199999999999,
+          "seeds": [
+            70.3,
+            71.74,
+            71.74,
+            70.1,
+            71.08
+          ],
+          "additions": [
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "choices": {
+            "CONV1D": 6,
+            "MLP": 19
+          }
+        }
+      }
+    },
+    "cifar100": {
+      "original_design": {
+        "visual": {
+          "mean": 5.023999999999999,
+          "seeds": [
+            4.9,
+            5.6,
+            4.38,
+            5.32,
+            4.92
+          ],
+          "additions": [
+            1,
+            3,
+            1,
+            1,
+            2
+          ],
+          "choices": {
+            "CONV1D": 16,
+            "MLP": 6,
+            "ATTENTION": 2,
+            "DILATED_CONV": 1
+          }
+        },
+        "original": {
+          "mean": 4.296,
+          "seeds": [
+            4.66,
+            2.08,
+            5.72,
+            5.22,
+            3.8
+          ],
+          "additions": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "choices": {
+            "CONV1D": 19,
+            "MLP": 6
+          }
+        },
+        "constant": {
+          "mean": 5.076,
+          "seeds": [
+            5.62,
+            5.38,
+            4.82,
+            5.02,
+            4.54
+          ],
+          "additions": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "choices": {
+            "ATTENTION": 25
+          }
+        },
+        "fixed": {
+          "mean": 4.62,
+          "seeds": [
+            4.68,
+            4.66,
+            5.14,
+            4.82,
+            3.8
+          ],
+          "additions": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "choices": {
+            "MLP": 25
+          }
+        },
+        "random_branch": {
+          "mean": 5.024,
+          "seeds": [
+            3.94,
+            6.24,
+            4.26,
+            4.86,
+            5.82
+          ],
+          "additions": [
+            3,
+            3,
+            4,
+            3,
+            3
+          ],
+          "choices": {
+            "DILATED_CONV": 4,
+            "CONV1D": 6,
+            "GATED_RESIDUAL": 3,
+            "GRU": 2,
+            "MLP": 3,
+            "RESIDUAL": 5,
+            "ATTENTION": 2
+          }
+        },
+        "cnn": {
+          "mean": 16.028,
+          "seeds": [
+            16.54,
+            15.52,
+            16.88,
+            16.14,
+            15.06
+          ],
+          "additions": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "choices": {
+            "cnn": 25
+          }
+        }
+      },
+      "inherited": {
+        "visual": {
+          "mean": 4.556,
+          "seeds": [
+            6.48,
+            1.72,
+            3.72,
+            4.82,
+            6.04
+          ],
+          "additions": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "choices": {
+            "MLP": 23,
+            "ATTENTION": 2
+          }
+        },
+        "original": {
+          "mean": 5.196,
+          "seeds": [
+            4.78,
+            6.54,
+            4.86,
+            5.12,
+            4.68
+          ],
+          "additions": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "choices": {
+            "CONV1D": 12,
+            "MLP": 13
+          }
+        },
+        "cnn": {
+          "mean": 16.712,
+          "seeds": [
+            15.48,
+            16.22,
+            17.24,
+            16.62,
+            18.0
+          ],
+          "additions": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "choices": {
+            "cnn": 25
+          }
+        }
+      },
+      "residual": {
+        "visual": {
+          "mean": 13.463999999999999,
+          "seeds": [
+            11.44,
+            14.86,
+            14.88,
+            11.14,
+            15.0
+          ],
+          "additions": [
+            2,
+            2,
+            2,
+            1,
+            3
+          ],
+          "choices": {
+            "DILATED_CONV": 5,
+            "MLP": 10,
+            "CONV1D": 3,
+            "GATED_RESIDUAL": 1,
+            "GRU": 3,
+            "ATTENTION": 2,
+            "RESIDUAL": 1
+          }
+        },
+        "original": {
+          "mean": 12.696000000000002,
+          "seeds": [
+            13.38,
+            16.12,
+            12.78,
+            11.06,
+            10.14
+          ],
+          "additions": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "choices": {
+            "CONV1D": 19,
+            "MLP": 6
+          }
+        },
+        "constant": {
+          "mean": 16.88,
+          "seeds": [
+            17.24,
+            16.2,
+            17.74,
+            17.0,
+            16.22
+          ],
+          "additions": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "choices": {
+            "GATED_RESIDUAL": 25
+          }
+        },
+        "warm_visual": {
+          "mean": 13.187999999999999,
+          "seeds": [
+            12.0,
+            14.24,
+            14.68,
+            13.76,
+            11.26
+          ],
+          "additions": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "choices": {
+            "MLP": 11,
+            "ATTENTION": 14
+          }
+        },
+        "warm_original": {
+          "mean": 14.728,
+          "seeds": [
+            12.36,
+            16.32,
+            14.54,
+            16.62,
+            13.8
+          ],
+          "additions": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "choices": {
+            "MLP": 17,
+            "CONV1D": 8
+          }
+        }
+      },
+      "mixed": {
+        "visual": {
+          "mean": 39.84,
+          "seeds": [
+            39.68,
+            40.22,
+            39.2,
+            40.64,
+            39.46
+          ],
+          "additions": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "choices": {
+            "MLP": 11,
+            "ATTENTION": 13,
+            "GRU": 1
+          }
+        },
+        "constant": {
+          "mean": 39.612,
+          "seeds": [
+            40.48,
+            39.58,
+            39.72,
+            39.38,
+            38.9
+          ],
+          "additions": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "choices": {
+            "GATED_RESIDUAL": 25
+          }
+        },
+        "cnn": {
+          "mean": 39.51199999999999,
+          "seeds": [
+            39.12,
+            39.36,
+            39.82,
+            39.66,
+            39.6
+          ],
+          "additions": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "choices": {
+            "cnn": 25
+          }
+        },
+        "original": {
+          "mean": 40.468,
+          "seeds": [
+            40.48,
+            41.24,
+            40.18,
+            40.66,
+            39.78
+          ],
+          "additions": [
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "choices": {
+            "CONV1D": 3,
+            "MLP": 22
+          }
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "mnist": {
+      "original_design.visual minus original_design.original": {
+        "mean": -0.5319999999999994,
+        "low": -22.450317706439034,
+        "high": 21.386317706439034,
+        "wins": 3
+      },
+      "inherited.visual minus inherited.original": {
+        "mean": -22.316000000000003,
+        "low": -33.90949062315245,
+        "high": -10.722509376847555,
+        "wins": 0
+      },
+      "residual.visual minus residual.original": {
+        "mean": -3.335999999999997,
+        "low": -24.725048338348817,
+        "high": 18.05304833834882,
+        "wins": 3
+      },
+      "residual.visual minus residual.constant": {
+        "mean": -17.543999999999997,
+        "low": -27.760675159506615,
+        "high": -7.327324840493379,
+        "wins": 0
+      },
+      "residual.visual minus original_design.cnn": {
+        "mean": -16.987999999999996,
+        "low": -26.940610426773898,
+        "high": -7.0353895732260945,
+        "wins": 0
+      },
+      "residual.warm_visual minus inherited.cnn": {
+        "mean": -15.51999999999999,
+        "low": -27.925360549744696,
+        "high": -3.1146394502552877,
+        "wins": 1
+      },
+      "residual.warm_visual minus residual.warm_original": {
+        "mean": 2.9920000000000018,
+        "low": -12.399571963594031,
+        "high": 18.383571963594033,
+        "wins": 4
+      },
+      "residual.warm_visual minus residual.visual": {
+        "mean": 2.488000000000002,
+        "low": -15.757926931098453,
+        "high": 20.73392693109846,
+        "wins": 3
+      },
+      "mixed.visual minus mixed.cnn": {
+        "mean": -0.039999999999997725,
+        "low": -0.3022234448057911,
+        "high": 0.22222344480579567,
+        "wins": 3
+      },
+      "mixed.visual minus mixed.original": {
+        "mean": -0.03599999999999568,
+        "low": -0.19246937148474727,
+        "high": 0.12046937148475592,
+        "wins": 3
+      },
+      "mixed.visual minus mixed.constant": {
+        "mean": -0.03999999999999489,
+        "low": -0.2564915156001119,
+        "high": 0.1764915156001221,
+        "wins": 2
+      }
+    },
+    "cifar10": {
+      "original_design.visual minus original_design.original": {
+        "mean": 0.6959999999999986,
+        "low": -3.745736018595011,
+        "high": 5.1377360185950085,
+        "wins": 3
+      },
+      "inherited.visual minus inherited.original": {
+        "mean": -1.9560000000000008,
+        "low": -10.99310320178221,
+        "high": 7.0811032017822075,
+        "wins": 1
+      },
+      "residual.visual minus residual.original": {
+        "mean": 3.7840000000000003,
+        "low": -4.750295477434385,
+        "high": 12.318295477434386,
+        "wins": 3
+      },
+      "residual.visual minus residual.constant": {
+        "mean": -7.648000000000001,
+        "low": -16.72290076198803,
+        "high": 1.426900761988029,
+        "wins": 1
+      },
+      "residual.visual minus original_design.cnn": {
+        "mean": -7.44,
+        "low": -16.46989418392138,
+        "high": 1.5898941839213796,
+        "wins": 1
+      },
+      "residual.warm_visual minus inherited.cnn": {
+        "mean": -14.932000000000002,
+        "low": -20.73572932619088,
+        "high": -9.128270673809123,
+        "wins": 0
+      },
+      "residual.warm_visual minus residual.warm_original": {
+        "mean": -5.5440000000000005,
+        "low": -11.898491345906859,
+        "high": 0.8104913459068568,
+        "wins": 1
+      },
+      "residual.warm_visual minus residual.visual": {
+        "mean": -4.540000000000001,
+        "low": -13.346820852009332,
+        "high": 4.26682085200933,
+        "wins": 2
+      },
+      "mixed.visual minus mixed.cnn": {
+        "mean": 0.18400000000000033,
+        "low": -0.5517108041856928,
+        "high": 0.9197108041856936,
+        "wins": 3
+      },
+      "mixed.visual minus mixed.original": {
+        "mean": 0.02400000000000375,
+        "low": -0.8080816527662545,
+        "high": 0.8560816527662621,
+        "wins": 1
+      },
+      "mixed.visual minus mixed.constant": {
+        "mean": -0.48799999999999955,
+        "low": -0.9467776250157727,
+        "high": -0.029222374984226474,
+        "wins": 1
+      }
+    },
+    "cifar100": {
+      "original_design.visual minus original_design.original": {
+        "mean": 0.7280000000000001,
+        "low": -1.4981896285597824,
+        "high": 2.954189628559783,
+        "wins": 4
+      },
+      "inherited.visual minus inherited.original": {
+        "mean": -0.6399999999999999,
+        "low": -3.884617945385618,
+        "high": 2.604617945385619,
+        "wins": 2
+      },
+      "residual.visual minus residual.original": {
+        "mean": 0.7679999999999996,
+        "low": -2.6571746446569033,
+        "high": 4.193174644656903,
+        "wins": 3
+      },
+      "residual.visual minus residual.constant": {
+        "mean": -3.415999999999999,
+        "low": -6.2676348523372685,
+        "high": -0.5643651476627296,
+        "wins": 0
+      },
+      "residual.visual minus original_design.cnn": {
+        "mean": -2.5639999999999996,
+        "low": -5.514011794248045,
+        "high": 0.38601179424804544,
+        "wins": 0
+      },
+      "residual.warm_visual minus inherited.cnn": {
+        "mean": -3.5239999999999996,
+        "low": -5.855116273204667,
+        "high": -1.1928837267953325,
+        "wins": 0
+      },
+      "residual.warm_visual minus residual.warm_original": {
+        "mean": -1.5400000000000003,
+        "low": -3.211502967898579,
+        "high": 0.1315029678985784,
+        "wins": 1
+      },
+      "residual.warm_visual minus residual.visual": {
+        "mean": -0.27600000000000013,
+        "low": -3.1351399774638358,
+        "high": 2.5831399774638353,
+        "wins": 2
+      },
+      "mixed.visual minus mixed.cnn": {
+        "mean": 0.3280000000000015,
+        "low": -0.5231695009373051,
+        "high": 1.179169500937308,
+        "wins": 3
+      },
+      "mixed.visual minus mixed.original": {
+        "mean": -0.6279999999999987,
+        "low": -1.1733718475840766,
+        "high": -0.08262815241592081,
+        "wins": 0
+      },
+      "mixed.visual minus mixed.constant": {
+        "mean": 0.22800000000000153,
+        "low": -0.8403506783435741,
+        "high": 1.2963506783435772,
+        "wins": 3
+      }
+    }
+  },
+  "reloads": [
+    {
+      "dataset": "mnist",
+      "design": "original_design",
+      "arm": "visual",
+      "seed": 941,
+      "accuracy": 33.7
+    },
+    {
+      "dataset": "mnist",
+      "design": "inherited",
+      "arm": "visual",
+      "seed": 941,
+      "accuracy": 10.18
+    },
+    {
+      "dataset": "mnist",
+      "design": "residual",
+      "arm": "visual",
+      "seed": 941,
+      "accuracy": 69.52000000000001,
+      "gates_off": 68.64,
+      "changed_labels": 1120
+    },
+    {
+      "dataset": "mnist",
+      "design": "residual",
+      "arm": "warm_visual",
+      "seed": 941,
+      "accuracy": 76.34,
+      "gates_off": 89.78,
+      "changed_labels": 824
+    },
+    {
+      "dataset": "mnist",
+      "design": "mixed",
+      "arm": "visual",
+      "seed": 941,
+      "accuracy": 98.98,
+      "gates_off": 98.8,
+      "changed_labels": 22
+    },
+    {
+      "dataset": "cifar10",
+      "design": "original_design",
+      "arm": "visual",
+      "seed": 941,
+      "accuracy": 19.0
+    },
+    {
+      "dataset": "cifar10",
+      "design": "inherited",
+      "arm": "visual",
+      "seed": 941,
+      "accuracy": 19.580000000000002
+    },
+    {
+      "dataset": "cifar10",
+      "design": "residual",
+      "arm": "visual",
+      "seed": 941,
+      "accuracy": 36.5,
+      "gates_off": 37.56,
+      "changed_labels": 2811
+    },
+    {
+      "dataset": "cifar10",
+      "design": "residual",
+      "arm": "warm_visual",
+      "seed": 941,
+      "accuracy": 20.94,
+      "gates_off": 28.720000000000002,
+      "changed_labels": 1122
+    },
+    {
+      "dataset": "cifar10",
+      "design": "mixed",
+      "arm": "visual",
+      "seed": 941,
+      "accuracy": 69.98,
+      "gates_off": 64.7,
+      "changed_labels": 1074
+    },
+    {
+      "dataset": "cifar100",
+      "design": "original_design",
+      "arm": "visual",
+      "seed": 941,
+      "accuracy": 4.9
+    },
+    {
+      "dataset": "cifar100",
+      "design": "inherited",
+      "arm": "visual",
+      "seed": 941,
+      "accuracy": 6.4799999999999995
+    },
+    {
+      "dataset": "cifar100",
+      "design": "residual",
+      "arm": "visual",
+      "seed": 941,
+      "accuracy": 11.44,
+      "gates_off": 14.56,
+      "changed_labels": 4357
+    },
+    {
+      "dataset": "cifar100",
+      "design": "residual",
+      "arm": "warm_visual",
+      "seed": 941,
+      "accuracy": 12.0,
+      "gates_off": 11.48,
+      "changed_labels": 805
+    },
+    {
+      "dataset": "cifar100",
+      "design": "mixed",
+      "arm": "visual",
+      "seed": 941,
+      "accuracy": 39.68,
+      "gates_off": 35.339999999999996,
+      "changed_labels": 1879
+    }
+  ]
+}
