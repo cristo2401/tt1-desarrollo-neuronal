@@ -19,7 +19,7 @@ cd tt1-desarrollo-neuronal
 
 ```bash
 mamba env create -f entorno/analisis.yml
-mamba run -n tt1-analisis python experimentos/crecimiento_cifar100/reproducir.py
+mamba run -n tt1-analisis python experimentos/crecimiento_cifar100/reproducir.py --verificar-replica
 ```
 
 Se crean `comparacion.csv`, `por_semilla.csv` y `crecimiento.png` en `salidas/crecimiento_cifar100/publicado/`. El primer CSV contiene las medias y los intervalos. El segundo muestra cada semilla. [Tabla publicada](resultados/crecimiento_cifar100/comparacion.csv)

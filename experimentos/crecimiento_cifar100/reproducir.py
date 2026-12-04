@@ -35,6 +35,29 @@ def read_scores(path):
     return scores
 
 
+def verificar_replica(trayectorias):
+    """Comprueba las métricas y los eventos publicados en el segundo entrenamiento."""
+    result_dir = HERE.parents[1] / "resultados/crecimiento_cifar100"
+    replica = result_dir / "replica_5090.json"
+    keys = read_scores(REFERENCE).keys()
+    if read_scores(replica).keys() != keys:
+        raise ValueError("Las campañas tienen parejas diferentes.")
+    first, second = (json.loads(p.read_text()) for p in (REFERENCE, replica))
+    if first["test_identity_sha256"] != second["test_identity_sha256"]:
+        raise ValueError("El examen de la réplica es diferente.")
+    tables = [{(r["seed"], r["condition"]): r for r in record["rows"]} for record in (first, second)]
+    metrics = ("sealed_test_accuracy", "sealed_test_balanced_accuracy", "sealed_test_macro_f1")
+    for k in keys:
+        for metric in metrics:
+            if tables[0][k][metric] != tables[1][k][metric]:
+                raise ValueError(f"Discrepancia en {k}, {metric}.")
+    execution = json.loads((result_dir / "ejecucion.json").read_text())
+    if execution["trayectorias"] != trayectorias:
+        raise ValueError("Los pasos de crecimiento difieren entre las dos campañas.")
+    print("Dos entrenamientos con las mismas semillas: coinciden los 25 aciertos, "
+          "los 25 aciertos balanceados, los 25 F1 macro y las cinco trayectorias.")
+
+
 def summarize(scores):
     stats = {}
     for condition in NAMES:
@@ -105,6 +128,10 @@ def generate(path, output, *, compare=False, trajectories=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--salida", type=Path, default=OUTPUT)
+    parser.add_argument("--verificar-replica", action="store_true",
+                        help="También comprueba la repetición completa publicada de la 5090.")
     args = parser.parse_args()
     history = json.loads((HERE / "trayectorias.json").read_text(encoding="utf-8"))
+    if args.verificar_replica:
+        verificar_replica(history)
     generate(REFERENCE, args.salida, trajectories=history)
