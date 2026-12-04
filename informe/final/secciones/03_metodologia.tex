@@ -1,5 +1,5 @@
 \section{Datos, comparadores y métricas}
-Cada ensayo responde a una pregunta distinta. Para atribuir una diferencia a una operación se emparejan las condiciones por semilla, historia de tareas o liga y se comparan resultados sobre los mismos casos. Las imágenes de examen oficial quedan fuera del ajuste en los protocolos que las emplean.
+Para medir el efecto de una intervención, se comparan redes que comparten semilla, tareas o rivales. En el juego de flechas, una liga reúne a dos rivales. En el de balizas, un mundo fija las señales y las condiciones que comparten los jugadores comparados. Las imágenes del examen oficial se reservan para la evaluación.
 
 \begin{table}[H]\centering\small
 \caption{Familias de problemas y uso experimental.}\label{tab:familias}
@@ -8,8 +8,9 @@ Datos & Qué observa y predice la red & Para qué se usaron\\\midrule
 CIFAR-10/100 \cite{kriz} & Imágenes RGB de $32\times32$, con 10 o 100 clases. 50.000 para desarrollo y entrenamiento y 10.000 de examen por corpus. & Calendario de crecimiento. En CIFAR-100 también se probaron bloques y poda convolucional con protocolos propios.\\
 Fashion-MNIST \cite{xiao} & Imágenes grises de $28\times28$ que representan diez clases de prendas. & Compactación física de tres clasificadores densos ya entrenados.\\
 Cuadrícula sintética & Una señal indica un valor en una posición. Después de una demora se consulta esa posición. & Uso de bloques aprendidos con demora entrenada y con una demora nueva.\\
-Arena de flechas y duelo de balizas & Reglas generadas por semilla. En flechas cambia el movimiento correcto ante la misma señal. En balizas la señal relevante puede ser la actual o la anterior. & Recuerdo y desplazamiento de ramas en flechas. Daño de la poda en balizas. Los mundos de herencia se generan con relevos sensoriales.\\
-Ocho tareas de cuatro corpus & Dos agrupaciones de clases por corpus. Textos de 20 Newsgroups \cite{renn}, señales de UCI HAR \cite{har}, caracteres de Kuzushiji-49 \cite{k49} e imágenes de CIFAR-100. & Aprendizaje secuencial entre familias con diferentes entradas y salidas.\\
+Juego de flechas & Se observa una flecha y una señal de contexto. Para acertar hay que elegir una de cuatro direcciones siguiendo, invirtiendo o girando la flecha según la regla. & Al volver a una regla conocida se prueba si conviene reactivar la rama que ya la resolvía.\\
+Duelo de balizas (relevo sensorial) & El jugador ve dos orientaciones, la actual y la anterior. Una señal indica el contexto. Cada regla asocia una de las dos balizas con una de cuatro respuestas. & Se cambia de regla durante la vida. Se mide qué se recuerda tras la poda y cómo se desarrollan hijos con reglas heredadas.\\
+Ocho tareas de cuatro corpus & Dos agrupaciones de clases por corpus. Mensajes de 20 Newsgroups \cite{renn}, movimiento medido por teléfono (UCI HAR) \cite{har}, caracteres japoneses manuscritos (Kuzushiji-49) \cite{k49} e imágenes de CIFAR-100. & Aprendizaje secuencial entre familias con diferentes entradas y salidas.\\
 \bottomrule\end{tabularx}
 \end{table}
 \subsection*{Cómo leer las diferencias}
@@ -19,4 +20,4 @@ En el examen oficial balanceado de CIFAR-100 coincide con el porcentaje de imág
 
 En aprendizaje continuo se miden por separado el rendimiento antes de practicar, tras el ajuste de una tarea y en el examen conjunto al final. El tiempo de recuperación se calcula sobre habilidades previamente adquiridas. Los casos que siguen por debajo del umbral reciben el presupuesto máximo al calcular la media restringida.
 
-Los intervalos de confianza (IC) respetan la unidad de repetición de cada diseño. En crecimiento se usa una $t$ sobre las cinco diferencias emparejadas. En juegos se remuestrean ligas o linajes completos. En la poda visual se remuestrean imágenes de forma estratificada, condicionando el intervalo a las redes entrenadas. Una imagen, una partida y una semilla representan fuentes de variación diferentes.
+Los intervalos de confianza (IC) respetan la unidad de repetición de cada diseño. En crecimiento se usa una $t$ sobre las cinco diferencias emparejadas. En el juego de flechas se remuestrean ligas completas. En el seguimiento de balizas se calculan los contrastes por genealogía. En la poda visual se remuestrean imágenes de forma estratificada, condicionando el intervalo a las redes entrenadas. Una imagen, una partida y una semilla representan fuentes de variación diferentes.
