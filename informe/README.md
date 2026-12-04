@@ -33,6 +33,14 @@ mamba run -n tt1-analisis python informe/final/figuras/generar.py
 make -C informe final
 ```
 
+En Linux x86-64 también se puede recuperar exactamente el entorno empleado en las figuras publicadas. Incluye Python 3.12.16, Matplotlib 3.11.2 y las bibliotecas de fuentes y compresión. El PDF final se compiló con Tectonic 0.17.0.
+
+```bash
+mamba create -n tt1-figuras-final -f informe/entorno-figuras-linux-64.txt
+mamba run -n tt1-figuras-final python informe/final/figuras/generar.py
+make -C informe verificar-final
+```
+
 El generador usa las trayectorias de validación y el examen de CIFAR-100, las ablaciones de Fashion-MNIST y del duelo de balizas y los dos paneles de ocho tareas. La figura de arquitectura se dibuja dentro del documento con TikZ. Se pueden [ver los nueve gráficos adicionales](../resultados/galeria/README.md) o [reentrenar las cinco semillas de CIFAR-100](../experimentos/crecimiento_cifar100/README.md).
 
 ## Entrega parcial

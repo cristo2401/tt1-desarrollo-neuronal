@@ -10,7 +10,7 @@ with ZipFile(destination, "w", ZIP_DEFLATED) as archive:
         relative = path.relative_to(root)
         if not path.is_file() or relative.parts[0] in {"build", "tmp", "output", ".git", "final"}:
             continue
-        if relative in {Path("entrega_parcial_inf396.pdf"), Path("informe_final_inf396.pdf")}:
+        if relative.name in {"entrega_parcial_inf396.pdf", "informe_final_inf396.pdf", "entorno-figuras-linux-64.txt"}:
             continue
         if "__pycache__" in relative.parts:
             continue
